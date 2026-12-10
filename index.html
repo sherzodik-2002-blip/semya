@@ -686,6 +686,41 @@ button,.tile,.qa,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-c
 #wow .wf{position:absolute;bottom:-30px;font-style:normal;animation:wfUp linear forwards;opacity:.85;filter:drop-shadow(0 0 6px rgba(255,140,170,.6))}
 @keyframes wfUp{to{transform:translate(30px,-110vh) rotate(25deg);opacity:0}}
 
+/* ===== Меню настроек ===== */
+.sprof{display:flex;align-items:center;gap:14px;width:100%;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:var(--card);border-radius:28px;padding:16px 18px;box-shadow:var(--sh),var(--hi);transition:transform .3s var(--spring)}
+.sprof:active{transform:scale(.98)}
+.sav{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;flex:none;background:linear-gradient(155deg,#F6D3C3,#E2A188);box-shadow:0 10px 18px -8px rgba(201,139,115,.6),inset 0 2px 0 rgba(255,255,255,.55)}
+.sprof .stx b{display:block;font-size:19px;font-weight:600}
+.sprof .stx span{font-size:13.5px;color:var(--muted)}
+.sgroup{background:var(--card);border-radius:24px;box-shadow:var(--sh),var(--hi);overflow:hidden;margin-bottom:6px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:8px 16px;cursor:pointer;position:relative;transition:background .2s}
+.srow+.srow::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:var(--line)}
+.srow:active{background:var(--bg2)}
+.sic{--c1:#F6D3C3;--c2:#E2A188;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none;background:linear-gradient(155deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 8px -4px rgba(0,0,0,.2)}
+.sic.c2{--c1:#DCE6D4;--c2:#A5B99A}.sic.c3{--c1:#F7E8C6;--c2:#DBB775}.sic.c4{--c1:#EADBF0;--c2:#C1A3CD}
+.srow .stx,.sprof .stx{flex:1;min-width:0}
+.srow .stx{font-size:16px;font-weight:500}
+.sval{font-size:14px;color:var(--muted);white-space:nowrap}
+.schev{font-size:22px;color:var(--muted);opacity:.6;line-height:1}
+/* выбор темы с превью */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.thm{border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0}
+.tprev{width:100%;aspect-ratio:.62;border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh);border:2.5px solid transparent;transition:border-color .25s,transform .3s var(--spring)}
+.thm.on .tprev{border-color:var(--peach);transform:translateY(-3px)}
+.tprev i{display:block;border-radius:7px;height:22%}
+.tprev i:first-child{height:30%}
+.tprev.light{background:#F7F1EA}.tprev.light i{background:#fff;box-shadow:0 2px 5px rgba(94,67,52,.12)}
+.tprev.dark{background:#17120F}.tprev.dark i{background:#2A211C}
+.tprev.auto{background:linear-gradient(135deg,#F7F1EA 50%,#17120F 50%)}.tprev.auto i{background:linear-gradient(135deg,#fff 50%,#2A211C 50%)}
+.tname{font-size:13.5px;font-weight:600;text-align:center;line-height:1.2}
+.thm.on .tname{color:var(--peach-d)}
+/* спокойный режим анимаций */
+.calm .aurora{display:none}
+.calm #view>*,.calm .grid>.tile,.calm .fruit3d *,.calm .pill,.calm .wowh{animation:none!important}
+.calm .ring .rfg{animation:none;stroke-dashoffset:var(--p)}
+.calm .card,.calm .tile{transform:none!important}
+.tprev.auto{background:linear-gradient(90deg,#F7F1EA 50%,#17120F 50%)}.tprev.auto i{background:linear-gradient(90deg,#fff 50%,#2A211C 50%)}
+
 </style>
 </head>
 <body>
@@ -2355,29 +2390,64 @@ function checkinHistory() {
 }
 
 /* ---------- Настройки ---------- */
+const MOTION_KEY = 'semya-motion';
+const calmPref = () => { try { return localStorage.getItem(MOTION_KEY) === 'calm'; } catch (e) { return false; } };
+const applyMotion = () => document.documentElement.classList.toggle('calm', calmPref());
+applyMotion();
+const srow = (go, ic, c, t, v = '') => `<button class="srow" data-go="${go}"><span class="sic ${c}">${ic}</span><span class="stx">${t}</span>${v ? `<span class="sval">${v}</span>` : ''}<span class="schev">›</span></button>`;
+const THEMES = [['light', 'Дневной'], ['dark', 'Ночной'], ['auto', 'Как в телефоне']];
 V.settings = (sub) => {
   if (sub === 'sync') return syncView();
   const p = preg();
-  let s = hdr('Настройки');
-  s += `<div class="card"><h3>👤 Профиль</h3>
-    <label class="f" for="setName">Ваше имя</label><div class="inline"><input id="setName" value="${esc(L.name)}" placeholder="Имя"><button class="btn sm" data-act="saveName">Сохранить</button></div>
-    <label class="f">Кто вы</label><div class="seg"><button class="${isH() ? 'on' : ''}" data-act="setRole" data-r="husband">🧔🏻 Муж</button><button class="${!isH() ? 'on' : ''}" data-act="setRole" data-r="wife">🧕🏻 Жена</button></div>
-    <p class="sub small" style="margin:0">От этого зависит, какие советы показываются первыми.</p></div>`;
-  const tp = themePref();
-  s += `<div class="card"><h3>🎨 Оформление</h3><div class="seg theme3" style="margin:0">${[['light', '☀️ Дневной'], ['dark', '🌙 Ночной'], ['auto', '📱 Как в телефоне']].map(([k, n]) => `<button class="${tp === k ? 'on' : ''}" data-act="setTheme" data-t="${k}">${n}</button>`).join('')}</div></div>`;
   const np = Push.supported() ? Notification.permission : 'none';
-  s += `<div class="card"><h3>🔔 Уведомления</h3><p class="sub small">Когда ${isH() ? 'жена' : 'муж'} добавит покупки, попросит о чём-то или отправит аят — на телефон придёт уведомление, даже если приложение закрыто.</p>
+  const tp = themePref();
+  let s;
+  if (sub === 'account') {
+    s = hdr('Аккаунт', 'settings');
+    s += `<div class="card"><label class="f" for="setName" style="margin-top:0">Ваше имя</label><div class="inline"><input id="setName" value="${esc(L.name)}" placeholder="Имя"><button class="btn sm" data-act="saveName">Сохранить</button></div>
+      <label class="f">Кто вы</label><div class="seg" style="margin:0"><button class="${isH() ? 'on' : ''}" data-act="setRole" data-r="husband">🧔🏻 Муж</button><button class="${!isH() ? 'on' : ''}" data-act="setRole" data-r="wife">🧕🏻 Жена</button></div>
+      <p class="sub small" style="margin:10px 0 0">От этого зависит, какие советы и идеи показываются.</p></div>`;
+    s += `<div class="sgroup">${srow('settings/sync', '📱', 'c2', 'Семья и связь', Sync.linked() ? 'связано' : 'нет')}</div>`;
+    return s;
+  }
+  if (sub === 'design') {
+    s = hdr('Дизайн', 'settings');
+    s += `<h2>Тема</h2><div class="themes">${THEMES.map(([k, n]) => `<button class="thm ${tp === k ? 'on' : ''}" data-act="setTheme" data-t="${k}"><span class="tprev ${k}"><i></i><i></i><i></i></span><span class="tname">${n}</span></button>`).join('')}</div>`;
+    s += `<h2>Анимации</h2><div class="seg"><button class="${!calmPref() ? 'on' : ''}" data-act="setMotion" data-m="full">✨ Полные</button><button class="${calmPref() ? 'on' : ''}" data-act="setMotion" data-m="calm">🍃 Спокойные</button></div>
+      <p class="sub small" style="margin:0 4px">«Спокойные» убирают плавающий фон, наклоны карточек и всплывания — экран меньше двигается и бережёт батарею.</p>`;
+    return s;
+  }
+  if (sub === 'notify') {
+    s = hdr('Уведомления', 'settings');
+  s += `<div class="card"><p class="sub small">Когда ${isH() ? 'жена' : 'муж'} добавит покупки, попросит о чём-то или отправит аят — на телефон придёт уведомление, даже если приложение закрыто.</p>
     ${np === 'granted' ? `<p class="small">✅ Уведомления включены</p>${Sync.linked() ? `<button class="btn sm ghost" data-act="testPush">Отправить проверочное ${isH() ? 'жене' : 'мужу'}</button>` : '<p class="sub small">Свяжите телефоны, чтобы уведомления начали приходить.</p>'}`
       : np === 'denied' ? '<p class="small">Уведомления запрещены. Включите: Настройки iPhone → Уведомления → Семья.</p>'
       : `<button class="btn sm" data-act="askNotify">🔔 Включить уведомления</button>${np === 'none' ? '<p class="sub small mt">На iPhone: сначала добавьте приложение на экран «Домой» через Safari (iOS 16.4 и новее).</p>' : ''}`}</div>`;
-  s += `<div class="card"><h3>🤰 Беременность</h3><p>${p ? `Срок: <b>${termText(p)}</b><br>ПДР: <b>${fmtDate(p.due)}</b>` : 'Срок не указан'}</p><button class="btn sm ghost" data-act="pregSetup">${p ? 'Изменить срок' : 'Указать срок'}</button></div>`;
-  s += `<div class="card tap" data-go="settings/sync"><div class="row between"><h3 style="margin:0">📱 Связать телефоны мужа и жены</h3><span style="font-size:22px;color:var(--muted)">›</span></div>
-    <p class="sub small" style="margin:6px 0 0">${Sync.linked() ? `Связано · код семьи ${esc(L.family.code)}` : 'Не связано — данные только на этом телефоне'}</p></div>`;
+    return s;
+  }
+  if (sub === 'preg') {
+    s = hdr('Беременность', 'settings');
+    s += `<div class="card"><p>${p ? `Срок: <b>${termText(p)}</b><br>ПДР: <b>${fmtDate(p.due)}</b>` : 'Срок не указан'}</p><button class="btn sm ghost" data-act="pregSetup">${p ? 'Изменить срок' : 'Указать срок'}</button></div>`;
+    return s;
+  }
+  if (sub === 'data') {
+    s = hdr('Данные', 'settings');
   s += `<div class="card"><h3>💾 Резервная копия</h3><p class="sub small">Сохраните все данные в файл и восстановите на любом устройстве.</p>
     <div class="btns h"><button class="btn sm ghost" data-act="exportData">Сохранить</button><label class="btn sm ghost" style="cursor:pointer">Загрузить<input type="file" accept=".json,application/json" data-change="importData" hidden></label></div></div>`;
-  s += `<div class="card soft"><h3>📲 Установить на телефон</h3><p class="small" style="margin:0"><b>iPhone:</b> откройте в Safari → «Поделиться» → «На экран „Домой“».<br><b>Android:</b> меню Chrome → «Добавить на главный экран».</p></div>`;
-  s += `<div class="card soft"><h3>ℹ️ О приложении</h3><p class="small" style="margin:0">«Семья» — без рекламы и подписок. Медицинские советы общие и не заменяют врача. Религиозные положения даны по ханафитскому мазхабу в общем виде — уточняйте у имама.</p></div>`;
   s += `<button class="btn danger" data-act="wipe">Удалить все данные на этом устройстве</button>`;
+    return s;
+  }
+  if (sub === 'about') {
+    s = hdr('О приложении', 'settings');
+  s += `<div class="card soft"><h3>ℹ️ О приложении</h3><p class="small" style="margin:0">«Семья» — без рекламы и подписок. Медицинские советы общие и не заменяют врача. Религиозные положения даны по ханафитскому мазхабу в общем виде — уточняйте у имама.</p></div>`;
+  s += `<div class="card soft"><h3>📲 Установить на телефон</h3><p class="small" style="margin:0"><b>iPhone:</b> откройте в Safari → «Поделиться» → «На экран „Домой“».<br><b>Android:</b> меню Chrome → «Добавить на главный экран».</p></div>`;
+    return s;
+  }
+  s = hdr('Настройки');
+  s += `<button class="sprof" data-go="settings/account"><span class="sav">${isH() ? '🧔🏻' : '🧕🏻'}</span><span class="stx"><b>${esc(L.name || myName())}</b><span>${isH() ? 'Муж' : 'Жена'} · ${Sync.linked() ? 'телефоны связаны 💞' : 'телефоны не связаны'}</span></span><span class="schev">›</span></button>`;
+  s += `<h2>Аккаунт</h2><div class="sgroup">${srow('settings/account', '👤', 'c1', 'Имя и роль', isH() ? 'Муж' : 'Жена')}${srow('settings/sync', '📱', 'c2', 'Семья и связь', Sync.linked() ? 'связано' : 'нет')}</div>`;
+  s += `<h2>Приложение</h2><div class="sgroup">${srow('settings/design', '🎨', 'c4', 'Дизайн', (THEMES.find(t => t[0] === tp) || THEMES[2])[1])}${srow('settings/notify', '🔔', 'c3', 'Уведомления', np === 'granted' ? 'вкл' : 'выкл')}${srow('settings/preg', '🤰', 'c1', 'Беременность', p ? p.cur + ' нед.' : 'не указано')}</div>`;
+  s += `<h2>Прочее</h2><div class="sgroup">${srow('settings/data', '💾', 'c2', 'Резервная копия и данные')}${srow('settings/about', 'ℹ️', 'c4', 'О приложении')}</div>`;
   s += `<div class="credit">Приложение создано с любовью<br>by <b>Maruf</b> и <b>Mubina</b> <button class="wowh" data-act="wow" aria-label="🤍">🤍</button></div>`;
   return s;
 };
@@ -3568,6 +3638,8 @@ const Wow = (() => {
   return { start, close };
 })();
 A.wow = el => Wow.start(el);
+
+A.setMotion = el => { try { localStorage.setItem(MOTION_KEY, el.dataset.m); } catch (e) {} applyMotion(); render(); };
 
 </script>
 </body>
