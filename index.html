@@ -628,6 +628,40 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;text-transform:none;colo
 .stat b{font-size:16px;line-height:1.25}
 .stat span{font-size:11.5px;line-height:1.3}
 
+/* Быстрые кнопки на главной */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}
+.qa{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;color:var(--ink);cursor:pointer}
+.qb{--c1:#F6D3C3;--c2:#E2A188;--c3:rgba(201,139,115,.6);position:relative;width:62px;height:62px;border-radius:22px;display:grid;place-items:center;font-size:28px;line-height:1;
+  background:linear-gradient(155deg,var(--c1),var(--c2));box-shadow:0 12px 20px -10px var(--c3),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.07);
+  transform:perspective(300px) rotateX(8deg);transition:transform .3s var(--spring)}
+.qb::after{content:"";position:absolute;left:12%;top:7%;width:55%;height:32%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0));pointer-events:none}
+.qb.q2{--c1:#DCE6D4;--c2:#A5B99A;--c3:rgba(143,162,135,.6)}
+.qb.q3{--c1:#F9DCDC;--c2:#DE9C9C;--c3:rgba(200,120,120,.55)}
+.qb.q4{--c1:#F7E8C6;--c2:#DBB775;--c3:rgba(212,174,110,.6)}
+:root[data-theme=dark] .qb{filter:saturate(.8) brightness(.82);box-shadow:0 12px 20px -10px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.35)}
+.qa:active .qb{transform:perspective(300px) rotateX(18deg) scale(.9)}
+.qt{font-size:12.5px;font-weight:600;line-height:1.2;text-align:center}
+.qn{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--peach);color:#fff;font-size:12px;font-style:normal;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg);z-index:1}
+
+/* ===== Удобство ===== */
+/* шапка экрана с кнопкой «назад» всегда под рукой */
+.top{position:sticky;top:0;z-index:15;margin:-6px -16px 12px;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+#view{padding-top:calc(env(safe-area-inset-top) + 12px)}
+#view>.top:first-child{margin-top:calc(-12px - env(safe-area-inset-top))}
+.lsearch{top:calc(env(safe-area-inset-top) + 70px)}
+/* клавиатура открыта — панель уезжает вниз */
+.tabbar{transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s}
+body.kb .tabbar{transform:translateY(130%);opacity:0;pointer-events:none}
+/* крупнее зона нажатия у мелких кнопок */
+.check{width:32px;height:32px}
+.li .check{margin:-2px 0}
+.link{min-height:44px}
+/* отклик при нажатии на строки списков */
+.li.tap,.li .body{transition:opacity .2s}
+.li.tap:active,.li .body:active{opacity:.55}
+/* выделение текста по ошибке при долгом нажатии на кнопки */
+button,.tile,.qa,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
 </style>
 </head>
 <body>
@@ -1760,6 +1794,10 @@ V.home = () => {
   const h = new Date().getHours();
   const greet = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 17 ? 'Добрый день' : h < 23 ? 'Добрый вечер' : 'Доброй ночи';
   let s = `<div class="hello"><div class="grow"><div class="sub">${greet} · ${fmtDate(todayStr(), true)}</div><h1>Ассаляму алейкум, ${esc(myName())}!</h1>${syncBadge()}</div><button class="logo-btn" data-go="settings" aria-label="Настройки"><svg viewBox="0 0 200 200">${heartIcon()}</svg></button></div>`;
+  { const nShop = list('shop').filter(i => !i.data.done).length, nReq = myReqs().length;
+    const q = (go, ic, t, n, c) => `<button class="qa" data-go="${go}"><span class="qb ${c}">${ic}${n ? `<i class="qn">${n}</i>` : ''}</span><span class="qt">${t}</span></button>`;
+    s += `<div class="quick">${q('us/shop', '🛒', 'Покупки', nShop, 'q1')}${q('us/req', '🙏', 'Просьбы', nReq, 'q2')}${q('preg/labs', '🩸', 'Анализы', 0, 'q3')}${q('preg/diary/all', '📔', 'Дневник', 0, 'q4')}</div>`; }
+  if (p) s += heroCard(p);
   if (Sync.configured() && !Sync.linked()) s += `<div class="card rose tap" data-go="settings/sync"><div class="row"><div style="font-size:38px">💞</div><div class="grow"><h3 style="margin:0 0 4px">Подключите ${isH() ? 'жену' : 'мужа'}</h3><p class="sub small" style="margin:0">Создайте код семьи и отправьте ${isH() ? 'ей' : 'ему'} — и вы будете видеть ответы и записи друг друга.</p></div><span style="font-size:22px;color:var(--muted)">›</span></div></div>`;
   if (Sync.linked() && Push.supported() && Notification.permission === 'default') s += `<div class="card gold"><div class="row"><div style="font-size:34px">🔔</div><div class="grow"><h3 style="margin:0 0 2px">Включите уведомления</h3><p class="sub small" style="margin:0">Чтобы сразу узнавать о покупках, просьбах и аятах от ${isH() ? 'жены' : 'мужа'}.</p></div></div><button class="btn sm mt" data-act="askNotify">Включить</button></div>`;
   s += homeInbox();
@@ -1768,7 +1806,6 @@ V.home = () => {
   s += checkinHome();
   s += msgHome();
   if (p) {
-    s += heroCard(p);
     const W = WEEKS[p.cur - 1];
     if (isH()) {
       s += `<div class="card sage tap" data-go="preg/week/${p.cur}"><h3>💚 Как поддержать её на этой неделе</h3>${tips(W.husband.slice(0, 3))}</div>`;
@@ -3252,14 +3289,17 @@ function paintTabbar(bar, cur) {
   bar.querySelector('.ind').style.transform = `translateX(${i * 100}%)`;
 }
 let lastKey = '', pendingRender = false;
+const scrollMem = {};
 const route = () => (location.hash.replace(/^#\/?/, '') || 'home').split('/').map(decodeURIComponent);
-function go(path) { if (location.hash === '#/' + path) render(); else location.hash = '#/' + path; }
+function go(path) { if (location.hash === '#/' + path) { if (window.scrollY > 10) window.scrollTo({ top: 0, behavior: 'smooth' }); else render(); } else location.hash = '#/' + path; }
 function render() {
   const view = $('#view'), bar = $('#tabbar');
   const ae = document.activeElement;
   const sameScreen = L.role && route().join('/') === lastKey;
   if (sameScreen && ae && view.contains(ae) && /INPUT|TEXTAREA/.test(ae.tagName) && ae.value) { pendingRender = true; return; }
   pendingRender = false;
+  if (lastKey) scrollMem[lastKey] = window.scrollY;
+  { const a = document.activeElement; if (!a || !a.matches('input,textarea,select')) document.body.classList.remove('kb'); }
   if (!L.role) { view.innerHTML = onboarding(); bar.hidden = true; lastKey = 'onboarding'; return; }
   const r = route(); const fn = V[r[0]] || V.home;
   view.innerHTML = fn(...r.slice(1));
@@ -3267,7 +3307,8 @@ function render() {
   paintTabbar(bar, V[r[0]] ? r[0] : 'home');
   const key = r.join('/');
   if (key !== lastKey) {
-    window.scrollTo(0, 0);
+    const back = lastKey && lastKey.split('/')[0] === key.split('/')[0] && lastKey.split('/').length > key.split('/').length;
+    window.scrollTo(0, back && scrollMem[key] ? scrollMem[key] : 0);
     const cls = !lastKey || lastKey === 'onboarding' ? 'v-fade' : r[0] !== lastKey.split('/')[0] ? 'v-fade' : key.startsWith(lastKey + '/') || key.split('/').length > lastKey.split('/').length ? 'v-fwd' : lastKey.startsWith(key + '/') || key.split('/').length < lastKey.split('/').length ? 'v-back' : 'v-fade';
     view.classList.remove('v-fade', 'v-fwd', 'v-back'); void view.offsetWidth; view.classList.add(cls);
     lastKey = key;
@@ -3287,6 +3328,18 @@ document.addEventListener('pointerdown', e => {
   const reset = () => { el.style.transform = ''; ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.removeEventListener(t, reset)); };
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, reset));
 }, { passive: true });
+(() => {
+  let sx = 0, sy = 0, on = false;
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; on = t.clientX < 28 && !$('.sheet-bg') && !!$('#view .top .back'); sx = t.clientX; sy = t.clientY; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!on) return; on = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = Math.abs(t.clientY - sy);
+    const b = $('#view .top .back'); if (dx > 70 && dy < 60 && b) go(b.dataset.go);
+  }, { passive: true });
+})();
+// Клавиатура открыта — прячем нижнюю панель, чтобы не закрывала поля
+document.addEventListener('focusin', e => { if (e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select')) document.body.classList.add('kb'); });
+document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches('input,textarea,select')) document.body.classList.remove('kb'); }, 80));
 document.addEventListener('change', e => { const el = e.target.closest('[data-change]'); if (el && A[el.dataset.change]) A[el.dataset.change](el, e); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
