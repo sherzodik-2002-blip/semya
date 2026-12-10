@@ -216,46 +216,88 @@ svg.chart{width:100%;height:auto;display:block}
 .ci .chip{font-size:14px;padding:7px 12px}
 .hero .big{font-size:32px}
 
-/* ============ Заставка ============ */
-#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 28px calc(env(safe-area-inset-bottom) + 28px);
-  background:radial-gradient(120% 80% at 50% 0%,#FFE9D9 0%,#F9D3BF 38%,#F0B79E 70%,#E39A7F 100%);overflow:hidden;cursor:pointer;transition:opacity .6s ease,transform .6s ease}
-#intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
-#intro .scene{width:min(68vw,300px);height:auto;overflow:visible}
-#intro .sky-glow{animation:glow 3s ease-in-out infinite alternate}
-#intro .house{transform-origin:100px 170px;animation:pop .9s cubic-bezier(.34,1.56,.64,1) .15s both}
-#intro .roof{transform-box:fill-box;transform-origin:50% 100%;animation:roof .7s cubic-bezier(.34,1.56,.64,1) .55s both}
-#intro .win{animation:light .5s ease 1.05s both}
-#intro .door{transform-box:fill-box;transform-origin:0 50%;animation:door 1.2s ease 1.4s both}
-#intro .heart{transform-box:fill-box;transform-origin:50% 50%;animation:rise 1.4s cubic-bezier(.2,.8,.3,1) 1.2s both,beat 1.1s ease-in-out 2.6s infinite}
-#intro .moon{animation:moon 1.2s cubic-bezier(.2,.8,.3,1) .3s both}
-#intro .star{transform-box:fill-box;transform-origin:50% 50%;animation:twinkle 1.8s ease-in-out infinite both}
-#intro .star:nth-of-type(2){animation-delay:.5s}#intro .star:nth-of-type(3){animation-delay:1s}#intro .star:nth-of-type(4){animation-delay:1.4s}
-#intro .smoke{animation:smoke 2.4s ease-out 1s infinite both}
-#intro .ground{transform-box:fill-box;transform-origin:50% 50%;animation:ground .8s ease .1s both}
-#intro .bush{transform-box:fill-box;transform-origin:50% 100%;animation:pop .7s cubic-bezier(.34,1.56,.64,1) .9s both}
-#intro .bush.b2{animation-delay:1.05s}
-#intro h1{color:#fff;font-size:44px;margin:14px 0 2px;text-shadow:0 4px 18px rgba(160,80,50,.35);animation:up .8s cubic-bezier(.2,.8,.3,1) 1.5s both}
-#intro .tag{color:#fff;opacity:.92;font-size:15px;animation:up .8s ease 1.7s both}
-#intro .ayah{margin-top:26px;max-width:440px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:22px;padding:18px 20px;text-align:center;box-shadow:0 12px 34px rgba(150,70,40,.22);animation:up .9s cubic-bezier(.2,.8,.3,1) 2.1s both}
-#intro .ayah .quote{font-size:18px;color:var(--ink)}
+/* ============ Заставка 3D ============ */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 10px) 26px calc(env(safe-area-inset-bottom) + 80px);
+  background:radial-gradient(120% 75% at 50% 30%,#FFF0E2 0%,#F8CDB6 40%,#EBA58B 75%,#D9876C 100%);overflow:hidden;cursor:pointer;transition:opacity .7s ease,transform .7s cubic-bezier(.6,0,.4,1),filter .7s;perspective:900px}
+#intro.out{opacity:0;transform:scale(1.25);filter:blur(6px);pointer-events:none}
+.i3-rays{position:absolute;left:50%;top:34%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.22) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);animation:raysIn 1.4s ease 1s both,spin 40s linear infinite}
+.i3-warp{position:absolute;inset:0;perspective:500px;transform-style:preserve-3d;pointer-events:none}
+.i3-warp b{position:absolute;left:50%;top:36%;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.8);animation:warp var(--d,3s) linear var(--del,0s) infinite;opacity:0}
+.i3-stage{width:280px;height:280px;perspective:1100px;flex:none;margin-bottom:-10px}
+.i3-world{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:worldIn 1.9s cubic-bezier(.17,.89,.26,1.05) both,worldSway 6s ease-in-out 1.9s infinite alternate}
+.i3-world>*,.i3-house>*{position:absolute;transform-style:preserve-3d}
+.i3-house{left:50%;top:58%;width:0;height:0;transform-style:preserve-3d;animation:houseUp .9s cubic-bezier(.34,1.56,.64,1) .35s both}
+.i3-house .f{left:-75px;top:-50px;width:150px;height:100px;background:linear-gradient(180deg,#FFF8F0,#F6E4D3);border-radius:4px;box-shadow:inset 0 -6px 12px rgba(160,90,60,.08)}
+.i3-house .front{transform:translateZ(60px)}
+.i3-house .back{transform:rotateY(180deg) translateZ(60px);background:#E9D2BF}
+.i3-house .left,.i3-house .right{left:-60px;width:120px;background:linear-gradient(180deg,#F1DDCB,#E2C6B0)}
+.i3-house .left{transform:rotateY(-90deg) translateZ(75px)}
+.i3-house .right{transform:rotateY(90deg) translateZ(75px)}
+.i3-house .gable{left:-75px;top:-110px;width:150px;height:60px;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,#FBEBDD,#F3DCC8)}
+.i3-house .gf{transform:translateZ(60px)}
+.i3-house .gb{transform:rotateY(180deg) translateZ(60px);background:#E4CBB7}
+.i3-house .gable .rw{position:absolute;left:63px;top:28px;width:24px;height:24px;border-radius:50%;background:#F6C75A;box-shadow:0 0 0 3px #C2705A;animation:lightOn .5s ease 1.6s both}
+.i3-house .roof{left:-56px;top:-70px;width:112px;height:140px;border-radius:6px;animation:roofDrop .8s cubic-bezier(.34,1.4,.64,1) .75s both}
+.i3-house .rr{--t:translate3d(43px,-76px,0) rotateZ(38.7deg) rotateX(90deg);transform:var(--t);background:repeating-linear-gradient(90deg,#D9775E 0 14px,#CC6A52 14px 16px)}
+.i3-house .rl{--t:translate3d(-43px,-76px,0) rotateZ(141.3deg) rotateX(90deg);transform:var(--t);background:repeating-linear-gradient(90deg,#E88E74 0 14px,#DB8168 14px 16px)}
+.i3-house .w{position:absolute;width:30px;height:30px;top:24px;border-radius:6px;background:#E9C9A8;box-shadow:0 0 0 3px #C2705A,inset 0 0 0 1.5px #C2705A;animation:lightOn .5s ease 1.4s both}
+.i3-house .w::before,.i3-house .w::after{content:"";position:absolute;background:#C2705A}
+.i3-house .w::before{left:14px;top:0;width:2px;height:100%}
+.i3-house .w::after{top:14px;left:0;height:2px;width:100%}
+.i3-house .w1{left:16px}.i3-house .w2{right:16px}.i3-house .w3{left:45px}
+.i3-house .door{position:absolute;left:62px;bottom:0;width:26px;height:44px;border-radius:13px 13px 2px 2px;background:linear-gradient(90deg,#B9644E,#9E513D);box-shadow:inset -3px 0 0 rgba(0,0,0,.1)}
+.i3-house .door::after{content:"";position:absolute;right:5px;top:24px;width:4px;height:4px;border-radius:50%;background:#FFD27A}
+.i3-house .chim{width:20px;height:44px;top:-128px;left:28px;background:#C2705A;animation:roofDrop .7s cubic-bezier(.34,1.4,.64,1) 1s both}
+.i3-house .c1{--t:translateZ(-10px);transform:var(--t)}
+.i3-house .c2{--t:translateZ(10px);transform:var(--t);background:#B5644F}
+.i3-house .c3{--t:translateX(10px) rotateY(90deg);transform:var(--t);background:#A85A46}
+.i3-house .smoke{left:30px;top:-150px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.8);filter:blur(2px);animation:smoke3 2.4s ease-out 1.6s infinite both}
+.i3-ground{left:50%;top:58%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;transform:translateY(50px) rotateX(90deg);background:radial-gradient(circle,#B5D3AA 0,#9DC292 45%,rgba(157,194,146,0) 70%);animation:groundIn .9s ease .1s both}
+.i3-shadow{position:absolute;left:50%;top:50%;width:200px;height:170px;margin:-85px 0 0 -100px;border-radius:40%;background:radial-gradient(closest-side,rgba(80,50,30,.35),transparent);transform:translateZ(1px)}
+.i3-bush{width:34px;height:34px;border-radius:50%;left:50%;top:58%;background:radial-gradient(circle at 32% 30%,#C4E0B8,#8DAE89 55%,#5E8A5A);box-shadow:0 6px 8px rgba(60,80,50,.25);transform:var(--t);animation:bushPop .6s cubic-bezier(.34,1.56,.64,1) 1.1s both}
+.i3-bush.b1{--t:translate3d(-117px,9px,80px)}
+.i3-bush.b2{--t:translate3d(53px,13px,95px) scale(.8);animation-delay:1.2s}
+.i3-bush.b3{--t:translate3d(-127px,7px,-40px) scale(.9);animation-delay:1.3s}
+@keyframes bushPop{from{transform:var(--t) scale(0);opacity:0}}
+.i3-moon{left:-40px;top:-6px;width:58px;height:58px;border-radius:50%;box-shadow:inset -16px 9px 0 0 #F6C75A;filter:drop-shadow(0 0 14px rgba(255,214,120,.9));transform:translateZ(-160px) rotate(-10deg);animation:moon3 1.3s cubic-bezier(.2,.8,.3,1) .4s both}
+.i3-star{color:#FFF6E0;font-size:20px;text-shadow:0 0 10px #fff;animation:twinkle 1.8s ease-in-out infinite both}
+.i3-star.s1{left:210px;top:20px;transform:translateZ(-120px)}
+.i3-star.s2{left:240px;top:90px;transform:translateZ(-60px);font-size:14px;animation-delay:.5s}
+.i3-star.s3{left:20px;top:110px;transform:translateZ(-200px);font-size:15px;animation-delay:1s}
+.i3-star.s4{left:150px;top:-10px;transform:translateZ(-240px);font-size:12px;animation-delay:1.3s}
+.i3-heart{left:50%;top:58%;width:0;height:0;animation:heartRise 1.4s cubic-bezier(.2,.9,.3,1.2) 1.3s both}
+.i3-heart>i{position:absolute;left:-26px;top:-24px;width:52px;height:48px;animation:heartSpin 3.2s linear 2.6s infinite}
+.i3-heart>i svg{width:100%;height:100%;display:block;fill:#B8465A}
+.i3-heart>i:last-child svg{fill:#E85D72;filter:drop-shadow(0 0 10px rgba(255,120,140,.7))}
+.i3-heart>i:nth-last-child(2) svg{fill:#D04F65}
+.i3-title{color:#fff;font-size:50px;margin:0 0 2px;text-shadow:0 1px 0 #EFB79F,0 2px 0 #E8A88E,0 3px 0 #E09A80,0 4px 0 #D78C72,0 5px 0 #CD8066,0 8px 14px rgba(120,50,30,.35);animation:titleIn 1s cubic-bezier(.2,.9,.3,1.2) 1.6s both;transform-origin:50% 100%}
+#intro .tag{color:#fff;opacity:.95;font-size:15px;letter-spacing:.04em;animation:iup .8s ease 1.9s both}
+#intro .ayah{margin-top:22px;max-width:440px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:22px;padding:18px 20px;text-align:center;box-shadow:0 18px 40px rgba(150,70,40,.28);animation:cardIn 1s cubic-bezier(.2,.9,.3,1.1) 2.2s both;transform-origin:50% 0}
+#intro .ayah .quote{font-size:18px;color:#4A3B35}
 #intro .ayah .src{margin-top:8px}
 #intro .bar{position:absolute;left:50%;margin-left:-60px;bottom:calc(env(safe-area-inset-bottom) + 52px);width:120px;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
 #intro .bar i{display:block;height:100%;width:100%;background:#fff;transform-origin:0 50%;animation:bar var(--dur,6s) linear both}
-#intro .skip{position:absolute;left:0;right:0;text-align:center;bottom:calc(env(safe-area-inset-bottom) + 22px);color:#fff;opacity:.8;font-size:13px;animation:up .6s ease 2.6s both}
-#intro .sparkle{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;animation:spark 3.2s ease-in-out infinite}
-@keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-@keyframes roof{0%{transform:translateY(-60px) scaleY(.6);opacity:0}100%{transform:none;opacity:1}}
-@keyframes light{0%{fill:#E9C9A8}100%{fill:#FFD27A}}
-@keyframes door{0%{transform:scaleX(1)}50%{transform:scaleX(.35)}100%{transform:scaleX(1)}}
-@keyframes rise{0%{transform:translate(0,40px) scale(.2);opacity:0}60%{opacity:1}100%{transform:translate(0,0) scale(1);opacity:1}}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
-@keyframes moon{0%{transform:translate(-40px,30px) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
-@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.15);opacity:1}}
-@keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:0}30%{opacity:.7}100%{transform:translate(-14px,-40px) scale(1.6);opacity:0}}
-@keyframes ground{0%{transform:scaleX(0);opacity:0}100%{transform:none;opacity:1}}
-@keyframes glow{0%{opacity:.55}100%{opacity:.9}}
+#intro .skip{position:absolute;left:0;right:0;text-align:center;bottom:calc(env(safe-area-inset-bottom) + 22px);color:#fff;opacity:.85;font-size:13px;animation:iup .6s ease 2.6s both}
+@keyframes worldIn{0%{transform:translateZ(-900px) rotateX(10deg) rotateY(-280deg) scale(.2)}100%{transform:rotateX(-22deg) rotateY(-32deg)}}
+@keyframes worldSway{from{transform:rotateX(-22deg) rotateY(-32deg)}to{transform:rotateX(-16deg) rotateY(-52deg)}}
+@keyframes houseUp{from{transform:translateY(60px) scale(.05)}}
+@keyframes roofDrop{from{transform:translateY(-160px) var(--t);opacity:0}}
+@keyframes lightOn{0%{background:#E9C9A8}60%{background:#FFF1B8;filter:drop-shadow(0 0 14px #FFD27A)}100%{background:#FFD27A;filter:drop-shadow(0 0 8px rgba(255,210,122,.9))}}
+@keyframes groundIn{from{transform:translateY(50px) rotateX(90deg) scale(0)}}
+@keyframes moon3{from{transform:translateZ(-160px) translate(-80px,60px) rotate(-60deg);opacity:0}}
+@keyframes heartRise{0%{transform:translate3d(0,-60px,0) scale(.01)}100%{transform:translate3d(0,-185px,0) scale(1)}}
+@keyframes heartSpin{from{transform:rotateY(0) translateZ(var(--z,0))}to{transform:rotateY(360deg) translateZ(var(--z,0))}}
+@keyframes smoke3{0%{transform:translate3d(0,0,0) scale(.4);opacity:0}25%{opacity:.85}100%{transform:translate3d(-20px,-60px,0) scale(2);opacity:0}}
+@keyframes titleIn{0%{transform:perspective(500px) rotateX(-95deg) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes cardIn{0%{transform:perspective(700px) rotateX(70deg) translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes raysIn{from{opacity:0;transform:scale(.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes warp{0%{transform:translate3d(var(--x),var(--y),-900px);opacity:0}15%{opacity:1}100%{transform:translate3d(calc(var(--x) * 3),calc(var(--y) * 3),450px);opacity:0}}
+@keyframes iup{from{transform:translateY(16px);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.4}50%{opacity:1}}
 @keyframes bar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
-@keyframes spark{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:.9;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+@keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion: reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
 
 /* ============ Ночной режим ============ */
@@ -389,37 +431,54 @@ svg.dots .bx.wife{fill:var(--peach-l)}
 .mc.wife{background:var(--peach-l)}
 .mc:disabled{cursor:default;opacity:.85}
 @keyframes flip{from{transform:rotateY(90deg)}}
+.card.inbox{border:2px solid var(--peach);animation:inboxIn .5s cubic-bezier(.34,1.56,.64,1)}
+.card.inbox.req{border-color:var(--sage)}
+.card.inbox .bigic{font-size:40px}
+.pill{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:var(--danger);color:#fff;font-size:14px;font-weight:700;vertical-align:middle}
+@keyframes inboxIn{from{transform:scale(.94);opacity:0}}
+.progress.bag{background:var(--sand);margin:10px 0}
+.progress.bag i{background:var(--sage)}
+
+/* ============ Объёмные иконки ============ */
+.tile{transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.tile:active{transform:perspective(600px) rotateX(8deg) scale(.97)}
+.tile .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:30px;
+  background:radial-gradient(circle at 30% 22%,#fff 0,var(--peach-l) 55%,#F5CDBB 100%);
+  box-shadow:0 8px 14px -4px rgba(194,112,90,.35),inset 0 -5px 8px rgba(194,112,90,.18),inset 0 3px 3px rgba(255,255,255,.9);
+  flex:none;line-height:1;transform:perspective(300px) rotateX(6deg) rotateY(-6deg);text-shadow:0 4px 4px rgba(90,40,20,.25)}
+.tile:nth-child(3n+2) .ic{background:radial-gradient(circle at 30% 22%,#fff 0,var(--sage-l) 55%,#C6DDBF 100%);box-shadow:0 8px 14px -4px rgba(94,138,90,.35),inset 0 -5px 8px rgba(94,138,90,.18),inset 0 3px 3px rgba(255,255,255,.9)}
+.tile:nth-child(3n) .ic{background:radial-gradient(circle at 30% 22%,#fff 0,var(--gold-l) 55%,#EBD7A8 100%);box-shadow:0 8px 14px -4px rgba(184,145,63,.35),inset 0 -5px 8px rgba(184,145,63,.18),inset 0 3px 3px rgba(255,255,255,.9)}
+:root[data-theme=dark] .tile .ic{background:radial-gradient(circle at 30% 22%,#5A4238 0,#3E2A22 60%,#2E201A 100%);box-shadow:0 8px 14px -4px rgba(0,0,0,.5),inset 0 -5px 8px rgba(0,0,0,.3),inset 0 2px 2px rgba(255,255,255,.12)}
+.tabbar .ic{filter:drop-shadow(0 3px 2px rgba(90,40,20,.25)) grayscale(.6)}
+.tabbar button.on .ic{filter:drop-shadow(0 5px 4px rgba(90,40,20,.3))}
+.care-pick .ic,.hero .fruit{filter:drop-shadow(0 6px 6px rgba(90,40,20,.28))}
 
 </style>
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Заставка">
-  <svg class="scene" viewBox="0 0 200 190" aria-hidden="true">
-    <circle class="sky-glow" cx="100" cy="95" r="82" fill="#fff" opacity=".6"/>
-    <g class="moon"><path d="M40 20a18 18 0 1 0 14 30a14 14 0 1 1 -14 -30z" fill="#F6C75A" stroke="#fff" stroke-width="1.5"/></g>
-    <path class="star" d="M160 26l2.6 6 6.4.6-4.9 4.2 1.5 6.3-5.6-3.4-5.6 3.4 1.5-6.3-4.9-4.2 6.4-.6z" fill="#FFF6E0"/>
-    <path class="star" d="M178 64l1.6 3.6 3.9.4-3 2.6.9 3.8-3.4-2-3.4 2 .9-3.8-3-2.6 3.9-.4z" fill="#FFF6E0"/>
-    <path class="star" d="M20 80l1.6 3.6 3.9.4-3 2.6.9 3.8-3.4-2-3.4 2 .9-3.8-3-2.6 3.9-.4z" fill="#FFF6E0"/>
-    <path class="star" d="M128 12l1.3 2.9 3.1.3-2.4 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.4-2 3.1-.3z" fill="#FFF6E0"/>
-    <ellipse class="ground" cx="100" cy="172" rx="86" ry="12" fill="#A9C79F"/>
-    <g class="house">
-      <rect x="128" y="62" width="14" height="30" rx="2" fill="#C2705A"/>
-      <circle class="smoke" cx="135" cy="56" r="6" fill="#fff" opacity=".7"/>
-      <rect x="52" y="96" width="96" height="74" rx="8" fill="#FFF8F0" stroke="#E7C3AE" stroke-width="2"/>
-      <path class="roof" d="M42 102 L100 52 L158 102 Z" fill="#E3866A" stroke="#C2705A" stroke-width="3" stroke-linejoin="round"/>
-      <rect class="win" x="64" y="112" width="26" height="24" rx="5" fill="#E9C9A8" stroke="#C2705A" stroke-width="2.5"/>
-      <path d="M77 112v24M64 124h26" stroke="#C2705A" stroke-width="2"/>
-      <rect class="win" x="110" y="112" width="26" height="24" rx="5" fill="#E9C9A8" stroke="#C2705A" stroke-width="2.5"/>
-      <path d="M123 112v24M110 124h26" stroke="#C2705A" stroke-width="2"/>
-      <rect x="88" y="138" width="24" height="32" rx="12" fill="#B9644E"/>
-      <rect class="door" x="88" y="138" width="24" height="32" rx="12" fill="#C9775C"/>
-      <circle cx="106" cy="155" r="2" fill="#FFD27A"/>
-    </g>
-    <path class="bush" d="M30 172c-6 0-10-5-8-10 1-4 6-6 9-4 1-5 8-7 12-3 4-2 9 1 9 6 4 1 5 7 1 11z" fill="#8DAE89"/>
-    <path class="bush b2" d="M150 172c-5 0-8-4-6-8 1-3 5-5 7-3 1-4 6-5 9-2 3-2 7 1 7 5 3 1 4 6 1 8z" fill="#8DAE89"/>
-    <path class="heart" d="M100 44c-6-9-22-8-22 4 0 9 12 16 22 24 10-8 22-15 22-24 0-12-16-13-22-4z" fill="#E0586B" stroke="#fff" stroke-width="2.5"/>
-  </svg>
-  <h1 class="serif">Семья</h1>
+  <div class="i3-rays"></div>
+  <div class="i3-warp" id="i3warp"></div>
+  <div class="i3-stage" aria-hidden="true">
+    <div class="i3-world">
+      <div class="i3-moon"></div>
+      <div class="i3-star s1">✦</div><div class="i3-star s2">✦</div><div class="i3-star s3">✦</div><div class="i3-star s4">✦</div>
+      <div class="i3-ground"><div class="i3-shadow"></div></div>
+      <div class="i3-bush b1"></div><div class="i3-bush b2"></div><div class="i3-bush b3"></div>
+      <div class="i3-house">
+        <div class="f front"><span class="w w1"></span><span class="w w2"></span><span class="door"></span></div>
+        <div class="f back"></div>
+        <div class="f left"><span class="w w3"></span></div>
+        <div class="f right"><span class="w w3"></span></div>
+        <div class="gable gf"><span class="rw"></span></div><div class="gable gb"></div>
+        <div class="roof rr"></div><div class="roof rl"></div>
+        <div class="chim c1"></div><div class="chim c2"></div><div class="chim c3"></div>
+        <div class="smoke"></div>
+      </div>
+      <div class="i3-heart"><i style="--z:-6px"><svg viewBox="0 0 44 40"><path d="M22 8C16-1 0 0 0 12c0 9 12 16 22 26 10-10 22-17 22-26C44 0 28-1 22 8z"/></svg></i><i style="--z:-4px"><svg viewBox="0 0 44 40"><path d="M22 8C16-1 0 0 0 12c0 9 12 16 22 26 10-10 22-17 22-26C44 0 28-1 22 8z"/></svg></i><i style="--z:-2px"><svg viewBox="0 0 44 40"><path d="M22 8C16-1 0 0 0 12c0 9 12 16 22 26 10-10 22-17 22-26C44 0 28-1 22 8z"/></svg></i><i style="--z:0px"><svg viewBox="0 0 44 40"><path d="M22 8C16-1 0 0 0 12c0 9 12 16 22 26 10-10 22-17 22-26C44 0 28-1 22 8z"/></svg></i><i style="--z:2px"><svg viewBox="0 0 44 40"><path d="M22 8C16-1 0 0 0 12c0 9 12 16 22 26 10-10 22-17 22-26C44 0 28-1 22 8z"/></svg></i><i style="--z:4px"><svg viewBox="0 0 44 40"><path d="M22 8C16-1 0 0 0 12c0 9 12 16 22 26 10-10 22-17 22-26C44 0 28-1 22 8z"/></svg></i><i style="--z:6px"><svg viewBox="0 0 44 40"><path d="M22 8C16-1 0 0 0 12c0 9 12 16 22 26 10-10 22-17 22-26C44 0 28-1 22 8z"/></svg></i></div>
+    </div>
+  </div>
+  <h1 class="serif i3-title">Семья</h1>
   <div class="tag">с любовью и милосердием</div>
   <div class="ayah"><div class="quote" id="introQ"></div><div class="src" id="introS"></div></div>
   <div class="skip">Коснитесь, чтобы продолжить</div>
@@ -756,10 +815,24 @@ const PLAN = [
 
 /* Сумка в роддом — стандартный список */
 const BAG_DEFAULT = {
- 'Документы':['Паспорт','Обменная карта','Полис / направление','Родовой сертификат (если есть)','Телефон и зарядка'],
- 'Для мамы':['Халат и ночная сорочка (на пуговицах для кормления)','Тапочки моющиеся','Носки','Зубная щётка и паста','Расчёска, резинки','Послеродовые прокладки','Одноразовые трусы','Бюстгальтер для кормления','Вкладыши для груди','Крем для сосков','Бутылка воды','Перекус (финики, печенье)','Платок/одежда для выписки'],
- 'Для малыша':['Подгузники для новорождённых','Влажные салфетки','Боди или распашонки (2–3)','Ползунки/штанишки (2–3)','Шапочка','Носочки и царапки','Пелёнки','Одежда и конверт на выписку','Автокресло'],
+ 'Документы':['Паспорт','Обменная карта','Полис ОМС / ДМС','Направление на госпитализацию (если есть)','Родовой сертификат / договор с роддомом','СНИЛС','Результаты последних анализов и УЗИ','Паспорт мужа (для партнёрских родов) и его анализы (флюорография и др.)','Телефон, зарядка с длинным проводом (2–3 м), пауэрбанк','Немного наличных и банковская карта','Ручка и блокнот (записать время схваток, вопросы врачу)'],
+ 'В родзал':['Моющиеся тапочки (резиновые, легко надеть)','Тёплые носки (ноги часто мёрзнут)','Удобная ночная сорочка или футболка (если в роддоме разрешают свою)','Резинка или заколка для волос','Бутылка воды без газа 0,5 л со спортивной крышкой или трубочкой','Гигиеническая помада (губы сохнут)','Компрессионные чулки (если назначил врач, особенно при кесаревом)','Мячик или маленький теннисный мяч для массажа спины','Наушники и любимые суры / спокойная музыка','Небольшое полотенце или веер','Влажные салфетки','Конфеты или сухофрукты, финики (если разрешат перекус)'],
+ 'Для мамы после родов':['Халат','2–3 ночные сорочки на пуговицах (для кормления)','Бюстгальтер для кормления (1–2)','Вкладыши для груди','Крем для сосков (с ланолином)','Послеродовые прокладки (ночные, 2 упаковки)','Одноразовые сетчатые трусы (5–7 шт.)','Одноразовые пелёнки (впитывающие, 60×90)','Бандаж послеродовой (по назначению врача)','Кружка, ложка, тарелка (если роддом не выдаёт)','Удобный хиджаб / платок и одежда для посещений','Тёплая кофта или кардиган'],
+ 'Гигиена':['Зубная щётка и паста','Мыло жидкое / гель для душа','Средство для интимной гигиены','Шампунь','Расчёска','Полотенца: для тела и для рук','Туалетная бумага мягкая','Дезодорант без запаха','Бальзам для губ и крем для рук','Зеркальце','Пакеты для мусора и грязного белья'],
+ 'Для малыша':['Подгузники для новорождённых (размер 1, упаковка)','Влажные салфетки без запаха','Детский крем под подгузник','Пелёнки (2–3 тонких, 1–2 тёплых)','Боди или распашонки (3–4)','Ползунки или штанишки (3–4)','Человечки / слипы (2)','Шапочки тонкие (2)','Носочки (2 пары)','Варежки-царапки','Детское полотенце с уголком','Ватные диски и палочки с ограничителем','Пустышка (по желанию)','Ножницы детские с закруглёнными концами'],
+ 'На выписку':['Конверт или комбинезон по сезону','Одежда для малыша на выписку (боди, ползунки, шапочка)','Автокресло группы 0+ (заранее установить в машину)','Одежда для мамы по сезону (свободная, на размер больше)','Обувь для мамы удобная','Подарки / угощения для врачей и медсестёр (по желанию)'],
+ 'Для мужа':['Сменная обувь','Свободная одежда (хлопковая) для родзала','Перекус и вода для себя','Зарядка для телефона','Список телефонов родных для звонков','Молитвенный коврик / телефон с временем намаза'],
+ 'Что уточнить заранее':['Список вещей, который требует ваш роддом','Можно ли свою одежду или только роддомовскую','Можно ли партнёрские роды и какие анализы нужны мужу','Нужны ли прозрачные пакеты вместо сумок','Дорога до роддома и номер такси / машина готова','Сумка собрана к 36 неделе и стоит у двери'],
 };
+const BAG_TIPS = [
+ 'Соберите сумку к 34–36 неделе — роды могут начаться раньше срока.',
+ 'Многие роддома принимают вещи только в прозрачных пакетах — уточните заранее.',
+ 'Удобно собрать три пакета: «в родзал», «для палаты» и «на выписку» — последний муж привезёт позже.',
+ 'Документы держите в отдельной папке, сверху — паспорт и обменная карта.',
+ 'Не берите много: в палате мало места, а всё недостающее муж может привезти.',
+ 'Новую одежду малыша заранее постирайте детским средством и прогладьте.',
+];
+
 
 /* Что происходит в организме — подробнее, по этапам беременности.
    phys — физически, horm — гормоны, emo — эмоционально и морально. */
@@ -1392,6 +1465,7 @@ V.home = () => {
   const greet = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 17 ? 'Добрый день' : h < 23 ? 'Добрый вечер' : 'Доброй ночи';
   let s = `<div class="hello"><div class="sub">${greet} · ${fmtDate(todayStr(), true)}</div><h1>Ассаляму алейкум, ${esc(myName())}!</h1>${syncBadge()}</div>`;
   if (Sync.configured() && !Sync.linked()) s += `<div class="card rose tap" data-go="settings/sync"><div class="row"><div style="font-size:38px">💞</div><div class="grow"><h3 style="margin:0 0 4px">Подключите ${isH() ? 'жену' : 'мужа'}</h3><p class="sub small" style="margin:0">Создайте код семьи и отправьте ${isH() ? 'ей' : 'ему'} — и вы будете видеть ответы и записи друг друга.</p></div><span style="font-size:22px;color:var(--muted)">›</span></div></div>`;
+  s += homeInbox();
   s += gameHomeCard();
   s += remindersDue();
   s += checkinHome();
@@ -1415,7 +1489,7 @@ V.home = () => {
   const all = ISLAM.filter(x => x.id === 'ayat' || x.id === 'hadith').flatMap(x => x.items);
   const q = all[(dayNum() * 7) % all.length];
   s += `<div class="card gold tap" data-go="islam"><h3>🌙 Напоминание дня</h3><div class="quote">${esc(q.t)}</div><div class="src">${esc(q.src)}</div></div>`;
-  s += `<div class="grid">${tile('preg/diary/all', '📔', 'Дневник')}${tile('preg/labs', '🩸', 'Анализы')}${tile('us/reminders', '⏰', 'Напоминания')}${tile('us/notes', '🗒️', 'Заметки')}${tile('preg/food', '🥗', 'Питание')}${tile('islam/dua', '🤲', 'Дуа')}${tile('us/game', '🎲', 'Игра вдвоём')}</div>`;
+  s += `<div class="grid">${tile('us/shop', '🛒', 'Покупки')}${tile('us/req', '🙏', 'Просьбы')}${tile('preg/diary/all', '📔', 'Дневник')}${tile('preg/labs', '🩸', 'Анализы')}${tile('us/reminders', '⏰', 'Напоминания')}${tile('us/notes', '🗒️', 'Заметки')}${tile('preg/food', '🥗', 'Питание')}${tile('islam/dua', '🤲', 'Дуа')}${tile('us/game', '🎲', 'Игра вдвоём')}</div>`;
   return s;
 };
 
@@ -1677,10 +1751,13 @@ function labEditor(code, id) {
 function bagView() {
   const arr = list('bag');
   let s = hdr('Сумка в роддом', 'preg', `<button class="iconbtn" data-act="addBag" aria-label="Добавить">＋</button>`);
-  if (!arr.length) return s + `<div class="card soft"><h3>👜 Список пока пуст</h3><p class="sub">Можно заполнить стандартным списком и потом отредактировать.</p><button class="btn" data-act="fillBag">Заполнить стандартным списком</button></div>`;
+  const tipsCard = `<details class="card soft carecat"><summary><span>💡 Советы по сборам</span></summary><div style="padding:0 18px 14px">${tips(BAG_TIPS)}</div></details>`;
+  if (!arr.length) return s + `<div class="card soft"><h3>👜 Список пока пуст</h3><p class="sub">Заполните подробным списком (${Object.values(BAG_DEFAULT).flat().length} вещей по разделам) и потом отредактируйте под свой роддом.</p><button class="btn" data-act="fillBag">Заполнить списком</button></div>` + tipsCard;
   const done = arr.filter(i => i.data.done).length;
-  s += `<p class="sub">Собрано ${done} из ${arr.length}</p>`;
-  for (const grp of Object.keys(BAG_DEFAULT)) {
+  const have = new Set(arr.map(i => i.data.text)), missing = Object.values(BAG_DEFAULT).flat().filter(t => !have.has(t)).length;
+  s += `<div class="card"><div class="row between"><b>Собрано ${done} из ${arr.length}</b><span class="sub small">${Math.round(done / arr.length * 100)}%</span></div><div class="progress bag"><i style="width:${done / arr.length * 100}%"></i></div>
+    ${missing ? `<button class="btn sm ghost" data-act="fillBag">＋ Добавить новые вещи из списка (${missing})</button>` : ''}</div>` + tipsCard;
+  for (const grp of [...new Set([...Object.keys(BAG_DEFAULT), ...arr.map(i => i.data.group || 'Для мамы')])]) {
     const a = arr.filter(i => (i.data.group || 'Для мамы') === grp).sort((x, y) => x.data._created - y.data._created);
     if (!a.length) continue;
     s += `<h2>${grp}</h2><div class="card">${a.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editBag" data-id="${i.id}">${esc(i.data.text)}</div></div>`).join('')}</div>`;
@@ -1740,9 +1817,13 @@ V.us = (sub, arg) => {
   if (sub === 'reminders') return remindersView();
   if (sub === 'checkin') return checkinHistory();
   if (sub === 'game') return gameView(arg);
+  if (sub === 'shop') return shopView();
+  if (sub === 'req') return reqView(arg);
   let s = hdr('Мы');
   s += checkinHome();
   s += `<div class="grid">
+    ${tile('us/shop', '🛒', 'Покупки', list('shop').filter(i => !i.data.done).length + ' в списке')}
+    ${tile('us/req', '🙏', 'Просьбы', myReqs().length ? myReqs().length + ' мне' : 'помочь друг другу')}
     ${tile('us/game', '🎲', 'Игры для двоих', '5 игр на одном телефоне')}
     ${tile('us/checkin', '📝', 'Опросы', 'история состояний')}
     ${tile('us/love/wife', '🌸', 'Что любит жена')}
@@ -1851,6 +1932,9 @@ V.settings = (sub) => {
     <p class="sub small" style="margin:0">От этого зависит, какие советы показываются первыми.</p></div>`;
   const tp = themePref();
   s += `<div class="card"><h3>🎨 Оформление</h3><div class="seg theme3" style="margin:0">${[['light', '☀️ Дневной'], ['dark', '🌙 Ночной'], ['auto', '📱 Как в телефоне']].map(([k, n]) => `<button class="${tp === k ? 'on' : ''}" data-act="setTheme" data-t="${k}">${n}</button>`).join('')}</div></div>`;
+  const np = 'Notification' in window ? Notification.permission : 'none';
+  s += `<div class="card"><h3>🔔 Уведомления</h3><p class="sub small">Покупки, просьбы и аяты от ${isH() ? 'жены' : 'мужа'} появляются на главной сразу. Чтобы приходили и уведомления телефона — разрешите их.</p>
+    ${np === 'granted' ? '<p class="small" style="margin:0">✅ Уведомления включены</p>' : `<button class="btn sm ghost" data-act="askNotify">Разрешить уведомления</button>`}</div>`;
   s += `<div class="card"><h3>🤰 Беременность</h3><p>${p ? `Срок: <b>${termText(p)}</b><br>ПДР: <b>${fmtDate(p.due)}</b>` : 'Срок не указан'}</p><button class="btn sm ghost" data-act="pregSetup">${p ? 'Изменить срок' : 'Указать срок'}</button></div>`;
   s += `<div class="card tap" data-go="settings/sync"><div class="row between"><h3 style="margin:0">📱 Связать телефоны мужа и жены</h3><span style="font-size:22px;color:var(--muted)">›</span></div>
     <p class="sub small" style="margin:6px 0 0">${Sync.linked() ? `Связано · код семьи ${esc(L.family.code)}` : 'Не связано — данные только на этом телефоне'}</p></div>`;
@@ -1931,7 +2015,7 @@ A.saveEntity = () => {
   closeSheet(); render(); toast('Сохранено ✓');
 };
 A.deleteEntity = () => { if (!ctx || !confirm('Удалить эту запись?')) return; del(ctx.id); closeSheet(); render(); toast('Удалено'); };
-A.toggleDone = el => { const it = getItem(el.dataset.id); if (!it) return; put(it.col, { ...it.data, done: !it.data.done }, it.id); render(); };
+A.toggleDone = el => { const it = getItem(el.dataset.id); if (!it) return; const done = !it.data.done; put(it.col, { ...it.data, done, doneAt: done ? Date.now() : 0 }, it.id); if (it.col === 'req' && done) toast('Выполнено ✓ ' + partnerName() + ' увидит'); render(); Sync.schedule(300); };
 
 A.addDiary = el => {
   const type = el.dataset.type;
@@ -2015,7 +2099,7 @@ A.rndIdea = el => { const ideas = CARE_MORE[el.dataset.who].flatMap(c => c.items
 A.rndToList = el => { put('care', { text: $('#rndIdea').textContent, for: el.dataset.for, done: false }); toast('Добавлено ✓'); render(); };
 A.addBag = () => editor({ col: 'bag', title: '👜 Вещь в сумку', fields: BAG_FIELDS, defaults: { group: 'Для мамы' }, validate: d => !d.text ? 'Напишите вещь' : '' });
 A.editBag = el => editor({ col: 'bag', id: el.dataset.id, title: '👜 Вещь в сумку', fields: BAG_FIELDS });
-A.fillBag = () => { let k = 0; for (const [grp, arr] of Object.entries(BAG_DEFAULT)) for (const t of arr) put('bag', { text: t, group: grp, done: false, _created: Date.now() + k++ }); render(); };
+A.fillBag = () => { const have = new Set(list('bag').map(i => i.data.text)); let k = 0; for (const [grp, arr] of Object.entries(BAG_DEFAULT)) for (const t of arr) if (!have.has(t)) put('bag', { text: t, group: grp, done: false, _created: Date.now() + k++ }); render(); toast(`Добавлено: ${k}`); };
 
 A.setTheme = el => { try { localStorage.setItem(THEME_KEY, el.dataset.t); } catch (e) {} applyTheme(); render(); };
 A.saveName = () => { L.name = $('#setName').value.trim(); saveL(); put('profile', { name: L.name, role: L.role }, 'profile_' + L.role); toast('Сохранено ✓'); render(); };
@@ -2474,9 +2558,119 @@ function quickGame(id) {
   return null;
 }
 
+/* ============ Покупки и просьбы ============ */
+const SHOP_CATS = ['🥦 Продукты', '💊 Аптека', '👶 Для малыша', '🏠 Для дома', '🛍 Другое'];
+const REQ_QUICK = ['Постирать мою одежду', 'Вынести мусор', 'Убрать лоток котёнка', 'Помыть посуду', 'Пропылесосить', 'Приготовить ужин', 'Сходить в магазин', 'Забрать посылку', 'Погладить одежду', 'Полить цветы', 'Сделать массаж', 'Заправить кровать'];
+function seenTs(k) { return (L.seen && L.seen[k]) || 0; }
+function markSeen(k) { L.seen = { ...(L.seen || {}), [k]: Date.now() }; saveL(); updateBadge(); }
+const newShop = () => list('shop').filter(i => !i.data.done && i.data._by === other() && i.data._created > seenTs('shop'));
+const myReqs = () => list('req').filter(i => i.data.to === L.role && !i.data.done);
+const newReqs = () => myReqs().filter(i => i.data._created > seenTs('req'));
+const doneForMe = () => list('req').filter(i => i.data._by === L.role && i.data.done && (i.data.doneAt || 0) > seenTs('reqDone'));
+function updateBadge() {
+  const n = newShop().length + newReqs().length + list('msg').filter(m => m.data.to === L.role && !m.data.read).length;
+  try { if (navigator.setAppBadge) n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } catch (e) {}
+}
+function homeInbox() {
+  let s = '';
+  const ns = newShop(), rq = myReqs(), dn = doneForMe();
+  if (ns.length) s += `<div class="card inbox shop tap" data-go="us/shop"><div class="row"><div class="bigic">🛒</div><div class="grow"><h3 style="margin:0 0 2px">${esc(partnerName())} ${pg('прислал', 'прислала')} список покупок</h3>
+    <p class="small" style="margin:0">${ns.slice(0, 4).map(i => esc(i.data.text)).join(', ')}${ns.length > 4 ? ` и ещё ${ns.length - 4}` : ''}</p></div><span class="pill">${ns.length}</span></div></div>`;
+  if (rq.length) s += `<div class="card inbox req"><h3>🙏 Просьбы ${isH() ? 'жены' : 'мужа'} <span class="pill">${rq.length}</span></h3>${rq.slice(0, 5).map(r => `<div class="li">${checkBtn(r)}<div class="body" data-go="us/req">${esc(r.data.text)}${r.data.urgent ? ' <span class="badge red">срочно</span>' : ''}</div></div>`).join('')}
+    ${rq.length > 5 ? `<button class="link" data-go="us/req">Все просьбы ›</button>` : ''}</div>`;
+  if (dn.length) s += `<div class="card sage tap" data-act="ackDone"><h3>✅ ${esc(partnerName())} ${pg('выполнил', 'выполнила')} вашу просьбу</h3><p class="small" style="margin:0">${dn.map(i => esc(i.data.text)).join(', ')}</p><p class="sub small" style="margin:6px 0 0">Скажите спасибо 🤍 (нажмите, чтобы скрыть)</p></div>`;
+  return s;
+}
+A.ackDone = () => { markSeen('reqDone'); render(); };
+
+function shopView() {
+  setTimeout(() => markSeen('shop'), 1500);
+  const arr = list('shop');
+  const act = arr.filter(i => !i.data.done), done = arr.filter(i => i.data.done).sort((a, b) => b.updated_at - a.updated_at);
+  const fresh = new Set(newShop().map(i => i.id));
+  let s = hdr('Покупки', 'us');
+  s += `<div class="card"><div class="inline"><input id="shopIn" placeholder="Что купить? Например: молоко" enterkeyhint="done" data-enter="shopAdd" autocomplete="off"><button class="btn sm" data-act="shopAdd">＋</button></div>
+    <div class="chips" id="shopCat" style="margin-bottom:0">${SHOP_CATS.map((c, i) => `<button class="chip ${i === (ctxShopCat || 0) ? 'on' : ''}" data-act="shopCat" data-i="${i}">${c}</button>`).join('')}</div>
+    <p class="sub small" style="margin:8px 0 0">${Sync.linked() ? `${isH() ? 'Жена' : 'Муж'} сразу увидит список у себя на главной.` : 'Свяжите телефоны в Настройках, чтобы список видели оба.'}</p></div>`;
+  if (!act.length) s += empty('🛒', 'Список пуст. Добавьте, что нужно купить.');
+  for (const c of SHOP_CATS) {
+    const a = act.filter(i => (i.data.cat || SHOP_CATS[4]) === c).sort((x, y) => x.data._created - y.data._created);
+    if (!a.length) continue;
+    s += `<h2>${c}</h2><div class="card">${a.map(i => `<div class="li">${checkBtn(i)}<div class="body" data-act="shopEdit" data-id="${i.id}">${esc(i.data.text)}${i.data.qty ? ` <span class="sub">· ${esc(i.data.qty)}</span>` : ''}${fresh.has(i.id) ? ' <span class="badge">новое</span>' : ''}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>`;
+  }
+  if (done.length) s += `<h2>Куплено ✓</h2><div class="card">${done.slice(0, 30).map(i => `<div class="li">${checkBtn(i)}<div class="body done">${esc(i.data.text)}</div></div>`).join('')}</div><button class="btn ghost" data-act="shopClear">Убрать купленное</button>`;
+  return s;
+}
+let ctxShopCat = 0;
+A.shopCat = el => { ctxShopCat = Number(el.dataset.i); $$('#shopCat .chip').forEach((c, i) => c.classList.toggle('on', i === ctxShopCat)); };
+A.shopAdd = () => {
+  const inp = $('#shopIn'), v = inp.value.trim(); if (!v) return;
+  v.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).forEach((t, k) => put('shop', { text: t, cat: SHOP_CATS[ctxShopCat], done: false, _created: Date.now() + k }));
+  inp.value = ''; render(); setTimeout(() => $('#shopIn') && $('#shopIn').focus(), 0); Sync.schedule(300);
+};
+A.shopEdit = el => editor({ col: 'shop', id: el.dataset.id, title: '🛒 Покупка', fields: [['text', 'Что купить', 'text'], ['qty', 'Сколько (необязательно)', 'text'], ['cat', 'Раздел', 'pick', SHOP_CATS]] });
+A.shopClear = () => { list('shop').filter(i => i.data.done).forEach(i => del(i.id)); render(); };
+
+function reqView(tab) {
+  setTimeout(() => markSeen('req'), 1500);
+  tab = tab === 'mine' ? 'mine' : 'tome';
+  const p = isH() ? 'жены' : 'мужа', pp = isH() ? 'жену' : 'мужа';
+  let s = hdr('Просьбы', 'us', `<button class="iconbtn" data-act="reqAdd" aria-label="Попросить">＋</button>`);
+  s += `<div class="seg"><button class="${tab === 'tome' ? 'on' : ''}" data-go="us/req/tome">📥 Мне (${myReqs().length})</button><button class="${tab === 'mine' ? 'on' : ''}" data-go="us/req/mine">📤 Я ${g('попросил', 'попросила')}</button></div>`;
+  if (tab === 'tome') {
+    const a = list('req').filter(i => i.data.to === L.role).sort((x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created)).slice(0, 40);
+    s += a.length ? `<div class="card">${a.map(r => `<div class="li">${checkBtn(r)}<div class="body ${r.data.done ? 'done' : ''}">${esc(r.data.text)}${r.data.urgent && !r.data.done ? ' <span class="badge red">срочно</span>' : ''}<div class="meta">от ${esc(partnerName())} · ${relDay(toISO(new Date(r.data._created)))}${r.data.note ? ' · ' + esc(r.data.note) : ''}</div></div></div>`).join('')}</div>` : empty('📥', `Просьб от ${p} пока нет.`);
+  } else {
+    s += `<div class="card"><h3>Попросить ${pp}</h3><div class="inline"><input id="reqIn" placeholder="Например: вынести мусор" enterkeyhint="send" data-enter="reqQuick" autocomplete="off"><button class="btn sm" data-act="reqQuick">Попросить</button></div>
+      <div class="chips" style="margin-bottom:0">${REQ_QUICK.map(t => `<button class="chip" data-act="reqQuick" data-t="${t}">${t}</button>`).join('')}</div></div>`;
+    const a = list('req').filter(i => i.data._by === L.role).sort((x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created)).slice(0, 40);
+    s += a.length ? `<div class="card">${a.map(r => `<div class="li"><div class="check ${r.data.done ? 'on' : ''}" style="cursor:default">${r.data.done ? '✓' : ''}</div><div class="body ${r.data.done ? 'done' : ''}" data-act="reqEdit" data-id="${r.id}">${esc(r.data.text)}<div class="meta">${r.data.done ? 'выполнено ✓' : 'ждёт'} · ${relDay(toISO(new Date(r.data._created)))}</div></div></div>`).join('')}</div>` : '';
+  }
+  return s;
+}
+const REQ_FIELDS = [['text', 'Просьба', 'text'], ['note', 'Комментарий', 'text'], ['urgent', 'Срочность', 'pick', ['Не срочно', 'Срочно']]];
+A.reqAdd = () => editor({ col: 'req', title: `🙏 Попросить ${isH() ? 'жену' : 'мужа'}`, fields: REQ_FIELDS, defaults: { urgent: 'Не срочно' }, base: { to: other(), done: false }, validate: d => { d.urgent = d.urgent === 'Срочно'; return !d.text ? 'Напишите просьбу' : ''; } });
+A.reqEdit = el => editor({ col: 'req', id: el.dataset.id, title: '🙏 Просьба', fields: [['text', 'Просьба', 'text'], ['note', 'Комментарий', 'text']] });
+A.reqQuick = el => {
+  const inp = $('#reqIn'); const t = el.dataset.t || (inp && inp.value.trim()); if (!t) return;
+  put('req', { text: t, to: other(), done: false, urgent: false }); if (inp && !el.dataset.t) inp.value = '';
+  Sync.schedule(300); render(); toast(`Отправлено ${isH() ? 'жене' : 'мужу'} 🙏`);
+};
+
+/* Уведомления о новом от партнёра */
+function notifyFresh(rows) {
+  const msgs = [];
+  for (const r of rows) {
+    const d = r.data; if (!d) continue;
+    if (r.col === 'shop' && d._by === other() && !d.done) msgs.push(['shop', `🛒 ${partnerName()}: купить ${d.text}`]);
+    if (r.col === 'req' && d.to === L.role && !d.done && r.isNew) msgs.push(['req', `🙏 ${partnerName()} просит: ${d.text}`]);
+    if (r.col === 'req' && d._by === L.role && d.done && r.becameDone) msgs.push(['done', `✅ ${partnerName()} ${pg('выполнил', 'выполнила')}: ${d.text}`]);
+    if (r.col === 'msg' && d.to === L.role && r.isNew) msgs.push(['msg', `💌 ${partnerName()} ${pg('отправил', 'отправила')} вам аят`]);
+  }
+  if (!msgs.length) return;
+  const shops = msgs.filter(m => m[0] === 'shop');
+  const lines = msgs.filter(m => m[0] !== 'shop').map(m => m[1]);
+  if (shops.length) lines.unshift(shops.length > 1 ? `🛒 ${partnerName()} ${pg('прислал', 'прислала')} список покупок (${shops.length})` : shops[0][1]);
+  toast(lines[0], 4000);
+  sysNotify(lines.join('\n'));
+  updateBadge();
+}
+function sysNotify(body) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification('Семья', { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'semya' }));
+    else new Notification('Семья', { body, icon: 'icon-192.png' });
+  } catch (e) {}
+}
+A.askNotify = async () => {
+  if (!('Notification' in window)) return toast('На iPhone уведомления работают, когда приложение добавлено на экран «Домой» (iOS 16.4+)', 5000);
+  const p = await Notification.requestPermission(); render();
+  toast(p === 'granted' ? 'Уведомления включены ✓' : 'Уведомления не разрешены', 3000);
+};
+
 /* ============ Синхронизация (Supabase REST) ============ */
 const Sync = {
-  state: 'idle', timer: null, busy: false, lastError: '',
+  state: 'idle', timer: null, busy: false, lastError: '', fresh: [],
   cfg() { return { url: (SUPABASE_URL || L.sbUrl || '').replace(/\/+$/, ''), key: SUPABASE_KEY || L.sbKey || '' }; },
   configured() { const c = this.cfg(); return !!(c.url && c.key); },
   linked() { return this.configured() && !!L.session && !!L.family; },
@@ -2549,7 +2743,9 @@ const Sync = {
     this.busy = true; this.setState('busy');
     try {
       await this.push();
+      this.fresh = [];
       const changed = await this.pull();
+      if (this.fresh.length) notifyFresh(this.fresh.filter(f => f.isNew || f.becameDone));
       L.lastSync = Date.now(); saveL();
       this.setState('ok');
       if (changed) render();
@@ -2584,6 +2780,7 @@ const Sync = {
         const id = r.id.slice(fam.length + 1), cur = items.get(id);
         if (!cur || r.updated_at > cur.updated_at || (r.updated_at === cur.updated_at && !cur.dirty)) {
           if (!cur || r.updated_at !== cur.updated_at) changed = true;
+          if (L.lastSync && r.data && !r.deleted && (!cur || r.updated_at !== cur.updated_at) && ['shop', 'req', 'msg'].includes(r.col)) this.fresh.push({ col: r.col, data: r.data, isNew: !cur || cur.deleted, becameDone: !!(r.data.done && !(cur && cur.data && cur.data.done)) });
           const it = { id, col: r.col, data: r.data, deleted: r.deleted, updated_at: r.updated_at, dirty: 0 };
           items.set(id, it); idb.put(it);
         }
@@ -2660,15 +2857,16 @@ function introStart() {
   document.getElementById('introS').textContent = q.src;
   const dur = Math.min(10, 5.5 + q.t.length / 45);
   el.style.setProperty('--dur', dur + 's');
-  for (let i = 0; i < 10; i++) {
-    const sp = document.createElement('span'); sp.className = 'sparkle';
-    sp.style.cssText = `left:${5 + Math.random() * 90}%;top:${5 + Math.random() * 55}%;animation-delay:${(Math.random() * 3).toFixed(2)}s;width:${4 + Math.random() * 6}px;height:${4 + Math.random() * 6}px`;
-    el.appendChild(sp);
+  const warp = document.getElementById('i3warp');
+  if (warp) for (let i = 0; i < 36; i++) {
+    const b = document.createElement('b'), ang = Math.random() * Math.PI * 2, rad = 40 + Math.random() * 160;
+    b.style.cssText = `--x:${(Math.cos(ang) * rad).toFixed(0)}px;--y:${(Math.sin(ang) * rad).toFixed(0)}px;--d:${(2.2 + Math.random() * 2.5).toFixed(2)}s;--del:${(Math.random() * 3).toFixed(2)}s;width:${(2 + Math.random() * 4).toFixed(1)}px;height:${(2 + Math.random() * 4).toFixed(1)}px`;
+    warp.appendChild(b);
   }
   let done = false;
   const close = () => { if (done) return; done = true; el.classList.add('out'); setTimeout(() => el.remove(), 650); };
   el.addEventListener('click', close);
-  setTimeout(close, dur * 1000);
+  if (!/introhold/.test(location.search)) setTimeout(close, dur * 1000);
 }
 
 (async function init() {
@@ -2681,7 +2879,8 @@ function introStart() {
   } catch (e) { console.error(e); setTimeout(() => toast('Хранилище недоступно — данные не сохранятся', 4000), 500); }
   render();
   Sync.run();
-  setInterval(() => { if (!document.hidden) Sync.run(); }, 20000);
+  setInterval(() => { if (!document.hidden) Sync.run(); }, 10000);
+  updateBadge();
   setInterval(remindersTick, 30000); remindersTick();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
