@@ -723,6 +723,13 @@ button,.tile,.qa,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-c
 /* фон одного цвета на всю высоту экрана, даже на коротких страницах */
 html{background:var(--bg);min-height:100%}
 body{background:transparent;min-height:100vh;min-height:100dvh}
+/* фон-«облака» без размытия (на iPhone размытие давало резкую границу посреди экрана) */
+.aurora{inset:0;filter:none;opacity:1;overflow:hidden;transform:translateZ(0)}
+.aurora i{width:120vmax;height:120vmax;border-radius:0;will-change:transform}
+.aurora i:nth-child(1){left:-60vmax;top:-60vmax;background:radial-gradient(closest-side,rgba(240,201,182,.55),rgba(240,201,182,0))}
+.aurora i:nth-child(2){right:-70vmax;top:-10vmax;left:auto;background:radial-gradient(closest-side,rgba(213,224,205,.5),rgba(213,224,205,0))}
+.aurora i:nth-child(3){left:-30vmax;bottom:-75vmax;top:auto;background:radial-gradient(closest-side,rgba(243,226,188,.5),rgba(243,226,188,0))}
+:root[data-theme=dark] .aurora{opacity:.13}
 
 </style>
 </head>
