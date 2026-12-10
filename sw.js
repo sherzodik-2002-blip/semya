@@ -1,5 +1,5 @@
 // Офлайн-режим: сначала сеть, без сети — из кэша. Запросы к облаку не кэшируются.
-const CACHE = 'semya-v7';
+const CACHE = 'semya-v8';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

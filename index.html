@@ -395,6 +395,12 @@ svg.dots .bx.wife{fill:var(--peach-l)}
 .tabbar button.on .ic{filter:drop-shadow(0 5px 4px rgba(90,40,20,.3))}
 .care-pick .ic,.hero .fruit{filter:drop-shadow(0 6px 6px rgba(90,40,20,.28))}
 
+/* Поиск по анализам */
+.lsearch{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:3;margin:12px 0 6px}
+.lsearch input{width:100%;font:inherit;font-size:16px;padding:12px 16px 12px 42px;border-radius:16px;border:1px solid var(--line);background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23A08A7C' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M12.5 12.5 17 17'/%3E%3C/svg%3E") no-repeat 15px 50%;color:inherit;box-shadow:0 6px 18px rgba(120,80,50,.08);-webkit-appearance:none;appearance:none}
+.lsearch input:focus{outline:none;border-color:#C98B73}
+.li[hidden],.lgrp[hidden],.empty[hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -1474,7 +1480,7 @@ V.preg = (sub, arg) => {
   if (sub === 'weeks') return weeksView();
   if (sub === 'diary') return diaryView(arg || 'all');
   if (sub === 'hcg') return hcgView();
-  if (sub === 'labs') return labsView();
+  if (sub === 'labs') return labsView(arg);
   if (sub === 'lab') return labView(arg);
   if (sub === 'bag') return bagView();
   if (sub === 'plan') return planView();
@@ -1629,28 +1635,76 @@ function labStatus(x, v) {
   return '';
 }
 const labEntries = code => list('diary').filter(i => i.data.type === 'lab' && i.data.code === code).sort((a, b) => (a.data.date || '').localeCompare(b.data.date || ''));
-function labsView() {
+/* Поиск по анализам: фильтруем строки прямо в DOM, без перерисовки — клавиатура не закрывается */
+let labQ = '', labsTab = '';
+const labKey = t => String(t || '').toLowerCase().replace(/ё/g, 'е');
+const labMatch = (key, q) => !q || labKey(q).split(/\s+/).filter(Boolean).every(w => key.includes(w));
+function labFilter(q) {
+  labQ = q;
+  let shown = 0;
+  $$('#view [data-s]').forEach(r => { const ok = labMatch(r.dataset.s, q); r.hidden = !ok; if (ok) shown++; });
+  $$('#view .lgrp').forEach(g => { g.hidden = !g.querySelector('[data-s]:not([hidden])'); });
+  const none = $('#labNone'); if (none) none.hidden = !q.trim() || shown > 0;
+}
+document.addEventListener('input', e => { if (e.target.id === 'labSearch') labFilter(e.target.value); });
+const labLast = e => e.length ? e[e.length - 1] : null;
+function labValue(x, last) {
+  return x.kind === 'num' ? `<b>${fmtNum(last.data.value)}</b> ${esc(x.unit || '')} ${labStatus(x, last.data.value)}` : esc((last.data.result || '').slice(0, 60));
+}
+const timesRu = n => n + ' ' + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'раза' : 'раз');
+function labsView(tab) {
+  const done = tab === 'done'; labsTab = done ? 'done' : '';
+  const desc = (a, b) => (b.data.date || '').localeCompare(a.data.date || '');
+  const hcgAll = list('diary').filter(i => i.data.type === 'hcg').sort(desc);
+  const tests = list('diary').filter(i => i.data.type === 'test').sort(desc);
+  const doneLabs = LABS.flatMap(g => g.items.map(x => ({ x, g: g.g, e: labEntries(x.id) }))).filter(o => o.e.length)
+    .sort((a, b) => (labLast(b.e).data.date || '').localeCompare(labLast(a.e).data.date || ''));
+  const nDone = doneLabs.length + (hcgAll.length ? 1 : 0) + tests.length;
+  let visible = 0;
+  const hid = key => { if (labMatch(key, labQ)) { visible++; return ''; } return ' hidden'; };
   let s = hdr('Анализы', 'preg');
-  s += `<p class="sub">Записывайте результаты — приложение покажет динамику и подскажет, укладываются ли они в обычные нормы при беременности.</p>`;
-  const hcg = list('diary').filter(i => i.data.type === 'hcg').sort((a, b) => b.data.date.localeCompare(a.data.date))[0];
-  s += `<div class="card tap" data-go="preg/hcg"><div class="row"><div style="font-size:30px">🧪</div><div class="grow"><b>ХГЧ</b><div class="sub small">${hcg ? `${fmtNum(hcg.data.value)} мМЕ/мл · ${fmtDate(hcg.data.date)}` : 'рост, удвоение и срок'}</div></div><span class="chev">›</span></div></div>`;
-  for (const g of LABS) {
-    s += `<h2>${g.g}</h2><div class="card">`;
-    s += g.items.map(x => {
-      const e = labEntries(x.id), last = e[e.length - 1];
-      const val = last ? (x.kind === 'num' ? `<b>${fmtNum(last.data.value)}</b> ${esc(x.unit || '')} ${labStatus(x, last.data.value)}` : esc((last.data.result || '').slice(0, 60))) : '';
-      return `<div class="li tap" data-go="preg/lab/${x.id}"><div class="body">${esc(x.n)}<div class="meta">${last ? val + ' · ' + fmtDate(last.data.date) : 'нет результатов'}</div></div><span class="chev">›</span></div>`;
-    }).join('');
-    s += `</div>`;
+  s += `<div class="seg" style="margin-top:4px"><button class="${!done ? 'on' : ''}" data-go="preg/labs">Все анализы</button><button class="${done ? 'on' : ''}" data-go="preg/labs/done">✅ Сданные${nDone ? ` (${nDone})` : ''}</button></div>`;
+  s += `<div class="lsearch"><input type="search" id="labSearch" placeholder="Поиск: ферритин, ТТГ, глюкоза, моча…" value="${esc(labQ)}" autocomplete="off" enterkeyhint="search"></div>`;
+  const hcgKey = labKey('ХГЧ хгч hcg бета гормон беременности');
+  const hcgRow = hcg => `<div class="li tap" data-go="preg/hcg" data-s="${hcgKey}"${hid(hcgKey)}><div style="font-size:24px">🧪</div><div class="body"><b>ХГЧ</b><div class="meta">${hcg ? `${fmtNum(hcg.data.value)} мМЕ/мл · ${fmtDate(hcg.data.date)}${hcgAll.length > 1 ? ' · сдавали ' + timesRu(hcgAll.length) : ''}` : 'рост, удвоение и срок'}</div></div><span class="chev">›</span></div>`;
+  if (done) {
+    if (!nDone) return s + empty('🧾', 'Здесь появятся анализы, которые вы уже сдали — с последним результатом и датой.<br><br>Откройте любой анализ во вкладке «Все анализы» и добавьте результат.');
+    s += `<p class="sub small">Последние сданные — сверху. Нажмите, чтобы увидеть все результаты и динамику.</p>`;
+    const rows = [];
+    if (hcgAll.length) rows.push([hcgAll[0].data.date, hcgRow(hcgAll[0])]);
+    for (const o of doneLabs) {
+      const last = labLast(o.e), key = labKey(o.x.n + ' ' + o.g + ' ' + (o.x.unit || ''));
+      rows.push([last.data.date, `<div class="li tap" data-go="preg/lab/${o.x.id}" data-s="${key}"${hid(key)}><div class="body">${esc(o.x.n)}<div class="meta">${labValue(o.x, last)} · ${fmtDate(last.data.date)}${o.e.length > 1 ? ' · сдавали ' + timesRu(o.e.length) : ''}</div><div class="meta">${esc(o.g)}</div></div><span class="chev">›</span></div>`]);
+    }
+    for (const t of tests) {
+      const key = labKey((t.data.name || 'анализ') + ' ' + (t.data.result || '') + ' другой');
+      rows.push([t.data.date, `<div class="li tap" data-act="editDiary" data-id="${t.id}" data-s="${key}"${hid(key)}><div class="body">${esc(t.data.name || 'Анализ')}<div class="meta">${t.data.result ? esc(t.data.result.slice(0, 60)) + ' · ' : ''}${fmtDate(t.data.date)}</div><div class="meta">Другие анализы</div></div><span class="chev">›</span></div>`]);
+    }
+    const anyRow = visible > 0;
+    s += `<div class="card lgrp"${anyRow ? '' : ' hidden'}>` + rows.sort((a, b) => (b[0] || '').localeCompare(a[0] || '')).map(r => r[1]).join('') + `</div>`;
+  } else {
+    s += `<p class="sub">Записывайте результаты — приложение покажет динамику и подскажет, укладываются ли они в обычные нормы при беременности.</p>`;
+    const before = visible;
+    const hr = hcgRow(hcgAll[0]);
+    s += `<div class="card lgrp"${visible > before ? '' : ' hidden'}>${hr}</div>`;
+    for (const g of LABS) {
+      const was = visible;
+      const rows = g.items.map(x => {
+        const e = labEntries(x.id), last = labLast(e), key = labKey(x.n + ' ' + g.g + ' ' + (x.unit || ''));
+        return `<div class="li tap" data-go="preg/lab/${x.id}" data-s="${key}"${hid(key)}><div class="body">${last ? '✅ ' : ''}${esc(x.n)}<div class="meta">${last ? labValue(x, last) + ' · ' + fmtDate(last.data.date) : 'нет результатов'}</div></div><span class="chev">›</span></div>`;
+      });
+      s += `<section class="lgrp"${visible > was ? '' : ' hidden'}><h2>${g.g}</h2><div class="card">${rows.join('')}</div></section>`;
+    }
   }
-  s += `<div class="card soft tap" data-go="preg/diary/test"><div class="row"><div style="font-size:26px">📄</div><div class="grow"><b>Другой анализ</b><div class="sub small">Любой анализ, которого нет в списке, и фото бланков</div></div><span class="chev">›</span></div></div>`;
+  s += `<div class="empty" id="labNone"${labQ.trim() && !visible ? '' : ' hidden'}><div class="ic">🔍</div>Такого анализа нет в списке.<br><br><button class="btn sm" data-act="addDiary" data-type="test">＋ Записать свой анализ</button></div>`;
+  if (!done) s += `<div class="card soft tap" data-go="preg/diary/test"><div class="row"><div style="font-size:26px">📄</div><div class="grow"><b>Другой анализ</b><div class="sub small">Любой анализ, которого нет в списке, и фото бланков</div></div><span class="chev">›</span></div></div>`;
   s += `<p class="sub small center">Нормы ориентировочные и зависят от лаборатории и срока. Результаты оценивает только врач.</p>`;
   return s;
 }
 function labView(code) {
   const x = LAB_BY[code]; if (!x) return labsView();
   const e = labEntries(code);
-  let s = hdr(esc(x.n), 'preg/labs', `<button class="iconbtn" data-act="addLab" data-code="${code}" aria-label="Добавить">＋</button>`);
+  let s = hdr(esc(x.n), labsTab ? 'preg/labs/done' : 'preg/labs', `<button class="iconbtn" data-act="addLab" data-code="${code}" aria-label="Добавить">＋</button>`);
   s += `<div class="card soft"><div class="kv"><b>Норма:</b> ${esc(x.norm)}</div><div class="kv mt"><b>Когда сдают:</b> ${esc(x.when)}</div></div>`;
   const nums = e.filter(i => Number(i.data.value) > 0 || i.data.value === 0);
   if (x.kind === 'num' && nums.length >= 2) s += `<div class="card"><h3>📈 Динамика${x.unit ? ', ' + esc(x.unit) : ''}</h3>${hcgChart(nums, true)}</div>`;
