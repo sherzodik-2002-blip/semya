@@ -23,6 +23,7 @@
   --danger:#C4574B; --danger-l:#FBE6E2;
   --sky:#7FA6C9; --sky-l:#E7F0F8;
   --sh:0 1px 2px rgba(120,80,60,.05),0 8px 24px rgba(120,80,60,.07);
+  --field:#FFFDFB; --bar:rgba(255,251,247,.94);
   --serif:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -112,10 +113,10 @@ ul.tips li::before{content:"";position:absolute;left:4px;top:10px;width:8px;heig
 .chips.big .chip{font-size:16px;padding:11px 16px}
 .seg{display:flex;background:var(--sand);border-radius:16px;padding:4px;gap:4px;margin-bottom:14px}
 .seg button{flex:1;border:0;background:none;padding:11px 6px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(120,80,60,.1)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(120,80,60,.1)}
 
 /* Формы */
-input,textarea,select{width:100%;font:inherit;color:var(--ink);background:#FFFDFB;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:0;-webkit-appearance:none;appearance:none}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:0;-webkit-appearance:none;appearance:none}
 input[type=date],input[type=time]{min-height:52px}
 input:focus,textarea:focus,select:focus{border-color:var(--peach)}
 textarea{min-height:100px;resize:vertical}
@@ -129,7 +130,7 @@ label.f{display:block;margin:14px 2px 6px;font-size:14px;color:var(--muted);font
 .li:last-child{padding-bottom:2px}
 .li .body{flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere}
 .li .meta{font-size:13px;color:var(--muted);margin-top:2px}
-.check{width:30px;height:30px;border-radius:50%;border:2px solid var(--sage);flex:none;display:grid;place-items:center;background:#fff;cursor:pointer;color:#fff;font-size:16px;padding:0;margin-top:-2px}
+.check{width:30px;height:30px;border-radius:50%;border:2px solid var(--sage);flex:none;display:grid;place-items:center;background:var(--card);cursor:pointer;color:#fff;font-size:16px;padding:0;margin-top:-2px}
 .check.on{background:var(--sage)}
 .done{text-decoration:line-through;color:var(--muted)}
 .plus{flex:none;border:0;background:var(--peach-l);color:var(--peach-d);width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
@@ -160,7 +161,7 @@ label.f{display:block;margin:14px 2px 6px;font-size:14px;color:var(--muted);font
 .photos .ph{position:relative}
 .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:pointer;display:block;background:var(--sand)}
 .photos .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px;cursor:pointer}
-.addph{aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;font-size:30px;color:var(--peach-d);cursor:pointer;background:#FFFDFB}
+.addph{aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;font-size:30px;color:var(--peach-d);cursor:pointer;background:var(--field)}
 .viewer{position:fixed;inset:0;background:rgba(20,12,8,.92);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
 .viewer img{max-width:100%;max-height:100%;border-radius:10px}
 .viewer button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}
@@ -187,7 +188,7 @@ table.t td{padding:9px 4px;border-top:1px solid var(--line)}
 @media(min-width:600px){.pair{grid-template-columns:1fr 1fr}}
 
 /* Нижнее меню */
-.tabbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,251,247,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:20}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:20}
 .tabbar .in{display:flex;max-width:720px;margin:0 auto}
 .tabbar button{flex:1;border:0;background:none;font:inherit;font-size:11px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 2px;cursor:pointer}
 .tabbar .ic{font-size:25px;line-height:1.1;filter:grayscale(.7);opacity:.65;transition:.2s}
@@ -198,7 +199,7 @@ table.t td{padding:9px 4px;border-top:1px solid var(--line)}
 .sheet-bg{position:fixed;inset:0;background:rgba(60,40,30,.38);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
 .sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 20px);animation:up .28s cubic-bezier(.2,.8,.3,1)}
 .sheet h2{margin-top:6px}
-.grab{width:42px;height:5px;border-radius:3px;background:#E3D5C7;margin:0 auto 6px}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
 @media(min-width:760px){.sheet-bg{align-items:center}.sheet{border-radius:26px;max-height:86vh}}
 @keyframes fade{from{opacity:0}}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
@@ -211,7 +212,7 @@ table.t td{padding:9px 4px;border-top:1px solid var(--line)}
 .syncdot.err i{background:var(--danger)}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:30px;letter-spacing:.2em;font-weight:700;color:var(--peach-d);text-align:center;background:var(--peach-l);border-radius:16px;padding:14px;margin:10px 0;user-select:all;-webkit-user-select:all}
 svg.chart{width:100%;height:auto;display:block}
-.card.sage .chip.static,.card.rose .chip.static,.card.soft .chip.static{background:#fff}
+.card.sage .chip.static,.card.rose .chip.static,.card.soft .chip.static{background:var(--card)}
 .ci .chip{font-size:14px;padding:7px 12px}
 .hero .big{font-size:32px}
 
@@ -256,6 +257,76 @@ svg.chart{width:100%;height:auto;display:block}
 @keyframes bar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @keyframes spark{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:.9;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* ============ Ночной режим ============ */
+:root[data-theme=dark]{
+  --bg:#1C1714; --card:#2A231F; --ink:#F1E6DC; --muted:#A8978A; --line:#3E342E;
+  --peach:#D98C70; --peach-d:#F0A98E; --peach-l:#3E2A22;
+  --sage:#7FA07B; --sage-d:#A9CBA4; --sage-l:#243128;
+  --rose:#D8958F; --rose-l:#3A2626; --sand:#332A24; --gold:#D9B565; --gold-l:#352D1E;
+  --danger:#F08C7F; --danger-l:#3D2320; --sky:#8FB4D6; --sky-l:#1F2A35;
+  --field:#231D19; --bar:rgba(32,26,23,.94);
+  --sh:0 1px 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+:root[data-theme=dark] .hero{background:linear-gradient(140deg,#B9735A 0%,#9E5A45 55%,#844836 100%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+:root[data-theme=dark] .sheet-bg{background:rgba(0,0,0,.55)}
+:root[data-theme=dark] .toast{background:#F1E6DC;color:#1C1714}
+:root[data-theme=dark] svg.chart text{fill:var(--ink)}
+:root[data-theme=dark] #intro{background:radial-gradient(120% 80% at 50% 0%,#5A3A2E 0%,#3A2620 45%,#241814 100%)}
+:root[data-theme=dark] #intro .ayah{background:rgba(42,35,31,.9)}
+html{transition:background-color .25s}
+.theme3 button{font-size:14px}
+.credit{text-align:center;color:var(--muted);font-size:14px;margin:18px 0 6px}
+.credit b{font-family:var(--serif);font-size:17px;color:var(--peach-d);font-weight:600}
+
+/* ============ Переходы между экранами ============ */
+#view.v-fade{animation:vFade .22s cubic-bezier(.2,.8,.3,1)}
+#view.v-fwd{animation:vFwd .24s cubic-bezier(.2,.8,.3,1)}
+#view.v-back{animation:vBack .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes vFade{from{opacity:0;transform:translateY(10px) scale(.99)}}
+@keyframes vFwd{from{opacity:0;transform:translateX(28px)}}
+@keyframes vBack{from{opacity:0;transform:translateX(-28px)}}
+.tabbar button .ic{transition:transform .25s cubic-bezier(.34,1.56,.64,1),filter .2s,opacity .2s}
+.tabbar button.on .ic{transform:translateY(-2px) scale(1.12)}
+.tabbar button:active .ic{transform:scale(.88)}
+@media (prefers-reduced-motion: reduce){#view{animation:none!important}}
+.card.body .bblk{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.card.body .bh{font-weight:650;font-size:15px;color:var(--peach-d);margin-bottom:4px}
+.card.body .bblk p{margin:0;font-size:16px}
+.chev{font-size:22px;color:var(--muted);flex:none}
+.li.tap{cursor:pointer;align-items:center}
+.badge.gold{background:var(--gold)}
+
+/* ============ Игра ============ */
+.game-hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--peach-l),var(--sage-l));box-shadow:none}
+.gboard{width:100%;max-width:440px;display:block;margin:8px auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.gc{fill:var(--sand);transition:fill .2s}
+.gc.goal-h{fill:var(--sage-l)}
+.gc.goal-w{fill:var(--peach-l)}
+.gc.mv{fill:var(--card);stroke:var(--sage);stroke-width:2.5;cursor:pointer}
+.gdot{fill:var(--sage);opacity:.6}
+.gw{fill:#8B5A44}
+:root[data-theme=dark] .gw{fill:#E0B38F}
+.gw.ghost{fill:var(--sage);opacity:.75}
+.gw.ghost.bad{fill:var(--danger);opacity:.6}
+.gi{fill:var(--muted);opacity:.35;cursor:pointer;transition:opacity .15s}
+.gi.on{fill:var(--peach-d);opacity:.9}
+.gp{transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
+.gp circle{stroke:#fff;stroke-width:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.gp.husband circle{fill:var(--sage)}
+.gp.wife circle{fill:var(--peach)}
+.gpl{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 12px;box-shadow:var(--sh);opacity:.75;transition:.2s}
+.gpl.on{opacity:1;outline:2.5px solid var(--peach)}
+.gpl.husband.on{outline-color:var(--sage)}
+.gpl span{font-size:24px}
+.gpl b{flex:1;font-size:16px}
+.gpl small{color:var(--peach-d);letter-spacing:1px;font-size:11px;display:flex;align-items:center;gap:6px}
+.gpl small i{font-style:normal;color:var(--muted);font-size:13px;letter-spacing:0}
+.gstatus{text-align:center;font-weight:650;font-size:18px;margin:12px 0}
+.gstatus.win{font-family:var(--serif);font-size:24px;color:var(--peach-d)}
+.gmode{margin:6px 0 8px}
+.seg button:disabled{opacity:.4}
 
 </style>
 </head>
@@ -628,6 +699,137 @@ const BAG_DEFAULT = {
  'Для малыша':['Подгузники для новорождённых','Влажные салфетки','Боди или распашонки (2–3)','Ползунки/штанишки (2–3)','Шапочка','Носочки и царапки','Пелёнки','Одежда и конверт на выписку','Автокресло'],
 };
 
+/* Что происходит в организме — подробнее, по этапам беременности.
+   phys — физически, horm — гормоны, emo — эмоционально и морально. */
+const BODY_STAGES = [
+{from:1, to:2,
+ phys:'Организм проходит обычный цикл: созревает яйцеклетка, утолщается слизистая матки. Ближе к концу второй недели наступает овуляция — возможна лёгкая тянущая боль с одной стороны живота и более обильные прозрачные выделения.',
+ horm:'В первой половине цикла растёт эстроген — он готовит матку и помогает созреть яйцеклетке. Перед овуляцией резко поднимается ЛГ, а после неё жёлтое тело начинает вырабатывать прогестерон, который «настраивает» матку принять эмбрион.',
+ emo:'Обычно настроение ровнее и бодрее, чем перед месячными. Если пара ждёт беременность, может появляться тревожное ожидание — важно не превращать его в постоянную проверку себя.'},
+{from:3, to:4,
+ phys:'Происходит зачатие, эмбрион продвигается в матку и примерно на 6–10 день после овуляции имплантируется. Возможны небольшие мажущие выделения, лёгкие спазмы, чувствительность груди, ранняя усталость — многие пока ничего не замечают.',
+ horm:'После имплантации начинает вырабатываться ХГЧ — именно его ловят тесты. ХГЧ поддерживает жёлтое тело, а оно продолжает выпускать прогестерон, чтобы не начались месячные. Прогестерон расслабляет мышцы и вызывает сонливость.',
+ emo:'Узнав о беременности, женщина может испытывать сразу радость, страх и неверие. Это нормально. Хочется тишины, внимания и уверенности, что её поддержат при любом исходе.'},
+{from:5, to:6,
+ phys:'Задержка месячных, нарастают усталость и сонливость. Часто появляется тошнота (особенно утром и натощак), чувствительность к запахам, болезненность и увеличение груди, частые позывы в туалет. Матка начинает расти, но живота ещё не видно.',
+ horm:'ХГЧ удваивается примерно каждые 2–3 дня — с ним связывают тошноту. Высокий прогестерон замедляет пищеварение (вздутие, запоры) и снижает давление — отсюда головокружение. Эстроген усиливает обоняние и приток крови к груди.',
+ emo:'Настроение может меняться за минуты: слёзы, раздражительность, обидчивость, тревога «всё ли в порядке». Сил мало, а вокруг ещё никто не знает — поэтому особенно ценно, когда муж рядом и берёт часть дел на себя.'},
+{from:7, to:8,
+ phys:'Пик раннего токсикоза у многих: тошнота, иногда рвота, отвращение к привычной еде, слюнотечение. Сильная утомляемость, хочется спать днём. Грудь тяжелеет, ареолы темнеют. Возможны изжога, вздутие и запоры.',
+ horm:'ХГЧ приближается к максимуму, прогестерон и эстроген продолжают расти. Объём крови начинает увеличиваться — сердце работает активнее, может учащаться пульс. Щитовидная железа тоже работает с повышенной нагрузкой.',
+ emo:'Часто ощущение «я не я»: нет сил на привычные дела, а вину за это она чувствует сама. Возможна тревога перед первым УЗИ. Нужны терпение, мягкие слова и никакой критики за беспорядок или отказ готовить.'},
+{from:9, to:10,
+ phys:'Тошнота ещё держится, но у многих начинает понемногу слабеть. Талия становится менее заметной, одежда может давить. Увеличивается количество выделений, иногда появляются головные боли и заложенность носа.',
+ horm:'ХГЧ достигает пика примерно к 9–11 неделе и затем снижается. Плацента постепенно берёт на себя выработку прогестерона вместо жёлтого тела. Растёт объём крови — до конца беременности примерно на 40–50%.',
+ emo:'Колебания настроения продолжаются, но появляется больше осознания и привязанности к малышу. Тревожные мысли о здоровье ребёнка встречаются часто — помогает говорить о них вслух, а не держать в себе.'},
+{from:11, to:13,
+ phys:'Матка выходит за пределы таза, нижняя часть живота может слегка округлиться. Токсикоз у большинства уходит к концу триместра, возвращаются аппетит и силы. Иногда беспокоят головокружение и изжога.',
+ horm:'Плацента полностью берёт на себя гормональную поддержку беременности. ХГЧ снижается — вместе с ним уменьшается тошнота. Эстроген и прогестерон продолжают расти, улучшая кровоснабжение матки.',
+ emo:'Обычно становится спокойнее: позади первый скрининг, риски снижаются. Многие пары в это время рассказывают о беременности близким. Может появиться волнение из-за результатов анализов — поддержка и спокойный тон мужа очень важны.'},
+{from:14, to:16,
+ phys:'Начало «золотого» триместра: больше энергии, лучше сон и аппетит. Живот постепенно становится заметным. Возможна заложенность носа и кровоточивость дёсен из-за усиленного кровотока. Нужна более удобная одежда.',
+ horm:'Эстроген и прогестерон высокие, но организм к ним привык — перепады мягче. Меланин активнее: может появиться тёмная полоска на животе и пигментация на лице. Релаксин начинает размягчать связки.',
+ emo:'Настроение заметно лучше, появляется интерес к жизни, желание готовить «гнёздышко» и планировать. Хорошее время для совместных прогулок, покупок и разговоров о будущем.'},
+{from:17, to:20,
+ phys:'Живот растёт быстрее, центр тяжести смещается — может побаливать спина. Многие впервые ощущают шевеления — как лёгкие пузырьки или «бабочки». Возможны судороги в ногах, отёки к вечеру, растяжки.',
+ horm:'Плацента вырабатывает плацентарный лактоген — он меняет обмен веществ, чтобы малышу хватало глюкозы. Релаксин продолжает расслаблять связки и суставы — отсюда боль в спине и тазу.',
+ emo:'Первые шевеления — сильный эмоциональный момент, связь с малышом становится реальной. Вместе с тем может появляться неуверенность из-за меняющейся фигуры. Ей важно слышать, что она красива.'},
+{from:21, to:24,
+ phys:'Шевеления становятся регулярнее и заметнее, муж уже может почувствовать их рукой. Увеличивается аппетит, возможны изжога, запоры, отёки ног. Иногда появляются тренировочные схватки — безболезненное напряжение живота.',
+ horm:'Повышается инсулинорезистентность — поэтому на 24–28 неделе проверяют глюкозу (ГТТ). Растёт пролактин — грудь готовится к кормлению, может выделяться молозиво. Объём крови близок к максимуму.',
+ emo:'Обычно эмоционально стабильнее, но появляются мысли о родах и будущем материнстве. Хочется больше внимания и участия мужа в подготовке: выбрать имя, обсудить роддом, планы.'},
+{from:25, to:27,
+ phys:'Живот большой и тяжёлый, сложнее найти удобную позу для сна. Может возникать одышка, отёки, боли в пояснице и тазу, частые походы в туалет. Иногда появляется зуд кожи живота из-за растяжения.',
+ horm:'Плацентарные гормоны на высоком уровне, инсулинорезистентность нарастает. Может снижаться гемоглобин из-за разведения крови — врач проверяет железо. Щитовидная железа и надпочечники продолжают работать с нагрузкой.',
+ emo:'Приближается третий триместр — появляется усталость и иногда раздражительность. Женщина может бояться родов и того, справится ли. Помогает спокойный разговор, совместная подготовка и обещание быть рядом.'},
+{from:28, to:31,
+ phys:'Начинается третий триместр: малыш активно набирает вес. Усиливаются изжога, одышка, боли в спине, отёки. Сон часто прерывистый. Тренировочные схватки (Брэкстона–Хикса) становятся чаще.',
+ horm:'Эстроген продолжает расти, готовя матку к родам. Окситоциновые рецепторы в матке увеличиваются. Пролактин растёт — может выделяться молозиво. Если резус-отрицательная кровь, в это время может быть назначена профилактика.',
+ emo:'Тревога о родах и здоровье малыша возрастает, может мучить бессонница. Нередко появляется «гнездование» — желание всё убрать и подготовить. Важно не нагружать её и помочь с тяжёлыми делами.'},
+{from:32, to:35,
+ phys:'Матка поднимается высоко — тяжело дышать и есть большими порциями. Частое мочеиспускание, отёки, боли в тазу и лобке. Малыш шевелится сильно, но места у него всё меньше. Труднее ходить долго.',
+ horm:'Плацента производит максимум гормонов. Кортизол растёт — он помогает созреть лёгким малыша. Связки таза максимально расслаблены под действием релаксина. Организм начинает готовить шейку матки к родам.',
+ emo:'Физическая усталость сказывается на настроении: может быть раздражение, плаксивость, чувство «когда же это кончится». Хочется заботы и практической помощи, а не советов.'},
+{from:36, to:37,
+ phys:'Живот может опуститься — дышать становится легче, но давление на мочевой пузырь и таз усиливается. Тренировочные схватки чаще, может отходить слизистая пробка. Сон беспокойный, силы быстро заканчиваются.',
+ horm:'Соотношение эстрогена и прогестерона смещается в сторону эстрогена — матка становится чувствительнее к окситоцину. Растут простагландины, шейка матки размягчается и укорачивается.',
+ emo:'Сочетание нетерпения и страха перед родами. Важно, чтобы сумка была собрана, дорога в роддом продумана — это даёт ей ощущение контроля и безопасности.'},
+{from:38, to:40,
+ phys:'Малыш доношен. Возможны частые ложные схватки, отхождение пробки, ощущение тяжести внизу живота, боли в пояснице. Роды могут начаться в любой день — следите за регулярностью схваток и отхождением вод.',
+ horm:'Запускается каскад родов: окситоцин усиливает схватки, простагландины раскрывают шейку матки, эндорфины помогают переносить боль. Стресс и страх выделяют адреналин, который может тормозить роды — поэтому так важны покой и поддержка.',
+ emo:'Ожидание может казаться бесконечным, раздражают вопросы «ну когда уже?». Нужны спокойствие, ласка, дуа и уверенность, что муж рядом и всё подготовлено.'},
+];
+
+/* Анализы при беременности. kind: num — число (строим график), text — текстовый результат.
+   lo/hi — ориентир для подсказки «в норме / ниже / выше». Нормы примерные — у каждой лаборатории свои. */
+const LABS = [
+{g:'🩸 Общий анализ крови', items:[
+ {id:'hb', n:'Гемоглобин', unit:'г/л', kind:'num', lo:110, hi:150, norm:'Не ниже 110 г/л (во 2-м триместре — не ниже 105). Ниже — признак анемии.', when:'При постановке на учёт, затем каждый триместр.'},
+ {id:'rbc', n:'Эритроциты', unit:'×10¹²/л', kind:'num', lo:3.5, hi:5.0, norm:'Примерно 3,5–5,0 ×10¹²/л.', when:'В составе общего анализа крови.'},
+ {id:'hct', n:'Гематокрит', unit:'%', kind:'num', lo:31, hi:40, norm:'Примерно 31–40%, при беременности снижается из-за разведения крови.', when:'В составе общего анализа крови.'},
+ {id:'wbc', n:'Лейкоциты', unit:'×10⁹/л', kind:'num', lo:4, hi:15, norm:'У беременных обычно 4–15 ×10⁹/л — небольшое повышение нормально.', when:'В составе общего анализа крови.'},
+ {id:'plt', n:'Тромбоциты', unit:'×10⁹/л', kind:'num', lo:150, hi:400, norm:'150–400 ×10⁹/л. Небольшое снижение в 3-м триместре бывает в норме.', when:'В составе общего анализа крови.'},
+ {id:'esr', n:'СОЭ', unit:'мм/ч', kind:'num', hi:45, norm:'При беременности повышается, до 40–45 мм/ч считается допустимым.', when:'В составе общего анализа крови.'},
+]},
+{g:'🧲 Железо и витамины', items:[
+ {id:'ferr', n:'Ферритин', unit:'мкг/л', kind:'num', lo:30, norm:'Желательно больше 30 мкг/л. Меньше 15 — дефицит железа, даже если гемоглобин в норме.', when:'При постановке на учёт и по назначению врача.'},
+ {id:'fe', n:'Железо сывороточное', unit:'мкмоль/л', kind:'num', lo:9, hi:30, norm:'Примерно 9–30 мкмоль/л.', when:'По назначению врача.'},
+ {id:'vitd', n:'Витамин D (25-OH)', unit:'нг/мл', kind:'num', lo:30, hi:100, norm:'30–100 нг/мл. Меньше 20 — дефицит, 20–30 — недостаточность.', when:'По назначению врача.'},
+ {id:'b12', n:'Витамин B12', unit:'пг/мл', kind:'num', lo:190, hi:900, norm:'Примерно 190–900 пг/мл.', when:'По назначению врача.'},
+ {id:'fol', n:'Фолиевая кислота', unit:'нг/мл', kind:'num', lo:3, norm:'Больше 3 нг/мл (у лабораторий отличается).', when:'По назначению врача.'},
+]},
+{g:'🍬 Сахар', items:[
+ {id:'glu', n:'Глюкоза натощак (вена)', unit:'ммоль/л', kind:'num', hi:5.09, norm:'Меньше 5,1 ммоль/л. 5,1 и выше — подозрение на диабет беременных, нужна консультация врача.', when:'При постановке на учёт и далее по назначению.'},
+ {id:'gtt0', n:'ГТТ — натощак', unit:'ммоль/л', kind:'num', hi:5.09, norm:'Меньше 5,1 ммоль/л.', when:'Глюкозотолерантный тест на 24–28 неделе.'},
+ {id:'gtt1', n:'ГТТ — через 1 час', unit:'ммоль/л', kind:'num', hi:9.99, norm:'Меньше 10,0 ммоль/л.', when:'Глюкозотолерантный тест на 24–28 неделе.'},
+ {id:'gtt2', n:'ГТТ — через 2 часа', unit:'ммоль/л', kind:'num', hi:8.49, norm:'Меньше 8,5 ммоль/л.', when:'Глюкозотолерантный тест на 24–28 неделе.'},
+ {id:'hba1c', n:'Гликированный гемоглобин', unit:'%', kind:'num', hi:5.9, norm:'Меньше 6%.', when:'По назначению врача.'},
+]},
+{g:'🦋 Гормоны', items:[
+ {id:'tsh', n:'ТТГ', unit:'мМЕ/л', kind:'num', lo:0.1, hi:2.5, norm:'В 1-м триместре обычно 0,1–2,5, во 2–3-м — до 3,0 мМЕ/л. Точные цели — у эндокринолога.', when:'При постановке на учёт.'},
+ {id:'ft4', n:'Т4 свободный', unit:'пмоль/л', kind:'num', norm:'По референсам вашей лаборатории (примерно 9–19 пмоль/л).', when:'По назначению врача.'},
+ {id:'atpo', n:'Антитела к ТПО', unit:'МЕ/мл', kind:'num', hi:34, norm:'Обычно меньше 34 МЕ/мл (зависит от лаборатории).', when:'При постановке на учёт по назначению.'},
+ {id:'prog', n:'Прогестерон', unit:'нмоль/л', kind:'num', norm:'Широкие нормы, растёт с каждой неделей. Сравнивайте с референсами лаборатории для вашего срока.', when:'В ранние сроки по назначению врача.'},
+]},
+{g:'🧪 Биохимия и свёртываемость', items:[
+ {id:'prot', n:'Общий белок', unit:'г/л', kind:'num', lo:55, hi:80, norm:'Примерно 55–80 г/л (при беременности немного ниже обычного).', when:'Каждый триместр.'},
+ {id:'alt', n:'АЛТ', unit:'Ед/л', kind:'num', hi:32, norm:'До 31–33 Ед/л.', when:'Каждый триместр.'},
+ {id:'ast', n:'АСТ', unit:'Ед/л', kind:'num', hi:32, norm:'До 31–33 Ед/л.', when:'Каждый триместр.'},
+ {id:'bil', n:'Билирубин общий', unit:'мкмоль/л', kind:'num', lo:3.4, hi:20.5, norm:'3,4–20,5 мкмоль/л.', when:'Каждый триместр.'},
+ {id:'creat', n:'Креатинин', unit:'мкмоль/л', kind:'num', lo:35, hi:80, norm:'Примерно 35–80 мкмоль/л (при беременности ниже обычного).', when:'Каждый триместр.'},
+ {id:'fib', n:'Фибриноген', unit:'г/л', kind:'num', lo:2, hi:6, norm:'Растёт к концу беременности: примерно 2–6 г/л.', when:'Коагулограмма — каждый триместр.'},
+ {id:'aptt', n:'АЧТВ', unit:'сек', kind:'num', lo:24, hi:38, norm:'Примерно 24–38 сек (у лабораторий отличается).', when:'Коагулограмма — каждый триместр.'},
+ {id:'ddim', n:'Д-димер', unit:'нг/мл', kind:'num', norm:'При беременности растёт в несколько раз — это нормально. Оценивает только врач.', when:'По назначению врача.'},
+]},
+{g:'💧 Моча', items:[
+ {id:'oam', n:'Общий анализ мочи', kind:'text', norm:'Белок — нет или следы, лейкоциты — до 5 в поле зрения, бактерий и глюкозы быть не должно.', when:'Перед каждым визитом к врачу.'},
+ {id:'uprot', n:'Белок в моче', unit:'г/л', kind:'num', hi:0.14, norm:'Не выше 0,14 г/л (следы). 0,3 г/сутки и выше — повод срочно сообщить врачу.', when:'Перед каждым визитом, особенно во 2–3-м триместре.'},
+ {id:'ucult', n:'Посев мочи', kind:'text', norm:'Рост бактерий не обнаружен или менее 10³ КОЕ/мл.', when:'При постановке на учёт.'},
+]},
+{g:'🛡️ Группа крови и инфекции', items:[
+ {id:'abo', n:'Группа крови и резус', kind:'text', norm:'Если у жены резус отрицательный, а у мужа положительный — нужно наблюдать антитела.', when:'Один раз при постановке на учёт (и у мужа).'},
+ {id:'rhab', n:'Антирезусные антитела', kind:'text', norm:'Не обнаружены.', when:'При резус-отрицательной крови — регулярно по схеме врача.'},
+ {id:'hiv', n:'ВИЧ', kind:'text', norm:'Отрицательно.', when:'При постановке на учёт и в 3-м триместре.'},
+ {id:'syph', n:'Сифилис', kind:'text', norm:'Отрицательно.', when:'При постановке на учёт и в 3-м триместре.'},
+ {id:'hbs', n:'Гепатит B (HBsAg)', kind:'text', norm:'Отрицательно.', when:'При постановке на учёт и в 3-м триместре.'},
+ {id:'hcv', n:'Гепатит C', kind:'text', norm:'Отрицательно.', when:'При постановке на учёт и в 3-м триместре.'},
+ {id:'torch', n:'TORCH (краснуха, токсоплазма, ЦМВ, герпес)', kind:'text', norm:'IgG+ / IgM− — был иммунитет, это хорошо. IgM+ — нужна консультация врача.', when:'При постановке на учёт.'},
+]},
+{g:'🔬 Мазки', items:[
+ {id:'flora', n:'Мазок на флору', kind:'text', norm:'Лейкоциты — до 15–20 в поле зрения, преобладают лактобактерии, грибов и «ключевых клеток» нет.', when:'При постановке на учёт, в 30 недель и по показаниям.'},
+ {id:'pcr', n:'ПЦР на инфекции', kind:'text', norm:'Не обнаружено.', when:'По назначению врача.'},
+ {id:'pap', n:'Цитология (ПАП-тест)', kind:'text', norm:'NILM — без особенностей.', when:'При постановке на учёт.'},
+ {id:'gbs', n:'Стрептококк группы B', kind:'text', norm:'Не обнаружен. Если обнаружен — в родах дают антибиотик.', when:'На 35–37 неделе.'},
+]},
+{g:'🧬 Скрининги', items:[
+ {id:'papp', n:'PAPP-A (1-й скрининг)', unit:'МоМ', kind:'num', lo:0.5, hi:2.0, norm:'0,5–2,0 МоМ.', when:'11–13 неделя вместе с УЗИ.'},
+ {id:'bhcg', n:'Свободный β-ХГЧ (1-й скрининг)', unit:'МоМ', kind:'num', lo:0.5, hi:2.0, norm:'0,5–2,0 МоМ.', when:'11–13 неделя вместе с УЗИ.'},
+ {id:'risk1', n:'Риски 1-го скрининга', kind:'text', norm:'Низкий риск — обычно ниже 1:100 (например, 1:5000). Интерпретирует врач.', when:'11–13 неделя.'},
+ {id:'nipt', n:'НИПТ (ДНК-тест)', kind:'text', norm:'Низкий риск хромосомных отклонений.', when:'С 10 недели по желанию или назначению.'},
+ {id:'scr2', n:'2-й скрининг / УЗИ 18–21 нед.', kind:'text', norm:'Анатомия малыша без особенностей.', when:'18–21 неделя.'},
+]},
+];
+
 /* Исламский путеводитель для семьи.
    Аяты — смысловой перевод на русский (не дословный текст Корана), с указанием суры и аята.
    Хадисы — по известным сборникам с номерами. Положения фикха — по ханафитскому мазхабу, в общем виде.
@@ -823,10 +1025,45 @@ const CHECKIN = {
  feelings:['Спокойствие','Радость','Усталость','Тревога','Раздражение','Грусть','Нежность','Благодарность','Стресс на работе','Плохое самочувствие'],
 };
 
+/* Забота: подробные советы по разделам */
+const CARE_MORE = {
+ wife: [
+  {h:'💗 Каждый день', items:['Начинай утро с вопроса «Как ты спала? Что болит?»','Принеси ей воду и витамины, напомни выпить их','Позвони или напиши днём — просто узнать, как она','Обнимай её без повода по нескольку раз в день','Помоги встать с кровати или дивана — особенно в 3-м триместре','Перед сном спроси, что было трудным, а что приятным за день']},
+  {h:'🤒 Когда ей плохо', items:['При тошноте держи рядом сухарики, воду с лимоном, проветривай комнату','Не готовь блюда с резким запахом, если её мутит','Не спорь и не объясняй — просто побудь рядом и помолчи','Предложи грелку для спины (не на живот!) или тёплый плед','Возьми на себя все дела в этот день без напоминаний','Если что-то тревожит — вместе позвоните врачу, не откладывайте']},
+  {h:'🛁 Отдых и тело', items:['Массаж стоп, плеч или поясницы 10–15 минут','Подложи подушку под живот и между колен для сна','Устрой ей «день тишины»: без гостей, звонков и готовки','Сходите вместе в бассейн или на неспешную прогулку','Помоги намазать живот кремом от растяжек','Сам заплети ей волосы или помоги с обувью, когда наклоняться трудно']},
+  {h:'💬 Слова и внимание', items:['Говори, что она красивая — особенно когда растёт живот','Благодари её конкретно: «Спасибо, что ты носишь нашего малыша»','Слушай до конца, не перебивай и не давай советов, если не просили','Запомни её страхи и мягко возвращайся к ним — «как ты сейчас?»','Хвали её при родных — это для неё очень много значит','Говори «мы беременны», а не «ты беременна»']},
+  {h:'🏠 Быт и дела', items:['Носи тяжёлые сумки и покупки сам','Возьми на себя уборку ванной и туалета (бытовая химия ей вредна)','Мой посуду и выноси мусор без напоминаний','Готовь хотя бы раз в неделю или заказывай её любимую еду','Сам записывайся с ней к врачу и отвози на приёмы','Собери вместе с ней сумку в роддом и детскую кроватку']},
+  {h:'🎁 Сюрпризы', items:['Купи цветы без повода','Приготовь романтический ужин при свечах','Напиши ей письмо от руки — о любви и о малыше','Подари фотосессию беременности','Сделай альбом с фото живота по неделям','Купи первую одежду для малыша и вручи ей торжественно']},
+  {h:'🌷 Самой себе (для жены)', items:['Спи днём, когда хочется — это не лень, а нужда организма','Пей воду по чуть-чуть в течение дня','Гуляй на свежем воздухе хотя бы 20–30 минут','Не ешь «за двоих» — ешь часто и понемногу','Говори мужу прямо, что тебе нужно — он не умеет читать мысли','Откажись от лишних дел и гостей, если нет сил','Занимайся мягкой гимнастикой для беременных по согласованию с врачом','Читай Коран и дуа — это успокаивает сердце','Не читай страшные истории о родах в интернете','Найди 15 минут в день только для себя: ванна для ног, книга, любимое занятие']},
+ ],
+ husband: [
+  {h:'💗 Каждый день', items:['Встречай его с улыбкой и тёплым словом','Спроси, как прошёл его день, и выслушай','Напиши ему днём короткое тёплое сообщение','Поблагодари за любую помощь — даже маленькую','Делай за него дуа, особенно в последнюю треть ночи','Скажи «я горжусь тобой» — мужчине это очень важно']},
+  {h:'🤝 Слова и уважение', items:['Хвали его при родных и друзьях','Не критикуй его при других — обсуждайте наедине','Советуйся с ним в важных решениях','Говори прямо, чем он может помочь — намёки его запутывают','Скажи, что он будет замечательным отцом','Вспоминай и благодари за то, что он уже сделал для семьи']},
+  {h:'😌 Его отдых', items:['Дай ему 20–30 минут тишины после работы','Не начинай сложные разговоры, когда он голоден или устал','Позволь ему иногда провести время с друзьями или хобби','Предложи вместе поспать подольше в выходной','Приготовь его любимый чай или напиток','Сделай ему массаж плеч или головы']},
+  {h:'👶 Вместе к малышу', items:['Расскажи ему о шевелениях и положи его руку на живот','Возьми его с собой на УЗИ — пусть увидит малыша','Обсуждайте вместе имя для ребёнка','Попроси его читать или говорить с малышом в животе','Покажи ему фото УЗИ и запись дневника недели','Попроси его вместе выбрать коляску или кроватку']},
+  {h:'🫂 Когда он устал или переживает', items:['Не спрашивай «что случилось?» десять раз — просто будь рядом','Скажи, что веришь в него и в то, что он справится','Не сравнивай его с другими мужьями','Если он волнуется о деньгах или будущем — поддержи, а не усиливай тревогу','Предложи вместе сделать дуа или прочитать суру','Обними его молча — иногда это лучше любых слов']},
+  {h:'🎁 Маленькие радости', items:['Приготовь его любимое блюдо, когда есть силы','Сделай ему маленький подарок без повода','Запиши для него голосовое с тёплыми словами','Вспомните вместе, как познакомились, посмотрите старые фото','Оставь ему записку в кармане или сумке','Улыбнись ему — это садака и радость для него']},
+ ],
+};
+
 'use strict';
 /* ============ Облако (Supabase). Заполняется после создания проекта ============ */
 const SUPABASE_URL = 'https://mciiejmpcovsunvputqn.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_oy2KBU395WxuTETjW7bo3A_xF-XASiY';
+
+/* ============ Тема ============ */
+const THEME_KEY = 'semya-theme';
+const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+function themePref() { try { return localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) { return 'auto'; } }
+function applyTheme() {
+  const p = themePref(), dark = p === 'dark' || (p === 'auto' && darkMQ && darkMQ.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  let m = document.querySelector('meta[name=theme-color]');
+  if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+  m.content = dark ? '#1C1714' : '#FAF5EF';
+}
+applyTheme();
+if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', applyTheme);
 
 /* ============ Утилиты ============ */
 const DAY = 864e5;
@@ -1026,6 +1263,7 @@ const DT = {
   uzi:   { ic: '🩻', n: 'УЗИ', many: 'УЗИ и фото', fields: [['date','Дата','date'],['term','Срок по УЗИ (например, 6 нед. 5 дн.)','text'],['hr','ЧСС малыша, уд/мин','number'],['size','Размеры (КТР и др.)','text'],['note','Заключение и заметки','textarea'],['photos','Фото УЗИ','photos']] },
   hcg:   { ic: '🧪', n: 'ХГЧ', many: 'ХГЧ', fields: [['date','Дата сдачи','date'],['value','ХГЧ, мМЕ/мл','number'],['lab','Лаборатория','text']] },
   test:  { ic: '🩸', n: 'Анализ', many: 'Анализы', fields: [['date','Дата','date'],['name','Название анализа','text'],['result','Результат','textarea'],['photos','Фото бланка','photos']] },
+  lab:   { ic: '🔬', n: 'Анализ', many: 'Анализы', fields: [], hidden: true },
   feel:  { ic: '💗', n: 'Самочувствие', many: 'Самочувствие', fields: [['date','Дата','date'],['mood','Настроение','pick',MOODS],['symptoms','Симптомы','chips',SYMPTOMS],['text','Заметка','textarea']] },
 };
 const REM_FIELDS = [['title','Что напомнить','text'],['date','Дата','date'],['time','Время','time'],['who','Для кого','pick',['Для обоих','Для мужа','Для жены']],['note','Комментарий','textarea']];
@@ -1081,6 +1319,7 @@ V.home = () => {
   const greet = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 17 ? 'Добрый день' : h < 23 ? 'Добрый вечер' : 'Доброй ночи';
   let s = `<div class="hello"><div class="sub">${greet} · ${fmtDate(todayStr(), true)}</div><h1>Ассаляму алейкум, ${esc(myName())}!</h1>${syncBadge()}</div>`;
   if (Sync.configured() && !Sync.linked()) s += `<div class="card rose tap" data-go="settings/sync"><div class="row"><div style="font-size:38px">💞</div><div class="grow"><h3 style="margin:0 0 4px">Подключите ${isH() ? 'жену' : 'мужа'}</h3><p class="sub small" style="margin:0">Создайте код семьи и отправьте ${isH() ? 'ей' : 'ему'} — и вы будете видеть ответы и записи друг друга.</p></div><span style="font-size:22px;color:var(--muted)">›</span></div></div>`;
+  s += gameHomeCard();
   s += remindersDue();
   s += checkinHome();
   if (p) {
@@ -1102,7 +1341,7 @@ V.home = () => {
   const all = ISLAM.filter(x => x.id === 'ayat' || x.id === 'hadith').flatMap(x => x.items);
   const q = all[(dayNum() * 7) % all.length];
   s += `<div class="card gold tap" data-go="islam"><h3>🌙 Напоминание дня</h3><div class="quote">${esc(q.t)}</div><div class="src">${esc(q.src)}</div></div>`;
-  s += `<div class="grid">${tile('preg/diary/all', '📔', 'Дневник')}${tile('preg/hcg', '🧪', 'ХГЧ')}${tile('us/reminders', '⏰', 'Напоминания')}${tile('us/notes', '🗒️', 'Заметки')}${tile('preg/food', '🥗', 'Питание')}${tile('islam/dua', '🤲', 'Дуа')}</div>`;
+  s += `<div class="grid">${tile('preg/diary/all', '📔', 'Дневник')}${tile('preg/labs', '🩸', 'Анализы')}${tile('us/reminders', '⏰', 'Напоминания')}${tile('us/notes', '🗒️', 'Заметки')}${tile('preg/food', '🥗', 'Питание')}${tile('islam/dua', '🤲', 'Дуа')}${tile('us/game', '🎲', 'Игра вдвоём')}</div>`;
   return s;
 };
 
@@ -1165,6 +1404,8 @@ V.preg = (sub, arg) => {
   if (sub === 'weeks') return weeksView();
   if (sub === 'diary') return diaryView(arg || 'all');
   if (sub === 'hcg') return hcgView();
+  if (sub === 'labs') return labsView();
+  if (sub === 'lab') return labView(arg);
   if (sub === 'bag') return bagView();
   if (sub === 'plan') return planView();
   if (sub === 'alarm') return alarmView();
@@ -1182,8 +1423,8 @@ V.preg = (sub, arg) => {
     ${tile('preg/diary/all', '📔', 'Дневник', 'всё в одном месте')}
     ${tile('preg/diary/uzi', '🩻', 'УЗИ и фото')}
     ${tile('preg/diary/visit', '👩‍⚕️', 'Визиты к врачу')}
+    ${tile('preg/labs', '🩸', 'Анализы', 'ХГЧ, кровь, сахар, гормоны…')}
     ${tile('preg/hcg', '🧪', 'ХГЧ', 'рост и нормы')}
-    ${tile('preg/diary/test', '🩸', 'Анализы')}
     ${tile('preg/diary/feel', '💗', 'Самочувствие')}
     ${tile('preg/food', '🥗', 'Питание')}
     ${tile('preg/plan', '📋', 'Обследования', 'что и когда')}
@@ -1204,8 +1445,8 @@ function weekView(n) {
     ${W.len || W.wt ? `<div class="sub">${[W.len, W.wt].filter(Boolean).join(' · ')}</div>` : ''}</div></div></div>`;
   const sec = {
     baby: `<div class="card"><h3>👶 Малыш</h3><p>${esc(W.baby)}</p></div>`,
-    body: `<div class="card"><h3>🌸 Тело ${isH() ? 'жены' : ''}</h3><p>${esc(W.body)}</p></div>`,
-    emo: `<div class="card"><h3>💭 Эмоции</h3><p>${esc(W.emo)}</p></div>`,
+    body: bodyCard(n, W),
+    emo: '',
     husband: `<div class="card sage"><h3>💚 ${isH() ? 'Как вести себя на этой неделе' : 'Чем может помочь муж'}</h3>${tips(W.husband)}</div>`,
     dont: `<div class="card dont"><h3>🚫 Что НЕ говорить и не делать</h3>${tips(W.dont)}</div>`,
     wife: `<div class="card rose"><h3>🌷 ${isH() ? 'Что важно для неё' : 'Забота о себе'}</h3>${tips(W.wife)}</div>`,
@@ -1217,6 +1458,14 @@ function weekView(n) {
   return s;
 }
 
+function bodyCard(n, W) {
+  const st = BODY_STAGES.find(x => n >= x.from && n <= x.to);
+  const blk = (ic, t, txt) => `<div class="bblk"><div class="bh">${ic} ${t}</div><p>${esc(txt)}</p></div>`;
+  return `<div class="card body"><h3>🌸 Что сейчас происходит в организме${isH() ? ' жены' : ''}</h3><p>${esc(W.body)}</p>
+    ${st ? blk('🩺', 'Физически', st.phys) + blk('🧬', 'Гормоны', st.horm) : ''}
+    ${blk('💭', 'Эмоционально и морально', W.emo + (st ? ' ' + st.emo : ''))}
+    ${st ? `<div class="sub small">Описание для ${st.from}–${st.to} недель. У каждой женщины по-своему.</div>` : ''}</div>`;
+}
 function weeksView() {
   const p = preg(), cur = p ? p.cur : 0;
   const grp = (t, a, b) => `<h2>${t}</h2><div class="weeks">${Array.from({ length: b - a + 1 }, (_, i) => a + i).map(n => `<button class="${n === cur ? 'cur' : n < cur ? 'past' : ''}" data-go="preg/week/${n}">${n}<small>${WEEKS[n - 1].emoji}</small></button>`).join('')}</div>`;
@@ -1230,6 +1479,7 @@ function entrySummary(d) {
     case 'uzi': return kv('Срок по УЗИ', d.term) + kv('ЧСС', d.hr ? d.hr + ' уд/мин' : '') + kv('Размеры', d.size) + kv('Заметки', d.note);
     case 'hcg': return `<div class="kv" style="font-size:20px"><b>${fmtNum(d.value)}</b> мМЕ/мл</div>` + kv('Лаборатория', d.lab);
     case 'test': return kv('Анализ', d.name) + kv('Результат', d.result);
+    case 'lab': { const x = LAB_BY[d.code] || { n: 'Анализ', unit: '' }; return kv('Анализ', x.n) + (x.kind === 'num' ? `<div class="kv"><b>${fmtNum(d.value)}</b> ${esc(x.unit || '')} ${labStatus(x, d.value)}</div>` : kv('Результат', d.result)) + kv('Комментарий', d.note); }
     case 'feel': return (d.mood ? `<div class="kv">${esc(d.mood)}</div>` : '') + (d.symptoms && d.symptoms.length ? `<div class="chips">${d.symptoms.map(x => `<span class="chip static">${esc(x)}</span>`).join('')}</div>` : '') + (d.text ? `<div class="kv">${nl(d.text)}</div>` : '');
   }
   return '';
@@ -1237,8 +1487,8 @@ function entrySummary(d) {
 function diaryView(type) {
   const t = DT[type];
   let s = hdr(t ? t.many : 'Дневник', type === 'all' ? 'preg' : 'preg', `<button class="iconbtn" data-act="addDiary" data-type="${type}" aria-label="Добавить">＋</button>`);
-  s += `<div class="chips scroll">${[['all', '📔 Все'], ...Object.entries(DT).map(([k, v]) => [k, `${v.ic} ${v.n}`])].map(([k, l]) => `<button class="chip ${k === type ? 'on' : ''}" data-go="preg/diary/${k}">${l}</button>`).join('')}</div>`;
-  const arr = list('diary').filter(i => type === 'all' || i.data.type === type).sort((a, b) => (b.data.date || '').localeCompare(a.data.date || '') || b.data._created - a.data._created);
+  s += `<div class="chips scroll">${[['all', '📔 Все'], ...Object.entries(DT).filter(([, v]) => !v.hidden).map(([k, v]) => [k, `${v.ic} ${v.n}`])].map(([k, l]) => `<button class="chip ${k === type ? 'on' : ''}" data-go="preg/diary/${k}">${l}</button>`).join('')}</div>`;
+  const arr = list('diary').filter(i => type === 'all' || i.data.type === type || (type === 'test' && i.data.type === 'lab')).sort((a, b) => (b.data.date || '').localeCompare(a.data.date || '') || b.data._created - a.data._created);
   if (!arr.length) s += empty(t ? t.ic : '📔', `Пока нет записей.<br><br><button class="btn sm" data-act="addDiary" data-type="${type}">Добавить запись</button>`);
   s += arr.map(i => {
     const d = i.data, T = DT[d.type] || { ic: '📄', n: 'Запись' };
@@ -1289,15 +1539,65 @@ function hcgView() {
     <p class="sub small mt">Нормы ориентировочные, у каждой лаборатории свои. Выводы делает только врач.</p></div>`;
   return s;
 }
-function hcgChart(arr) {
+function hcgChart(arr, linear) {
   const W = 320, H = 160, P = 28;
   const t0 = parseISO(arr[0].data.date).getTime(), t1 = parseISO(arr[arr.length - 1].data.date).getTime() || t0 + 1;
-  const vals = arr.map(i => Math.log10(i.data.value)), lo = Math.min(...vals), hi = Math.max(...vals) + 0.0001;
+  const vals = arr.map(i => linear ? Number(i.data.value) : Math.log10(i.data.value)), lo = Math.min(...vals) - (linear ? 0.0001 : 0), hi = Math.max(...vals) + 0.0001;
   const pts = arr.map((i, k) => [P + (W - 2 * P) * ((parseISO(i.data.date).getTime() - t0) / Math.max(1, t1 - t0)), H - P - (H - 2 * P) * ((vals[k] - lo) / (hi - lo || 1))]);
   return `<svg class="chart" viewBox="0 0 ${W} ${H}"><line x1="${P}" y1="${H - P}" x2="${W - P}" y2="${H - P}" stroke="#EFE4D9"/>
     <polyline fill="none" stroke="#E39A7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.join(',')).join(' ')}"/>
     ${pts.map((p, k) => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#C2705A" stroke-width="2.5"/><text x="${p[0]}" y="${p[1] - 10}" font-size="11" text-anchor="middle" fill="#4A3B35">${fmtNum(arr[k].data.value)}</text><text x="${p[0]}" y="${H - 10}" font-size="10" text-anchor="middle" fill="#97877C">${parseISO(arr[k].data.date).getDate()}.${z2(parseISO(arr[k].data.date).getMonth() + 1)}</text>`).join('')}</svg>
-    <p class="sub small">Шкала логарифмическая — равномерный рост выглядит как прямая.</p>`;
+    ${linear ? '' : '<p class="sub small">Шкала логарифмическая — равномерный рост выглядит как прямая.</p>'}`;
+}
+
+const LAB_BY = Object.fromEntries(LABS.flatMap(g => g.items).map(x => [x.id, x]));
+function labStatus(x, v) {
+  v = Number(v); if (x.kind !== 'num' || !(v === v)) return '';
+  if (x.lo != null && v < x.lo) return '<span class="badge gold">ниже нормы</span>';
+  if (x.hi != null && v > x.hi) return '<span class="badge red">выше нормы</span>';
+  if (x.lo != null || x.hi != null) return '<span class="badge sage">в норме</span>';
+  return '';
+}
+const labEntries = code => list('diary').filter(i => i.data.type === 'lab' && i.data.code === code).sort((a, b) => (a.data.date || '').localeCompare(b.data.date || ''));
+function labsView() {
+  let s = hdr('Анализы', 'preg');
+  s += `<p class="sub">Записывайте результаты — приложение покажет динамику и подскажет, укладываются ли они в обычные нормы при беременности.</p>`;
+  const hcg = list('diary').filter(i => i.data.type === 'hcg').sort((a, b) => b.data.date.localeCompare(a.data.date))[0];
+  s += `<div class="card tap" data-go="preg/hcg"><div class="row"><div style="font-size:30px">🧪</div><div class="grow"><b>ХГЧ</b><div class="sub small">${hcg ? `${fmtNum(hcg.data.value)} мМЕ/мл · ${fmtDate(hcg.data.date)}` : 'рост, удвоение и срок'}</div></div><span class="chev">›</span></div></div>`;
+  for (const g of LABS) {
+    s += `<h2>${g.g}</h2><div class="card">`;
+    s += g.items.map(x => {
+      const e = labEntries(x.id), last = e[e.length - 1];
+      const val = last ? (x.kind === 'num' ? `<b>${fmtNum(last.data.value)}</b> ${esc(x.unit || '')} ${labStatus(x, last.data.value)}` : esc((last.data.result || '').slice(0, 60))) : '';
+      return `<div class="li tap" data-go="preg/lab/${x.id}"><div class="body">${esc(x.n)}<div class="meta">${last ? val + ' · ' + fmtDate(last.data.date) : 'нет результатов'}</div></div><span class="chev">›</span></div>`;
+    }).join('');
+    s += `</div>`;
+  }
+  s += `<div class="card soft tap" data-go="preg/diary/test"><div class="row"><div style="font-size:26px">📄</div><div class="grow"><b>Другой анализ</b><div class="sub small">Любой анализ, которого нет в списке, и фото бланков</div></div><span class="chev">›</span></div></div>`;
+  s += `<p class="sub small center">Нормы ориентировочные и зависят от лаборатории и срока. Результаты оценивает только врач.</p>`;
+  return s;
+}
+function labView(code) {
+  const x = LAB_BY[code]; if (!x) return labsView();
+  const e = labEntries(code);
+  let s = hdr(esc(x.n), 'preg/labs', `<button class="iconbtn" data-act="addLab" data-code="${code}" aria-label="Добавить">＋</button>`);
+  s += `<div class="card soft"><div class="kv"><b>Норма:</b> ${esc(x.norm)}</div><div class="kv mt"><b>Когда сдают:</b> ${esc(x.when)}</div></div>`;
+  const nums = e.filter(i => Number(i.data.value) > 0 || i.data.value === 0);
+  if (x.kind === 'num' && nums.length >= 2) s += `<div class="card"><h3>📈 Динамика${x.unit ? ', ' + esc(x.unit) : ''}</h3>${hcgChart(nums, true)}</div>`;
+  if (!e.length) s += empty('🔬', `Пока нет результатов.<br><br><button class="btn sm" data-act="addLab" data-code="${code}">Добавить результат</button>`);
+  else s += `<div class="card">${e.slice().reverse().map(i => `<div class="li tap" data-act="editDiary" data-id="${i.id}"><div class="body"><div class="row between"><span>${x.kind === 'num' ? `<b>${fmtNum(i.data.value)}</b> ${esc(x.unit || '')}` : nl(i.data.result)}</span><span class="sub small">${fmtDate(i.data.date)}</span></div>
+      <div class="meta">${x.kind === 'num' ? labStatus(x, i.data.value) : ''} ${termAt(i.data.date)}${i.data.note ? ' · ' + esc(i.data.note) : ''}</div>
+      ${i.data.photos && i.data.photos.length ? `<div class="photos">${i.data.photos.map(src => `<img src="${src}" data-act="viewPhoto" alt="">`).join('')}</div>` : ''}</div></div>`).join('')}</div>`;
+  s += `<button class="btn" data-act="addLab" data-code="${code}">Добавить результат</button>`;
+  return s;
+}
+function labEditor(code, id) {
+  const x = LAB_BY[code]; if (!x) return;
+  const fields = x.kind === 'num'
+    ? [['date', 'Дата сдачи', 'date'], ['value', `Результат${x.unit ? ', ' + x.unit : ''}`, 'number'], ['note', 'Комментарий', 'text'], ['photos', 'Фото бланка', 'photos']]
+    : [['date', 'Дата сдачи', 'date'], ['result', 'Результат', 'textarea'], ['photos', 'Фото бланка', 'photos']];
+  editor({ col: 'diary', id, title: '🔬 ' + x.n, fields, defaults: { date: todayStr() }, base: { type: 'lab', code },
+    validate: d => !d.date ? 'Укажите дату' : x.kind === 'num' && (d.value === '' || isNaN(d.value)) ? 'Введите результат' : x.kind === 'text' && !d.result && !(d.photos || []).length ? 'Напишите результат или добавьте фото' : '' });
 }
 
 function bagView() {
@@ -1360,14 +1660,16 @@ V.islam = (sub) => {
 /* ---------- Мы ---------- */
 V.us = (sub, arg) => {
   if (sub === 'love') return loveView(arg === 'husband' ? 'husband' : 'wife');
-  if (sub === 'care') return careView();
+  if (sub === 'care') return careView(arg);
   if (sub === 'goals') return goalsView();
   if (sub === 'notes') return notesView();
   if (sub === 'reminders') return remindersView();
   if (sub === 'checkin') return checkinHistory();
+  if (sub === 'game') return gameView(arg);
   let s = hdr('Мы');
   s += checkinHome();
   s += `<div class="grid">
+    ${tile('us/game', '🎲', 'Игра для двоих', 'Тропинка домой')}
     ${tile('us/checkin', '📝', 'Опросы', 'история состояний')}
     ${tile('us/love/wife', '🌸', 'Что любит жена')}
     ${tile('us/love/husband', '🌿', 'Что любит муж')}
@@ -1391,19 +1693,20 @@ function loveView(who) {
   }
   return s;
 }
-function careView() {
-  const mineFor = isH() ? 'Для жены' : 'Для мужа';
+function careView(who) {
+  who = who === 'husband' || who === 'wife' ? who : (isH() ? 'wife' : 'husband');
+  const forTxt = who === 'wife' ? 'Для жены' : 'Для мужа';
   const arr = list('care');
-  const ideas = isH() ? CARE_IDEAS.toWife : CARE_IDEAS.toHusband;
-  let s = hdr('Забота', 'us', `<button class="iconbtn" data-act="addCare" aria-label="Добавить">＋</button>`);
+  const ideas = CARE_MORE[who].flatMap(c => c.items);
+  let s = hdr('Забота', 'us', `<button class="iconbtn" data-act="addCare" data-for="${forTxt}" aria-label="Добавить">＋</button>`);
+  s += `<div class="seg"><button class="${who === 'wife' ? 'on' : ''}" data-go="us/care/wife">🌸 Забота о жене</button><button class="${who === 'husband' ? 'on' : ''}" data-go="us/care/husband">🌿 Забота о муже</button></div>`;
+  s += `<p class="sub small" style="margin-top:-4px">${who === 'wife' ? 'Что может сделать муж для жены — и как жене позаботиться о себе.' : 'Что может сделать жена для мужа.'}</p>`;
   s += `<div class="card rose"><h3>🎲 Случайная идея</h3><p id="rndIdea">${esc(ideas[Math.floor(Math.random() * ideas.length)])}</p>
-    <div class="btns h"><button class="btn sm ghost" data-act="rndIdea">Другая</button><button class="btn sm" data-act="rndToList">В чек-лист</button></div></div>`;
-  for (const who of [mineFor, mineFor === 'Для жены' ? 'Для мужа' : 'Для жены']) {
-    const a = arr.filter(i => (i.data.for || 'Для жены') === who).sort((x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created));
-    s += `<h2>${who === 'Для жены' ? '🌸 Забота о жене' : '🌿 Забота о муже'}</h2>`;
-    s += a.length ? `<div class="card">${a.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editCare" data-id="${i.id}">${esc(i.data.text)}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>` : `<p class="sub">Пока пусто — добавьте идеи из списка ниже.</p>`;
-  }
-  s += `<h2>💡 Идеи</h2><div class="card">${ideas.map(t => `<div class="li"><div class="body" style="cursor:default">${esc(t)}</div><button class="plus" data-act="ideaToList" data-t="${esc(t)}" aria-label="В чек-лист">＋</button></div>`).join('')}</div>`;
+    <div class="btns h"><button class="btn sm ghost" data-act="rndIdea" data-who="${who}">Другая</button><button class="btn sm" data-act="rndToList" data-for="${forTxt}">В чек-лист</button></div></div>`;
+  const a = arr.filter(i => (i.data.for || 'Для жены') === forTxt).sort((x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created));
+  s += `<h2>✅ Наш чек-лист</h2>`;
+  s += a.length ? `<div class="card">${a.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editCare" data-id="${i.id}">${esc(i.data.text)}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>` : `<p class="sub">Пока пусто — нажмите ＋ у любой идеи ниже.</p>`;
+  s += CARE_MORE[who].map(c => `<h2>${c.h}</h2><div class="card">${c.items.map(t => `<div class="li"><div class="body" style="cursor:default">${esc(t)}</div><button class="plus" data-act="ideaToList" data-for="${forTxt}" data-t="${esc(t)}" aria-label="В чек-лист">＋</button></div>`).join('')}</div>`).join('');
   return s;
 }
 function goalsView() {
@@ -1460,6 +1763,8 @@ V.settings = (sub) => {
     <label class="f" for="setName">Ваше имя</label><div class="inline"><input id="setName" value="${esc(L.name)}" placeholder="Имя"><button class="btn sm" data-act="saveName">Сохранить</button></div>
     <label class="f">Кто вы</label><div class="seg"><button class="${isH() ? 'on' : ''}" data-act="setRole" data-r="husband">🧔🏻 Муж</button><button class="${!isH() ? 'on' : ''}" data-act="setRole" data-r="wife">🧕🏻 Жена</button></div>
     <p class="sub small" style="margin:0">От этого зависит, какие советы показываются первыми.</p></div>`;
+  const tp = themePref();
+  s += `<div class="card"><h3>🎨 Оформление</h3><div class="seg theme3" style="margin:0">${[['light', '☀️ Дневной'], ['dark', '🌙 Ночной'], ['auto', '📱 Как в телефоне']].map(([k, n]) => `<button class="${tp === k ? 'on' : ''}" data-act="setTheme" data-t="${k}">${n}</button>`).join('')}</div></div>`;
   s += `<div class="card"><h3>🤰 Беременность</h3><p>${p ? `Срок: <b>${termText(p)}</b><br>ПДР: <b>${fmtDate(p.due)}</b>` : 'Срок не указан'}</p><button class="btn sm ghost" data-act="pregSetup">${p ? 'Изменить срок' : 'Указать срок'}</button></div>`;
   s += `<div class="card tap" data-go="settings/sync"><div class="row between"><h3 style="margin:0">📱 Связать телефоны мужа и жены</h3><span style="font-size:22px;color:var(--muted)">›</span></div>
     <p class="sub small" style="margin:6px 0 0">${Sync.linked() ? `Связано · код семьи ${esc(L.family.code)}` : 'Не связано — данные только на этом телефоне'}</p></div>`;
@@ -1468,6 +1773,7 @@ V.settings = (sub) => {
   s += `<div class="card soft"><h3>📲 Установить на телефон</h3><p class="small" style="margin:0"><b>iPhone:</b> откройте в Safari → «Поделиться» → «На экран „Домой“».<br><b>Android:</b> меню Chrome → «Добавить на главный экран».</p></div>`;
   s += `<div class="card soft"><h3>ℹ️ О приложении</h3><p class="small" style="margin:0">«Семья» — без рекламы и подписок. Медицинские советы общие и не заменяют врача. Религиозные положения даны по ханафитскому мазхабу в общем виде — уточняйте у имама.</p></div>`;
   s += `<button class="btn danger" data-act="wipe">Удалить все данные на этом устройстве</button>`;
+  s += `<div class="credit">Приложение создано с любовью<br>by <b>Maruf</b> и <b>Mubina</b> 🤍</div>`;
   return s;
 };
 
@@ -1544,7 +1850,7 @@ A.toggleDone = el => { const it = getItem(el.dataset.id); if (!it) return; put(i
 A.addDiary = el => {
   const type = el.dataset.type;
   if (!DT[type]) {
-    openSheet(`<h2>Новая запись</h2><div class="grid">${Object.entries(DT).map(([k, v]) => `<button class="tile" data-act="addDiary" data-type="${k}"><span class="ic">${v.ic}</span><b>${v.n}</b></button>`).join('')}</div>`);
+    openSheet(`<h2>Новая запись</h2><div class="grid">${Object.entries(DT).filter(([, v]) => !v.hidden).map(([k, v]) => `<button class="tile" data-act="addDiary" data-type="${k}"><span class="ic">${v.ic}</span><b>${v.n}</b></button>`).join('')}</div>`);
     return;
   }
   editor({ col: 'diary', title: `${DT[type].ic} ${DT[type].n}`, fields: DT[type].fields, defaults: { date: todayStr() }, base: { type }, validate: d => !d.date ? 'Укажите дату' : type === 'hcg' && !(d.value > 0) ? 'Введите значение ХГЧ' : '' });
@@ -1552,9 +1858,11 @@ A.addDiary = el => {
 A.editDiary = (el, e) => {
   if (e.target.closest('[data-act="viewPhoto"]')) return;
   const it = getItem(el.dataset.id); if (!it) return;
+  if (it.data.type === 'lab') return labEditor(it.data.code, it.id);
   const T = DT[it.data.type];
   editor({ col: 'diary', id: it.id, title: `${T.ic} ${T.n}`, fields: T.fields, validate: d => !d.date ? 'Укажите дату' : '' });
 };
+A.addLab = el => labEditor(el.dataset.code);
 A.hcgCalc = () => {
   const v = Number(($('#hcgCalc').value || '').replace(',', '.'));
   const res = $('#hcgRes');
@@ -1614,15 +1922,16 @@ A.editLove = el => editor({ col: el.dataset.col, id: el.dataset.id, title: 'Из
 A.quickLove = el => { const inp = $('#quickLove'); const v = inp.value.trim(); if (!v) return; put(el.dataset.col, { text: v, cat: 'Другое' }); render(); setTimeout(() => $('#quickLove') && $('#quickLove').focus(), 0); };
 A.addGoal = () => editor({ col: 'goal', title: '🤲 Дуа или цель', fields: GOAL_FIELDS, defaults: { kind: 'Цель' }, validate: d => !d.text ? 'Напишите текст' : '' });
 A.editGoal = el => editor({ col: 'goal', id: el.dataset.id, title: '🤲 Дуа или цель', fields: GOAL_FIELDS });
-A.addCare = () => editor({ col: 'care', title: '💝 Забота', fields: CARE_FIELDS, defaults: { for: isH() ? 'Для жены' : 'Для мужа' }, validate: d => !d.text ? 'Напишите текст' : '' });
+A.addCare = el => editor({ col: 'care', title: '💝 Забота', fields: CARE_FIELDS, defaults: { for: el.dataset.for || (isH() ? 'Для жены' : 'Для мужа') }, validate: d => !d.text ? 'Напишите текст' : '' });
 A.editCare = el => editor({ col: 'care', id: el.dataset.id, title: '💝 Забота', fields: CARE_FIELDS });
-A.ideaToList = el => { put('care', { text: el.dataset.t, for: isH() ? 'Для жены' : 'Для мужа', done: false }); toast('Добавлено в чек-лист заботы ✓'); render(); };
-A.rndIdea = () => { const ideas = isH() ? CARE_IDEAS.toWife : CARE_IDEAS.toHusband; $('#rndIdea').textContent = ideas[Math.floor(Math.random() * ideas.length)]; };
-A.rndToList = () => { put('care', { text: $('#rndIdea').textContent, for: isH() ? 'Для жены' : 'Для мужа', done: false }); toast('Добавлено ✓'); render(); };
+A.ideaToList = el => { put('care', { text: el.dataset.t, for: el.dataset.for || (isH() ? 'Для жены' : 'Для мужа'), done: false }); toast('Добавлено в чек-лист заботы ✓'); render(); };
+A.rndIdea = el => { const ideas = CARE_MORE[el.dataset.who].flatMap(c => c.items); $('#rndIdea').textContent = ideas[Math.floor(Math.random() * ideas.length)]; };
+A.rndToList = el => { put('care', { text: $('#rndIdea').textContent, for: el.dataset.for, done: false }); toast('Добавлено ✓'); render(); };
 A.addBag = () => editor({ col: 'bag', title: '👜 Вещь в сумку', fields: BAG_FIELDS, defaults: { group: 'Для мамы' }, validate: d => !d.text ? 'Напишите вещь' : '' });
 A.editBag = el => editor({ col: 'bag', id: el.dataset.id, title: '👜 Вещь в сумку', fields: BAG_FIELDS });
 A.fillBag = () => { let k = 0; for (const [grp, arr] of Object.entries(BAG_DEFAULT)) for (const t of arr) put('bag', { text: t, group: grp, done: false, _created: Date.now() + k++ }); render(); };
 
+A.setTheme = el => { try { localStorage.setItem(THEME_KEY, el.dataset.t); } catch (e) {} applyTheme(); render(); };
 A.saveName = () => { L.name = $('#setName').value.trim(); saveL(); put('profile', { name: L.name, role: L.role }, 'profile_' + L.role); toast('Сохранено ✓'); render(); };
 A.setRole = el => {
   const r = el.dataset.r; if (r === L.role) return;
@@ -1678,6 +1987,188 @@ A.shareCode = async () => {
   try { await navigator.clipboard.writeText(text); toast('Код скопирован'); } catch (e) { toast(L.family.code, 4000); }
 };
 A.signOut = () => { if (!confirm('Отвязать этот телефон от семьи? Данные на телефоне останутся, а вернуть связь можно тем же кодом.')) return; L.session = null; L.family = null; L.cursor = ''; saveL(); render(); };
+
+/* ============ Игра «Тропинка домой» (гонка с перегородками для двоих) ============ */
+const GN = 9, GWALLS = 10;
+const GAME_GOAL = { husband: 0, wife: GN - 1 };
+let G = { wall: false, orient: 'h', pending: null, timer: null };
+const gId = mode => mode === 'online' ? 'game_online' : 'game_local';
+function gNew(first) {
+  return { v: 1, pos: { husband: [GN - 1, 4], wife: [0, 4] }, walls: [], left: { husband: GWALLS, wife: GWALLS }, turn: first || 'husband', first: first || 'husband', winner: null, n: 0 };
+}
+function gState(mode) { const it = getItem(gId(mode)); return it && it.data && it.data.pos ? it.data : null; }
+function gWallSet(st) { return new Set(st.walls.map(w => w[0] + w[1] + ',' + w[2])); }
+function gBlocked(ws, r, c, r2, c2) {
+  const h = (a, b) => ws.has('h' + a + ',' + b), v = (a, b) => ws.has('v' + a + ',' + b);
+  if (r2 === r - 1) return h(r - 1, c) || h(r - 1, c - 1);
+  if (r2 === r + 1) return h(r, c) || h(r, c - 1);
+  if (c2 === c - 1) return v(r, c - 1) || v(r - 1, c - 1);
+  if (c2 === c + 1) return v(r, c) || v(r - 1, c);
+  return true;
+}
+const gIn = (r, c) => r >= 0 && r < GN && c >= 0 && c < GN;
+const DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+function gMoves(st, who) {
+  const ws = gWallSet(st), [r, c] = st.pos[who], [orr, oc] = st.pos[who === 'husband' ? 'wife' : 'husband'];
+  const res = [];
+  for (const [dr, dc] of DIRS) {
+    const nr = r + dr, nc = c + dc;
+    if (!gIn(nr, nc) || gBlocked(ws, r, c, nr, nc)) continue;
+    if (nr === orr && nc === oc) {
+      const jr = nr + dr, jc = nc + dc;
+      if (gIn(jr, jc) && !gBlocked(ws, nr, nc, jr, jc)) res.push([jr, jc]);
+      else for (const [pr, pc] of (dr ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]])) {
+        const kr = nr + pr, kc = nc + pc;
+        if (gIn(kr, kc) && !gBlocked(ws, nr, nc, kr, kc)) res.push([kr, kc]);
+      }
+    } else res.push([nr, nc]);
+  }
+  return res;
+}
+function gPath(ws, start, goal) {
+  const seen = new Set([start.join()]), q = [start];
+  while (q.length) {
+    const [r, c] = q.shift(); if (r === goal) return true;
+    for (const [dr, dc] of DIRS) { const nr = r + dr, nc = c + dc, k = nr + ',' + nc; if (gIn(nr, nc) && !seen.has(k) && !gBlocked(ws, r, c, nr, nc)) { seen.add(k); q.push([nr, nc]); } }
+  }
+  return false;
+}
+function gWallOk(st, who, o, r, c) {
+  if (r < 0 || r > GN - 2 || c < 0 || c > GN - 2) return 'Сюда нельзя';
+  if (st.left[who] <= 0) return 'Перегородки закончились';
+  const ws = gWallSet(st), k = (a, b, d) => ws.has(a + b + ',' + d);
+  if (k(o, r, c)) return 'Здесь уже есть перегородка';
+  if (o === 'h' && (k('h', r, c - 1) || k('h', r, c + 1) || k('v', r, c))) return 'Перегородки пересекаются';
+  if (o === 'v' && (k('v', r - 1, c) || k('v', r + 1, c) || k('h', r, c))) return 'Перегородки пересекаются';
+  ws.add(o + r + ',' + c);
+  if (!gPath(ws, st.pos.husband, GAME_GOAL.husband) || !gPath(ws, st.pos.wife, GAME_GOAL.wife)) return 'Нельзя полностью закрывать дорогу';
+  return '';
+}
+function gSave(mode, st) { put('game', st, gId(mode)); }
+function gCanAct(mode, st) { return st && !st.winner && (mode === 'local' || st.turn === L.role); }
+function gPollStart() {
+  clearInterval(G.timer);
+  G.timer = setInterval(() => {
+    const r = route();
+    if (r[0] !== 'us' || r[1] !== 'game' || r[2] !== 'online') { clearInterval(G.timer); G.timer = null; return; }
+    if (!document.hidden) Sync.run();
+  }, 2500);
+}
+
+function gameMenu() {
+  let s = hdr('Игры для двоих', 'us');
+  const loc = gState('local'), onl = gState('online');
+  s += `<div class="card game-hero"><div style="font-size:46px">🏡</div><div class="grow"><h3 style="margin:0 0 4px">Тропинка домой</h3>
+    <p class="small" style="margin:0">Кто первым доведёт свою фишку до другого края поля? Ходите по очереди: шаг фишкой или перегородка на пути соперника. У каждого 10 перегородок.</p></div></div>`;
+  s += `<button class="btn" data-go="us/game/local">📱 На одном телефоне${loc && !loc.winner && loc.n ? ' · продолжить' : ''}</button><div style="height:10px"></div>`;
+  if (Sync.linked()) s += `<button class="btn sage" data-go="us/game/online">💞 С ${isH() ? 'женой' : 'мужем'} на двух телефонах${onl && !onl.winner && onl.n ? (onl.turn === L.role ? ' · ваш ход!' : ' · продолжить') : ''}</button>`;
+  else s += `<div class="card soft small">Чтобы играть на двух телефонах, свяжите телефоны в Настройках → «Связать телефоны».</div>`;
+  s += `<h2>📖 Правила</h2><div class="card">${tips([
+    'Муж начинает внизу и идёт к верхнему краю, жена — сверху вниз. Цель — первым дойти до противоположного края.',
+    'За ход можно либо сдвинуть фишку на одну клетку (вверх, вниз, влево, вправо), либо поставить одну перегородку.',
+    'Перегородка закрывает проход между клетками на ширину двух клеток. Перегородки не могут пересекаться.',
+    'Нельзя полностью закрывать сопернику путь — хотя бы одна дорога должна оставаться.',
+    'Если фишки стоят рядом, можно перепрыгнуть соперника. Если за ним стена — можно сойти наискосок.',
+  ])}</div>`;
+  s += `<h2>🌐 Wrong Way</h2><div class="card"><p class="small">Похожая онлайн-игра — открывается в браузере. Там можно играть на одном телефоне или по приватному коду.</p>
+    <a class="btn ghost" href="https://wrongway.app" target="_blank" rel="noopener">Открыть Wrong Way ↗</a></div>`;
+  return s;
+}
+
+function gameView(mode) {
+  if (mode !== 'local' && mode !== 'online') return gameMenu();
+  if (mode === 'online' && !Sync.linked()) return gameMenu();
+  if (mode === 'online') { if (!G.timer) gPollStart(); }
+  const st = gState(mode);
+  let s = hdr(mode === 'online' ? 'Игра вдвоём' : 'На одном телефоне', 'us/game', `<button class="iconbtn" data-act="gNewGame" data-mode="${mode}" aria-label="Новая игра">↺</button>`);
+  if (!st) return s + `<div class="card center"><div style="font-size:48px">🏡</div><h3>Начнём?</h3><p class="sub small">Кто ходит первым?</p>
+    <div class="btns h"><button class="btn" data-act="gStart" data-mode="${mode}" data-first="husband">🧔🏻 ${esc(nameOf('husband'))}</button><button class="btn" data-act="gStart" data-mode="${mode}" data-first="wife">🧕🏻 ${esc(nameOf('wife'))}</button></div></div>`;
+  const can = gCanAct(mode, st), me = mode === 'online' ? L.role : st.turn;
+  const flip = mode === 'online' && L.role === 'wife';
+  const pl = role => `<div class="gpl ${role} ${st.turn === role && !st.winner ? 'on' : ''}"><span>${ROLE[role].ic}</span><b>${esc(nameOf(role))}</b><small>${'▮'.repeat(st.left[role])}<i>${st.left[role]}</i></small></div>`;
+  const topRole = flip ? 'husband' : 'wife', botRole = flip ? 'wife' : 'husband';
+  let status;
+  if (st.winner) status = `🎉 Победил${st.winner === 'wife' ? 'а' : ''} ${esc(nameOf(st.winner))}!`;
+  else if (mode === 'online') status = st.turn === L.role ? '👉 Ваш ход' : `⏳ Ходит ${esc(partnerName())}…`;
+  else status = `👉 Ходит ${esc(nameOf(st.turn))}`;
+  s += pl(topRole);
+  s += gBoard(st, mode, flip, can, me);
+  s += pl(botRole);
+  s += `<div class="gstatus ${st.winner ? 'win' : ''}">${status}</div>`;
+  if (st.winner) s += `<button class="btn" data-act="gStart" data-mode="${mode}" data-first="${st.winner === 'husband' ? 'wife' : 'husband'}">Сыграть ещё раз</button>`;
+  else if (can) {
+    s += `<div class="seg gmode"><button class="${!G.wall ? 'on' : ''}" data-act="gMode" data-w="0">🚶 Ходить</button><button class="${G.wall ? 'on' : ''}" data-act="gMode" data-w="1" ${st.left[me] ? '' : 'disabled'}>🧱 Перегородка (${st.left[me]})</button></div>`;
+    if (G.wall) {
+      s += `<div class="seg gmode"><button class="${G.orient === 'h' ? 'on' : ''}" data-act="gOrient" data-o="h">━ Горизонтально</button><button class="${G.orient === 'v' ? 'on' : ''}" data-act="gOrient" data-o="v">┃ Вертикально</button></div>`;
+      const err = G.pending ? gWallOk(st, me, G.pending.o, G.pending.r, G.pending.c) : '';
+      s += G.pending ? (err ? `<p class="sub center small" style="color:var(--danger)">${err}</p>` : `<button class="btn" data-act="gPlace" data-mode="${mode}">Поставить перегородку</button>`) : `<p class="sub center small">Нажмите на точку между клетками, куда поставить перегородку.</p>`;
+    } else s += `<p class="sub center small">Нажмите на подсвеченную клетку, чтобы сделать шаг.</p>`;
+  }
+  return s;
+}
+function gBoard(st, mode, flip, can, me) {
+  const C = 40, GP = 8, S = C + GP, W = GN * S - GP;
+  const tv = (r, c) => flip ? [GN - 1 - r, GN - 1 - c] : [r, c];
+  const ta = (r, c) => flip ? [GN - 2 - r, GN - 2 - c] : [r, c];
+  const moves = can && !G.wall ? gMoves(st, me) : [];
+  const mv = new Set(moves.map(m => m.join()));
+  let o = `<svg class="gboard" viewBox="-4 -4 ${W + 8} ${W + 8}" role="img" aria-label="Игровое поле">`;
+  for (let r = 0; r < GN; r++) for (let c = 0; c < GN; c++) {
+    const [vr, vc] = tv(r, c), x = vc * S, y = vr * S;
+    const cls = r === GAME_GOAL.husband ? 'goal-h' : r === GAME_GOAL.wife ? 'goal-w' : '';
+    const m = mv.has(r + ',' + c);
+    o += `<rect class="gc ${cls} ${m ? 'mv' : ''}" x="${x}" y="${y}" width="${C}" height="${C}" rx="9" ${m ? `data-act="gMove" data-mode="${mode}" data-r="${r}" data-c="${c}"` : ''}/>`;
+    if (m) o += `<circle class="gdot" cx="${x + C / 2}" cy="${y + C / 2}" r="6" pointer-events="none"/>`;
+  }
+  const wallRect = (w, cls) => {
+    const [vr, vc] = ta(w[1], w[2]);
+    return w[0] === 'h' ? `<rect class="${cls}" x="${vc * S}" y="${vr * S + C}" width="${2 * C + GP}" height="${GP}" rx="4"/>` : `<rect class="${cls}" x="${vc * S + C}" y="${vr * S}" width="${GP}" height="${2 * C + GP}" rx="4"/>`;
+  };
+  o += st.walls.map(w => wallRect(w, 'gw')).join('');
+  if (can && G.wall && G.pending) o += wallRect([G.pending.o, G.pending.r, G.pending.c], gWallOk(st, me, G.pending.o, G.pending.r, G.pending.c) ? 'gw ghost bad' : 'gw ghost');
+  for (const role of ['husband', 'wife']) {
+    const [r, c] = st.pos[role], [vr, vc] = tv(r, c);
+    o += `<g class="gp ${role}" style="transform:translate(${vc * S + C / 2}px,${vr * S + C / 2}px)"><circle r="17"/><text y="7" text-anchor="middle" font-size="19">${ROLE[role].ic}</text></g>`;
+  }
+  if (can && G.wall) for (let r = 0; r < GN - 1; r++) for (let c = 0; c < GN - 1; c++) {
+    const [vr, vc] = ta(r, c), on = G.pending && G.pending.r === r && G.pending.c === c;
+    o += `<circle class="gi ${on ? 'on' : ''}" cx="${vc * S + C + GP / 2}" cy="${vr * S + C + GP / 2}" r="${on ? 9 : 7}" data-act="gWallAt" data-r="${r}" data-c="${c}"/>`;
+  }
+  return o + '</svg>';
+}
+A.gStart = el => { const mode = el.dataset.mode; G.wall = false; G.pending = null; gSave(mode, gNew(el.dataset.first)); render(); };
+A.gNewGame = el => { const mode = el.dataset.mode; if (gState(mode) && !confirm('Начать новую игру? Текущая партия закончится.')) return; del(gId(mode)); G.wall = false; G.pending = null; render(); };
+A.gMode = el => { G.wall = el.dataset.w === '1'; G.pending = null; render(); };
+A.gOrient = el => { G.orient = el.dataset.o; if (G.pending) G.pending.o = G.orient; render(); };
+A.gWallAt = el => {
+  const r = Number(el.dataset.r), c = Number(el.dataset.c);
+  if (G.pending && G.pending.r === r && G.pending.c === c) { G.orient = G.orient === 'h' ? 'v' : 'h'; G.pending.o = G.orient; }
+  else G.pending = { o: G.orient, r, c };
+  render();
+};
+A.gPlace = el => {
+  const mode = el.dataset.mode, st = gState(mode); if (!gCanAct(mode, st) || !G.pending) return;
+  const me = mode === 'online' ? L.role : st.turn, p = G.pending;
+  const err = gWallOk(st, me, p.o, p.r, p.c); if (err) return toast(err);
+  const nx = JSON.parse(JSON.stringify(st));
+  nx.walls.push([p.o, p.r, p.c]); nx.left[me]--; nx.turn = me === 'husband' ? 'wife' : 'husband'; nx.n++;
+  G.pending = null; G.wall = false; gSave(mode, nx); render(); if (mode === 'online') Sync.run();
+};
+A.gMove = el => {
+  const mode = el.dataset.mode, st = gState(mode); if (!gCanAct(mode, st)) return;
+  const me = mode === 'online' ? L.role : st.turn, r = Number(el.dataset.r), c = Number(el.dataset.c);
+  if (!gMoves(st, me).some(m => m[0] === r && m[1] === c)) return;
+  const nx = JSON.parse(JSON.stringify(st));
+  nx.pos[me] = [r, c]; nx.n++;
+  if (r === GAME_GOAL[me]) nx.winner = me; else nx.turn = me === 'husband' ? 'wife' : 'husband';
+  gSave(mode, nx); render(); if (mode === 'online') Sync.run();
+  if (nx.winner) toast(`🎉 ${nameOf(me)} — победа!`, 3000);
+};
+function gameHomeCard() {
+  const st = Sync.linked() && gState('online');
+  if (!st || st.winner || st.turn !== L.role || !st.n) return '';
+  return `<div class="card sage tap" data-go="us/game/online"><div class="row"><div style="font-size:34px">🏡</div><div class="grow"><h3 style="margin:0">Ваш ход в игре!</h3><p class="sub small" style="margin:0">${esc(partnerName())} ждёт вашего хода в «Тропинке домой».</p></div><span class="chev">›</span></div></div>`;
+}
 
 /* ============ Синхронизация (Supabase REST) ============ */
 const Sync = {
@@ -1833,7 +2324,12 @@ function render() {
   bar.hidden = false;
   bar.innerHTML = `<div class="in">${TABS.map(([k, ic, n]) => `<button class="${(V[r[0]] ? r[0] : 'home') === k ? 'on' : ''}" data-go="${k}"><span class="ic">${ic}</span>${n}</button>`).join('')}</div>`;
   const key = r.join('/');
-  if (key !== lastKey) { window.scrollTo(0, 0); lastKey = key; }
+  if (key !== lastKey) {
+    window.scrollTo(0, 0);
+    const cls = !lastKey || lastKey === 'onboarding' ? 'v-fade' : r[0] !== lastKey.split('/')[0] ? 'v-fade' : key.startsWith(lastKey + '/') || key.split('/').length > lastKey.split('/').length ? 'v-fwd' : lastKey.startsWith(key + '/') || key.split('/').length < lastKey.split('/').length ? 'v-back' : 'v-fade';
+    view.classList.remove('v-fade', 'v-fwd', 'v-back'); void view.offsetWidth; view.classList.add(cls);
+    lastKey = key;
+  }
 }
 
 document.addEventListener('click', e => {
