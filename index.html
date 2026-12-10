@@ -720,6 +720,9 @@ button,.tile,.qa,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-c
 .calm .ring .rfg{animation:none;stroke-dashoffset:var(--p)}
 .calm .card,.calm .tile{transform:none!important}
 .tprev.auto{background:linear-gradient(90deg,#F7F1EA 50%,#17120F 50%)}.tprev.auto i{background:linear-gradient(90deg,#fff 50%,#2A211C 50%)}
+/* фон одного цвета на всю высоту экрана, даже на коротких страницах */
+html{background:var(--bg);min-height:100%}
+body{background:transparent;min-height:100vh;min-height:100dvh}
 
 </style>
 </head>
@@ -2446,7 +2449,7 @@ V.settings = (sub) => {
   s = hdr('Настройки');
   s += `<button class="sprof" data-go="settings/account"><span class="sav">${isH() ? '🧔🏻' : '🧕🏻'}</span><span class="stx"><b>${esc(L.name || myName())}</b><span>${isH() ? 'Муж' : 'Жена'} · ${Sync.linked() ? 'телефоны связаны 💞' : 'телефоны не связаны'}</span></span><span class="schev">›</span></button>`;
   s += `<h2>Аккаунт</h2><div class="sgroup">${srow('settings/account', '👤', 'c1', 'Имя и роль', isH() ? 'Муж' : 'Жена')}${srow('settings/sync', '📱', 'c2', 'Семья и связь', Sync.linked() ? 'связано' : 'нет')}</div>`;
-  s += `<h2>Приложение</h2><div class="sgroup">${srow('settings/design', '🎨', 'c4', 'Дизайн', (THEMES.find(t => t[0] === tp) || THEMES[2])[1])}${srow('settings/notify', '🔔', 'c3', 'Уведомления', np === 'granted' ? 'вкл' : 'выкл')}${srow('settings/preg', '🤰', 'c1', 'Беременность', p ? p.cur + ' нед.' : 'не указано')}</div>`;
+  s += `<h2>Приложение</h2><div class="sgroup">${srow('settings/design', '🎨', 'c4', 'Дизайн', (THEMES.find(t => t[0] === tp) || THEMES[2])[1])}${srow('settings/notify', '🔔', 'c3', 'Уведомления', np === 'granted' ? 'вкл' : 'выкл')}${isH() ? '' : srow('settings/preg', '🤰', 'c1', 'Беременность', p ? p.cur + ' нед.' : 'не указано')}</div>`;
   s += `<h2>Прочее</h2><div class="sgroup">${srow('settings/data', '💾', 'c2', 'Резервная копия и данные')}${srow('settings/about', 'ℹ️', 'c4', 'О приложении')}</div>`;
   s += `<div class="credit">Приложение создано с любовью<br>by <b>Maruf</b> и <b>Mubina</b> <button class="wowh" data-act="wow" aria-label="🤍">🤍</button></div>`;
   return s;
