@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6EDE3">
+<title>Семья — варианты заставки</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Avenir Next",Avenir,-apple-system,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1000px;padding-bottom:70px}
+#stage.light{background:radial-gradient(circle at 50% 38%,#FCF6EF,#EEDFCE)}
+#stage.dark{background:radial-gradient(circle at 50% 38%,#2B211B,#16110E)}
+.logo{position:relative;width:min(60vw,250px);aspect-ratio:1;transform-style:preserve-3d}
+.logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.logo path{fill:none;stroke-linejoin:round}
+.word{margin-top:28px;display:flex;font-weight:600;font-size:min(11vw,46px);letter-spacing:.2em;padding-left:.2em;color:#5E4334;transform-style:preserve-3d}
+.word span{display:inline-block}
+.ayah{margin-top:30px;max-width:320px;padding:0 24px;text-align:center;opacity:0;color:#6B4E3D}
+.ayah p{font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1.55}
+.ayah small{display:block;margin-top:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.dark .ayah{color:#E9DCCB}
+.halo{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,rgba(240,201,143,.28),rgba(240,201,143,0) 62%);opacity:0;transform:translateZ(-60px)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:12px 12px calc(14px + env(safe-area-inset-bottom));z-index:5}
+#bar button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:10px 13px;white-space:nowrap;background:rgba(94,67,52,.1);color:#5E4334;cursor:pointer}
+#bar button.on{background:#C98B73;color:#fff}
+.dark~#bar button{background:rgba(243,230,214,.12);color:#F3E6D6}
+.dark~#bar button.on{background:#D4AE6E;color:#1D1612}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ===== 1. Рельеф: линии рисуются, «карта» поднимается из 3D ===== */
+.vA .logo{animation:aTilt 2.7s cubic-bezier(.2,.75,.15,1) both}
+@keyframes aTilt{0%{transform:rotateX(66deg) rotateZ(-28deg) scale(.82)}55%{transform:rotateX(54deg) rotateZ(-12deg) scale(.9)}100%{transform:none}}
+.vA .logo svg{transform:translateZ(calc((9 - var(--k)) * 9px));animation:aFlat 1s 1.75s cubic-bezier(.55,0,.2,1) forwards}
+@keyframes aFlat{to{transform:translateZ(0)}}
+.vA .logo path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s calc(var(--k) * .11s + .15s) cubic-bezier(.4,0,.2,1) forwards}
+.vA .word span{opacity:0;transform:translateY(22px) rotateX(-85deg);transform-origin:50% 100%;animation:aLetter .7s calc(2s + var(--i) * .08s) cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes aLetter{to{opacity:1;transform:none}}
+.vA .ayah{animation:fadeUp .8s 2.8s ease forwards}
+
+/* ===== 2. Пульс: сердце бьётся, линии расходятся волнами ===== */
+.vB .logo svg.l{opacity:0;transform:scale(.12);animation:bRing 1s calc(.75s + var(--k) * .1s) cubic-bezier(.2,1.35,.35,1) forwards}
+@keyframes bRing{60%{opacity:1}to{opacity:1;transform:none}}
+.vB .core{animation:bPop .5s .1s cubic-bezier(.2,1.6,.4,1) both,bBeat .5s .7s ease-in-out 3}
+.vB .core path{fill:#D4AE6E;stroke:none}
+@keyframes bPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes bBeat{50%{transform:scale(1.28)}}
+.vB .word{opacity:0;filter:blur(14px);letter-spacing:.9em;animation:bFocus 1.1s 1.7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes bFocus{to{opacity:1;filter:blur(0);letter-spacing:.2em}}
+.vB .ayah{animation:fadeUp .8s 2.7s ease forwards}
+
+/* ===== 3. Сияние: слои рельефа вращаются в 3D и собираются, по буквам проходит свет ===== */
+.vC .logo{animation:cSpin 3s cubic-bezier(.45,0,.2,1) both}
+@keyframes cSpin{0%{transform:rotateX(60deg) rotateZ(55deg) scale(.66)}62%{transform:rotateX(56deg) rotateZ(-22deg) scale(.82)}100%{transform:none}}
+.vC .logo svg.l{opacity:0;transform:translateZ(calc((9 - var(--k)) * 15px + 160px));animation:cDrop .8s calc(var(--k) * .09s) cubic-bezier(.2,.9,.3,1) forwards,cFlat .9s 2s cubic-bezier(.55,0,.2,1) forwards}
+@keyframes cDrop{to{opacity:1;transform:translateZ(calc((9 - var(--k)) * 15px))}}
+@keyframes cFlat{from{opacity:1;transform:translateZ(calc((9 - var(--k)) * 15px))}to{opacity:1;transform:translateZ(0)}}
+.vC .halo{animation:cHalo 1.4s 1.9s ease forwards}
+@keyframes cHalo{to{opacity:1}}
+.vC .word{color:transparent;background:linear-gradient(100deg,#F3E6D6 0 33%,#FFF6E2 44%,#FFD99C 50%,#3B2E26 58% 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px rgba(255,214,160,.25));opacity:0;animation:cSweep 1.6s 2.1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes cSweep{0%{opacity:0;background-position:100% 0}15%{opacity:1}100%{opacity:1;background-position:0 0}}
+.vC .ayah{animation:fadeUp .8s 3.2s ease forwards}
+
+@media (prefers-reduced-motion:reduce){#stage *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bar">
+  <button data-v="1">1 · Рельеф</button>
+  <button data-v="2">2 · Пульс</button>
+  <button data-v="3">3 · Сияние</button>
+  <button data-v="0" aria-label="Повторить">↺</button>
+</div>
+<script>
+const H = 'M0 0.9 C -0.2 0.7 -1 0.2 -1 -0.35 C -1 -0.75 -0.65 -1 -0.35 -1 C -0.15 -1 -0.05 -0.9 0 -0.75 C 0.05 -0.9 0.15 -1 0.35 -1 C 0.65 -1 1 -0.75 1 -0.35 C 1 0.2 0.2 0.7 0 0.9 Z';
+const N = 9;
+function heart(cx, cy, s, rot, color) {
+  return `<path pathLength="1" d="${H}" transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})" stroke="${color}" stroke-width="${(1.25 / s).toFixed(4)}"/>`;
+}
+function logo(dark) {
+  const main = dark ? '#F3E6D6' : '#5E4334', acc = dark ? '#D4AE6E' : '#C98B73';
+  let s = dark ? '<div class="halo"></div>' : '';
+  for (let k = 0; k < N; k++) {
+    s += `<svg class="l" viewBox="0 0 200 200" style="--k:${k}">${heart(100, 97 + k * 2.3, 9 + k * 10.6, k % 2 ? 1.6 : -1.4, main)}</svg>`;
+  }
+  s += `<svg class="l" viewBox="0 0 200 200" style="--k:0">${heart(76, 70, 5, -8, acc)}${heart(77, 71, 9.5, -6, acc)}${heart(78, 72, 14, -4, acc)}</svg>`;
+  return s;
+}
+const AYAH = '<p>«И из Его знамений — то, что Он сотворил для вас из вас самих супруг, чтобы вы находили в них успокоение, и установил между вами любовь и милосердие»</p><small>Коран · 30:21</small>';
+const stage = document.getElementById('stage');
+let cur = 1;
+function play(v) {
+  if (v) cur = v;
+  const dark = cur === 3;
+  stage.className = dark ? 'dark' : 'light';
+  document.querySelector('meta[name=theme-color]').content = dark ? '#16110E' : '#F6EDE3';
+  const letters = [...'СЕМЬЯ'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
+  const core = cur === 2 ? `<svg class="core" viewBox="0 0 200 200" style="transform-origin:50% 48.5%"><path d="${H}" transform="translate(100 97) scale(6)"/></svg>` : '';
+  stage.innerHTML = '';
+  void stage.offsetWidth;
+  stage.innerHTML = `<div class="logo">${logo(dark)}${core}</div><div class="word">${letters}</div><div class="ayah">${AYAH}</div>`;
+  stage.classList.add(['', 'vA', 'vB', 'vC'][cur]);
+  document.querySelectorAll('#bar button').forEach(b => b.classList.toggle('on', +b.dataset.v === cur));
+  history.replaceState(null, '', '#' + cur);
+}
+document.getElementById('bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) play(+b.dataset.v); });
+play(+(location.hash.slice(1)) || 1);
+</script>
+</body>
+</html>
