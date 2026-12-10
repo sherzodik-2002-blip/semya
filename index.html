@@ -594,6 +594,40 @@ input:focus,textarea:focus,select:focus{border-color:var(--peach);box-shadow:0 0
 @media (prefers-reduced-motion: reduce){.aurora i,#view>*,.grid>.tile,.fruit3d *,.ring .rfg,.pill{animation:none!important}.ring .rfg{stroke-dashoffset:var(--p)}}
 .sheet h2{font-size:21px;text-transform:none;letter-spacing:-.01em;color:var(--ink);margin:8px 2px 12px}
 
+/* ===== Выравнивание (правка дизайна) ===== */
+/* плитки: иконка сверху, заголовок сразу под ней — у всех на одной высоте */
+.tile{justify-content:flex-start;gap:14px;min-height:0;padding:16px 16px 18px}
+.tile>span:last-child{display:block}
+.tile b{display:block;font-size:16px;line-height:1.25}
+.tile span.sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;line-height:1.3}
+.tile b+br{display:none}
+/* заголовки разделов — обычный регистр, единый стиль */
+h2{font-size:19px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin:26px 4px 12px}
+/* переключатели: текст по центру, ровный отступ после эмодзи */
+.seg button{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:44px;font-size:14.5px;word-spacing:.15em;padding:8px 6px}
+.chip{word-spacing:.12em}
+/* карточка срока: всё выровнено по левому краю */
+.card.hero{align-items:center;gap:16px}
+.hinfo{display:flex;flex-direction:column;align-items:flex-start}
+.fruit3d{width:52px;height:56px;margin:0 0 6px}
+.fruit3d .fe{font-size:38px;place-items:end start;padding-left:4px}
+.fruit3d .fs{left:4px;margin-left:0;width:32px}
+.hinfo b{margin-bottom:2px}
+.pills{margin-top:10px}
+.hp{white-space:nowrap}
+/* шапка главной: логотип по линии заголовка */
+.hello{align-items:center}
+.hello .grow>.sub{margin-bottom:2px}
+/* строка «поле + кнопка» одной высоты */
+.inline{align-items:stretch}
+.inline .btn,.inline button{min-height:52px;height:auto}
+.card h3{line-height:1.3}
+/* три показателя под карточкой срока: значения сверху, подписи на одной линии снизу */
+.stat{align-items:stretch}
+.stat div{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:6px;padding:12px 8px}
+.stat b{font-size:16px;line-height:1.25}
+.stat span{font-size:11.5px;line-height:1.3}
+
 </style>
 </head>
 <body>
