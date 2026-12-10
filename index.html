@@ -327,6 +327,68 @@ html{transition:background-color .25s}
 .gstatus.win{font-family:var(--serif);font-size:24px;color:var(--peach-d)}
 .gmode{margin:6px 0 8px}
 .seg button:disabled{opacity:.4}
+.cg{margin-bottom:4px}
+.cgh{font-size:14px;font-weight:650;margin:8px 2px 2px}
+.msgcard .badge{font-size:12px;vertical-align:2px}
+.care-pick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;font:inherit;color:inherit;border-radius:22px;padding:20px 18px;margin-bottom:12px;cursor:pointer}
+.care-pick.wife{background:var(--rose-l)}
+.care-pick.husband{background:var(--sage-l)}
+.care-pick .ic{font-size:40px}
+.care-pick>span:nth-child(2){flex:1}
+.care-pick b{font-size:19px}
+details.carecat{padding:0}
+details.carecat summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:650}
+details.carecat summary::-webkit-details-marker{display:none}
+details.carecat summary::after{content:"›";font-size:22px;color:var(--muted);transition:transform .2s}
+details.carecat[open] summary::after{transform:rotate(90deg)}
+details.carecat .who{font-size:12px;font-weight:600;color:var(--muted);background:var(--sand);padding:3px 9px;border-radius:999px;margin-left:auto;white-space:nowrap}
+details.carecat .li{margin:0 18px}
+details.carecat .li:last-child{padding-bottom:14px}
+.care-pick.game{background:var(--card);box-shadow:var(--sh);padding:16px 18px}
+.care-pick.game .ic{font-size:34px}
+.gbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.gbar .gpl{padding:8px 10px;gap:6px}
+.gbar .gpl b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbar .gpl small{display:none}
+.gbar .gpl i{display:none}
+.gpl em{font-style:normal;font-weight:700;font-size:20px;color:var(--peach-d);min-width:18px;text-align:right}
+.gpl.husband em{color:var(--sage-d)}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:10px auto}
+.tc{aspect-ratio:1;border:0;border-radius:20px;background:var(--card);box-shadow:var(--sh);font-size:56px;font-weight:700;cursor:pointer;color:var(--ink);display:grid;place-items:center;transition:transform .1s}
+.tc:active{transform:scale(.95)}
+.tc:disabled{cursor:default;opacity:1}
+.tc.husband{color:var(--sage-d)}
+.tc.wife{color:var(--peach-d)}
+.tc.new{animation:pop .25s cubic-bezier(.34,1.56,.64,1)}
+.tc.wl{background:var(--gold-l)}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#7FA6C9;padding:8px;border-radius:20px;max-width:420px;margin:10px auto}
+:root[data-theme=dark] .c4{background:#35506A}
+.c4col{border:0;background:none;padding:0;display:grid;gap:4px;cursor:pointer;border-radius:12px}
+.c4col:active{background:rgba(255,255,255,.15)}
+.c4col:disabled{cursor:default}
+.c4col i{display:block;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.c4col i.husband{background:var(--sage)}
+.c4col i.wife{background:var(--peach)}
+.c4col i.drop{animation:drop .3s cubic-bezier(.4,1.4,.6,1)}
+.c4col i.wl{outline:3px solid #fff;outline-offset:-3px}
+@keyframes drop{from{transform:translateY(-140px)}}
+svg.dots{width:100%;max-width:400px;display:block;margin:6px auto;touch-action:manipulation}
+svg.dots .ln{stroke:var(--line);stroke-width:7;stroke-linecap:round;stroke-dasharray:2 10}
+svg.dots .ln.on{stroke-dasharray:none;stroke-width:8}
+svg.dots .ln.on.husband{stroke:var(--sage-d)}
+svg.dots .ln.on.wife{stroke:var(--peach-d)}
+svg.dots .hit{stroke:transparent;stroke-width:30;cursor:pointer}
+svg.dots .dt{fill:var(--ink)}
+svg.dots .bx.husband{fill:var(--sage-l)}
+svg.dots .bx.wife{fill:var(--peach-l)}
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:10px auto}
+.mc{aspect-ratio:1;border:0;border-radius:16px;background:linear-gradient(135deg,var(--peach),var(--peach-d));cursor:pointer;font-size:34px;display:grid;place-items:center;transition:transform .2s,background .2s;box-shadow:var(--sh)}
+.mc.open{background:var(--card)}
+.mc.fl{animation:flip .25s}
+.mc.husband{background:var(--sage-l)}
+.mc.wife{background:var(--peach-l)}
+.mc:disabled{cursor:default;opacity:.85}
+@keyframes flip{from{transform:rotateY(90deg)}}
 
 </style>
 </head>
@@ -1034,7 +1096,7 @@ const CARE_MORE = {
   {h:'💬 Слова и внимание', items:['Говори, что она красивая — особенно когда растёт живот','Благодари её конкретно: «Спасибо, что ты носишь нашего малыша»','Слушай до конца, не перебивай и не давай советов, если не просили','Запомни её страхи и мягко возвращайся к ним — «как ты сейчас?»','Хвали её при родных — это для неё очень много значит','Говори «мы беременны», а не «ты беременна»']},
   {h:'🏠 Быт и дела', items:['Носи тяжёлые сумки и покупки сам','Возьми на себя уборку ванной и туалета (бытовая химия ей вредна)','Мой посуду и выноси мусор без напоминаний','Готовь хотя бы раз в неделю или заказывай её любимую еду','Сам записывайся с ней к врачу и отвози на приёмы','Собери вместе с ней сумку в роддом и детскую кроватку']},
   {h:'🎁 Сюрпризы', items:['Купи цветы без повода','Приготовь романтический ужин при свечах','Напиши ей письмо от руки — о любви и о малыше','Подари фотосессию беременности','Сделай альбом с фото живота по неделям','Купи первую одежду для малыша и вручи ей торжественно']},
-  {h:'🌷 Самой себе (для жены)', items:['Спи днём, когда хочется — это не лень, а нужда организма','Пей воду по чуть-чуть в течение дня','Гуляй на свежем воздухе хотя бы 20–30 минут','Не ешь «за двоих» — ешь часто и понемногу','Говори мужу прямо, что тебе нужно — он не умеет читать мысли','Откажись от лишних дел и гостей, если нет сил','Занимайся мягкой гимнастикой для беременных по согласованию с врачом','Читай Коран и дуа — это успокаивает сердце','Не читай страшные истории о родах в интернете','Найди 15 минут в день только для себя: ванна для ног, книга, любимое занятие']},
+  {h:'🌷 Жена — сама себе', self:true, items:['Спи днём, когда хочется — это не лень, а нужда организма','Пей воду по чуть-чуть в течение дня','Гуляй на свежем воздухе хотя бы 20–30 минут','Не ешь «за двоих» — ешь часто и понемногу','Говори мужу прямо, что тебе нужно — он не умеет читать мысли','Откажись от лишних дел и гостей, если нет сил','Занимайся мягкой гимнастикой для беременных по согласованию с врачом','Читай Коран и дуа — это успокаивает сердце','Не читай страшные истории о родах в интернете','Найди 15 минут в день только для себя: ванна для ног, книга, любимое занятие']},
  ],
  husband: [
   {h:'💗 Каждый день', items:['Встречай его с улыбкой и тёплым словом','Спроси, как прошёл его день, и выслушай','Напиши ему днём короткое тёплое сообщение','Поблагодари за любую помощь — даже маленькую','Делай за него дуа, особенно в последнюю треть ночи','Скажи «я горжусь тобой» — мужчине это очень важно']},
@@ -1230,6 +1292,7 @@ function field(f, val) {
     case 'textarea': return `<label class="f" for="${id}">${label}</label><textarea id="${id}">${esc(val)}</textarea>`;
     case 'photos': sheetPhotos = [...(val || [])]; return `<label class="f">${label}</label><div class="photos" id="photosBox">${photosHtml()}</div>`;
     case 'chips': return `<label class="f">${label}</label><div class="chips" data-multi="${key}">${opts.map(o => `<button type="button" class="chip ${(val || []).includes(o) ? 'on' : ''}" data-act="chip" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    case 'chipgroups': return `<label class="f">${label}</label>` + Object.entries(opts).map(([g, arr]) => `<div class="cg"><div class="cgh">${g}</div><div class="chips" data-multi="${key}">${arr.map(o => `<button type="button" class="chip ${(val || []).includes(o) ? 'on' : ''}" data-act="chip" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('') + ((val || []).filter(v => !Object.values(opts).flat().includes(v)).length ? `<div class="chips" data-multi="${key}">${(val || []).filter(v => !Object.values(opts).flat().includes(v)).map(o => `<button type="button" class="chip on" data-act="chip" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : '');
     case 'pick': return `<label class="f">${label}</label><div class="chips big" data-single="${key}">${opts.map(o => `<button type="button" class="chip ${val === o ? 'on' : ''}" data-act="chip" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
     case 'number': return `<label class="f" for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(val)}">`;
     default: return `<label class="f" for="${id}">${label}</label><input id="${id}" type="${type || 'text'}" value="${esc(val)}" ${type === 'text' || !type ? 'autocomplete="off"' : ''}>`;
@@ -1239,7 +1302,7 @@ function readFields(fields) {
   const d = {};
   for (const [key, , type] of fields) {
     if (type === 'photos') d[key] = sheetPhotos.slice();
-    else if (type === 'chips') d[key] = $$(`[data-multi="${key}"] .chip.on`).map(b => b.dataset.v);
+    else if (type === 'chips' || type === 'chipgroups') d[key] = $$(`[data-multi="${key}"] .chip.on`).map(b => b.dataset.v);
     else if (type === 'pick') { const b = $(`[data-single="${key}"] .chip.on`); d[key] = b ? b.dataset.v : ''; }
     else { const el = $('#f_' + key); const v = el ? el.value.trim() : ''; d[key] = type === 'number' ? (v === '' ? '' : Number(v.replace(',', '.'))) : v; }
   }
@@ -1258,13 +1321,23 @@ function editor(o) {
 /* ============ Определения сущностей ============ */
 const SYMPTOMS = ['Тошнота','Рвота','Усталость','Сонливость','Головная боль','Головокружение','Изжога','Запор','Боль в спине','Тянет живот','Отёки','Бессонница','Судороги','Грудь болит','Частый туалет','Перепады настроения','Шевеления ❤️'];
 const MOODS = CHECKIN.moods.map(([e, l]) => `${e} ${l}`);
+const FEEL_MOODS = ['😌 Спокойная','😊 Счастливая','🥰 Нежная','💪 Полна сил','😴 Сонная','😩 Уставшая','😢 Плаксивая','😟 Тревожная','😤 Раздражённая','😠 Злюсь','😔 Грустная','😶 Апатия','🤯 Перепады настроения','🙈 Неуверенная','😰 Страх перед родами','🤗 Хочется внимания','🫶 Благодарная'];
+const SYMPTOM_GROUPS = {
+  '🤰 Общее': ['Усталость','Сонливость','Слабость','Головокружение','Головная боль','Бессонница','Обмороки/предобморок','Жар/потливость','Озноб','Одышка','Учащённое сердцебиение'],
+  '🤢 Тошнота и аппетит': ['Тошнота','Рвота','Утренняя тошнота','Отвращение к запахам','Повышенный аппетит','Нет аппетита','Тяга к солёному','Тяга к сладкому','Странные желания в еде','Слюнотечение','Металлический привкус'],
+  '🍑 Грудь': ['Болит грудь','Болят соски','Грудь набухла','Чувствительность груди','Выделения из груди (молозиво)','Потемнели ареолы'],
+  '🫃 Живот и пищеварение': ['Вздутие','Газы','Запор','Понос','Изжога','Отрыжка','Тянет низ живота','Спазмы','Боль в боку','Тренировочные схватки','Геморрой'],
+  '💧 Выделения и мочевой': ['Частый туалет','Боль при мочеиспускании','Подтекание мочи','Обильные выделения','Мажущие выделения','Кровянистые выделения','Зуд','Отошла пробка'],
+  '🦵 Тело и кожа': ['Боль в спине','Боль в пояснице','Боль в тазу/лобке','Отёки ног','Отёки рук','Судороги в ногах','Онемение рук','Растяжки','Зуд кожи','Прыщи','Пигментация','Сухая кожа','Выпадение волос','Кровоточат дёсны','Заложен нос','Носовое кровотечение'],
+  '👶 Малыш': ['Шевеления ❤️','Активные толчки','Икота малыша','Мало шевелений'],
+};
 const DT = {
   visit: { ic: '👩‍⚕️', n: 'Визит к врачу', many: 'Визиты к врачу', fields: [['date','Дата','date'],['doctor','Врач / клиника','text'],['said','Что сказал врач','textarea'],['weight','Вес, кг','number'],['bp','Давление','text'],['next','Следующий визит','date'],['photos','Фото (направления, заключения)','photos']] },
   uzi:   { ic: '🩻', n: 'УЗИ', many: 'УЗИ и фото', fields: [['date','Дата','date'],['term','Срок по УЗИ (например, 6 нед. 5 дн.)','text'],['hr','ЧСС малыша, уд/мин','number'],['size','Размеры (КТР и др.)','text'],['note','Заключение и заметки','textarea'],['photos','Фото УЗИ','photos']] },
   hcg:   { ic: '🧪', n: 'ХГЧ', many: 'ХГЧ', fields: [['date','Дата сдачи','date'],['value','ХГЧ, мМЕ/мл','number'],['lab','Лаборатория','text']] },
   test:  { ic: '🩸', n: 'Анализ', many: 'Анализы', fields: [['date','Дата','date'],['name','Название анализа','text'],['result','Результат','textarea'],['photos','Фото бланка','photos']] },
   lab:   { ic: '🔬', n: 'Анализ', many: 'Анализы', fields: [], hidden: true },
-  feel:  { ic: '💗', n: 'Самочувствие', many: 'Самочувствие', fields: [['date','Дата','date'],['mood','Настроение','pick',MOODS],['symptoms','Симптомы','chips',SYMPTOMS],['text','Заметка','textarea']] },
+  feel:  { ic: '💗', n: 'Самочувствие', many: 'Самочувствие', fields: [['date','Дата','date'],['moods','Настроение (можно несколько)','chips',FEEL_MOODS],['symptoms','Симптомы','chipgroups',SYMPTOM_GROUPS],['text','Заметка','textarea']] },
 };
 const REM_FIELDS = [['title','Что напомнить','text'],['date','Дата','date'],['time','Время','time'],['who','Для кого','pick',['Для обоих','Для мужа','Для жены']],['note','Комментарий','textarea']];
 const NOTE_FIELDS = [['title','Заголовок','text'],['text','Текст','textarea']];
@@ -1322,6 +1395,7 @@ V.home = () => {
   s += gameHomeCard();
   s += remindersDue();
   s += checkinHome();
+  s += msgHome();
   if (p) {
     s += heroCard(p);
     const W = WEEKS[p.cur - 1];
@@ -1480,7 +1554,7 @@ function entrySummary(d) {
     case 'hcg': return `<div class="kv" style="font-size:20px"><b>${fmtNum(d.value)}</b> мМЕ/мл</div>` + kv('Лаборатория', d.lab);
     case 'test': return kv('Анализ', d.name) + kv('Результат', d.result);
     case 'lab': { const x = LAB_BY[d.code] || { n: 'Анализ', unit: '' }; return kv('Анализ', x.n) + (x.kind === 'num' ? `<div class="kv"><b>${fmtNum(d.value)}</b> ${esc(x.unit || '')} ${labStatus(x, d.value)}</div>` : kv('Результат', d.result)) + kv('Комментарий', d.note); }
-    case 'feel': return (d.mood ? `<div class="kv">${esc(d.mood)}</div>` : '') + (d.symptoms && d.symptoms.length ? `<div class="chips">${d.symptoms.map(x => `<span class="chip static">${esc(x)}</span>`).join('')}</div>` : '') + (d.text ? `<div class="kv">${nl(d.text)}</div>` : '');
+    case 'feel': return (d.mood ? `<div class="kv">${esc(d.mood)}</div>` : '') + (d.moods && d.moods.length ? `<div class="kv">${d.moods.map(esc).join(' · ')}</div>` : '') + (d.symptoms && d.symptoms.length ? `<div class="chips">${d.symptoms.map(x => `<span class="chip static">${esc(x)}</span>`).join('')}</div>` : '') + (d.text ? `<div class="kv">${nl(d.text)}</div>` : '');
   }
   return '';
 }
@@ -1669,11 +1743,11 @@ V.us = (sub, arg) => {
   let s = hdr('Мы');
   s += checkinHome();
   s += `<div class="grid">
-    ${tile('us/game', '🎲', 'Игра для двоих', 'Тропинка домой')}
+    ${tile('us/game', '🎲', 'Игры для двоих', '5 игр на одном телефоне')}
     ${tile('us/checkin', '📝', 'Опросы', 'история состояний')}
     ${tile('us/love/wife', '🌸', 'Что любит жена')}
     ${tile('us/love/husband', '🌿', 'Что любит муж')}
-    ${tile('us/care', '💝', 'Забота', 'идеи и чек-лист')}
+    ${tile('us/care', '💝', 'Забота', 'о жене и о муже')}
     ${tile('us/goals', '🤲', 'Дуа и цели')}
     ${tile('us/notes', '🗒️', 'Заметки')}
     ${tile('us/reminders', '⏰', 'Напоминания')}
@@ -1694,19 +1768,31 @@ function loveView(who) {
   return s;
 }
 function careView(who) {
-  who = who === 'husband' || who === 'wife' ? who : (isH() ? 'wife' : 'husband');
+  if (who !== 'husband' && who !== 'wife') {
+    let s = hdr('Забота', 'us');
+    s += `<p class="sub">Выберите, о ком сейчас хотите позаботиться.</p>`;
+    s += `<button class="care-pick wife" data-go="us/care/wife"><span class="ic">🌸</span><span><b>Забота о жене</b><br><span class="sub">Что муж может сделать для жены — и как жене беречь себя</span></span><span class="chev">›</span></button>`;
+    s += `<button class="care-pick husband" data-go="us/care/husband"><span class="ic">🌿</span><span><b>Забота о муже</b><br><span class="sub">Что жена может сделать для мужа</span></span><span class="chev">›</span></button>`;
+    const open = list('care').filter(i => !i.data.done).length;
+    s += `<div class="card soft small">✅ <b>Как это работает:</b> внутри — готовые идеи по темам. Нажмите <b>＋</b> у идеи, и она попадёт в ваш общий чек-лист. Сделали — поставьте галочку. ${open ? `<br>Сейчас в чек-листах: <b>${open}</b> ${plural(open, 'дело', 'дела', 'дел')}.` : ''}</div>`;
+    return s;
+  }
   const forTxt = who === 'wife' ? 'Для жены' : 'Для мужа';
-  const arr = list('care');
+  const doer = who === 'wife' ? '🧔🏻 Муж → жене' : '🧕🏻 Жена → мужу';
+  const arr = list('care').filter(i => (i.data.for || 'Для жены') === forTxt).sort((x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created));
   const ideas = CARE_MORE[who].flatMap(c => c.items);
-  let s = hdr('Забота', 'us', `<button class="iconbtn" data-act="addCare" data-for="${forTxt}" aria-label="Добавить">＋</button>`);
-  s += `<div class="seg"><button class="${who === 'wife' ? 'on' : ''}" data-go="us/care/wife">🌸 Забота о жене</button><button class="${who === 'husband' ? 'on' : ''}" data-go="us/care/husband">🌿 Забота о муже</button></div>`;
-  s += `<p class="sub small" style="margin-top:-4px">${who === 'wife' ? 'Что может сделать муж для жены — и как жене позаботиться о себе.' : 'Что может сделать жена для мужа.'}</p>`;
-  s += `<div class="card rose"><h3>🎲 Случайная идея</h3><p id="rndIdea">${esc(ideas[Math.floor(Math.random() * ideas.length)])}</p>
-    <div class="btns h"><button class="btn sm ghost" data-act="rndIdea" data-who="${who}">Другая</button><button class="btn sm" data-act="rndToList" data-for="${forTxt}">В чек-лист</button></div></div>`;
-  const a = arr.filter(i => (i.data.for || 'Для жены') === forTxt).sort((x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created));
-  s += `<h2>✅ Наш чек-лист</h2>`;
-  s += a.length ? `<div class="card">${a.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editCare" data-id="${i.id}">${esc(i.data.text)}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>` : `<p class="sub">Пока пусто — нажмите ＋ у любой идеи ниже.</p>`;
-  s += CARE_MORE[who].map(c => `<h2>${c.h}</h2><div class="card">${c.items.map(t => `<div class="li"><div class="body" style="cursor:default">${esc(t)}</div><button class="plus" data-act="ideaToList" data-for="${forTxt}" data-t="${esc(t)}" aria-label="В чек-лист">＋</button></div>`).join('')}</div>`).join('');
+  let s = hdr(who === 'wife' ? '🌸 Забота о жене' : '🌿 Забота о муже', 'us/care', `<button class="iconbtn" data-act="addCare" data-for="${forTxt}" aria-label="Добавить своё">＋</button>`);
+  s += `<div class="card ${who === 'wife' ? 'rose' : 'sage'}"><p style="margin:0">${who === 'wife'
+    ? 'Здесь советы <b>мужу</b> — как заботиться о жене во время беременности. В конце — отдельный блок советов <b>самой жене</b>, как беречь себя.'
+    : 'Здесь советы <b>жене</b> — как поддержать и порадовать мужа. Ему тоже нужна забота, особенно сейчас.'}</p></div>`;
+  const done = arr.filter(i => i.data.done).length;
+  s += `<h2>✅ Чек-лист ${arr.length ? `<span class="sub small">${done} из ${arr.length}</span>` : ''}</h2>`;
+  s += arr.length ? `<div class="card">${arr.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editCare" data-id="${i.id}">${esc(i.data.text)}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>` : `<div class="card soft small" style="margin:0 0 14px">Пока пусто. Нажмите <b>＋</b> у любой идеи ниже — она появится здесь.</div>`;
+  s += `<div class="card"><h3>🎲 Идея на сейчас</h3><p id="rndIdea" style="font-size:18px">${esc(ideas[Math.floor(Math.random() * ideas.length)])}</p>
+    <div class="btns h"><button class="btn sm ghost" data-act="rndIdea" data-who="${who}">Другая</button><button class="btn sm" data-act="rndToList" data-for="${forTxt}">＋ В чек-лист</button></div></div>`;
+  s += `<h2>💡 Идеи по темам</h2>`;
+  s += CARE_MORE[who].map(c => `<details class="card carecat" ${c.self ? 'open' : ''}><summary><span>${c.h}</span><span class="who">${c.self ? '🧕🏻 Для себя' : doer}</span></summary>
+    ${c.items.map(t => `<div class="li"><div class="body" style="cursor:default">${esc(t)}</div><button class="plus" data-act="ideaToList" data-for="${forTxt}" data-t="${esc(t)}" aria-label="В чек-лист">＋</button></div>`).join('')}</details>`).join('');
   return s;
 }
 function goalsView() {
@@ -1988,6 +2074,62 @@ A.shareCode = async () => {
 };
 A.signOut = () => { if (!confirm('Отвязать этот телефон от семьи? Данные на телефоне останутся, а вернуть связь можно тем же кодом.')) return; L.session = null; L.family = null; L.cursor = ''; saveL(); render(); };
 
+
+/* ============ Аят для супруга ============ */
+const SITUATIONS = [
+  ['love', '💞 Люблю', /любов|милосерд|покой|одеяни|отрад|праведная жена|лучш\S* по отношению|относится к своей семье|хорошо относиться/i],
+  ['thanks', '🙏 Благодарю', /награда|садака|расходуешь|улыбк|лучшие из вас|отрад/i],
+  ['tired', '😮‍💨 Тяжело, устал(а)', /трудност|облегчен|возможност|терпени|слабост|с терпеливыми/i],
+  ['worry', '😟 Тревожно', /облегчен|возможност|помощи|Господь наш|Аллах —|терпени/i],
+  ['conflict', '🕊 После ссоры', /гнев|прощ|примирен|снисход|зло|мягкост|неприязн|благое или молч|достойно/i],
+  ['preg', '🤰 Беременность', /мать|носила|схватки|пальм|беремен|детей|потомств|ребён|внуков/i],
+  ['dua', '🤲 Дуа', null],
+];
+const msgPool = () => ['ayat', 'hadith', 'dua'].flatMap(id => (ISLAM.find(x => x.id === id) || { items: [] }).items.map(i => ({ ...i, sec: id })));
+function msgItems(sit) {
+  const S = SITUATIONS.find(x => x[0] === sit) || SITUATIONS[0];
+  return msgPool().filter(i => S[2] ? S[2].test(i.t) && i.sec !== 'dua' || (sit === 'worry' && i.sec === 'dua') : i.sec === 'dua');
+}
+let msgSit = 'love';
+function msgSheetHtml() {
+  const who = isH() ? 'жене' : 'мужу';
+  const arr = msgItems(msgSit);
+  return `<h2>💌 Аят ${who}</h2><p class="sub small">Выберите, что сейчас на сердце, — и отправьте ${who} подходящий аят, хадис или дуа.</p>
+    <div class="chips">${SITUATIONS.map(([k, n]) => `<button class="chip ${k === msgSit ? 'on' : ''}" data-act="msgSit" data-k="${k}">${n}</button>`).join('')}</div>
+    ${arr.map((i, k) => `<div class="card gold"><div class="quote" style="font-size:17px">${esc(i.t)}</div>${i.tr ? `<div class="tr">${esc(i.tr)}</div>` : ''}<div class="src">${esc(i.src)}</div>
+      <div class="btns h" style="margin-top:10px">${Sync.linked() ? `<button class="btn sm" data-act="msgSend" data-k="${k}">💌 Отправить</button>` : ''}<button class="btn sm ghost" data-act="msgShare" data-k="${k}">↗ Поделиться</button></div></div>`).join('') || '<p class="sub">Ничего не нашлось.</p>'}
+    ${Sync.linked() ? '' : `<p class="sub small center">Свяжите телефоны в Настройках — тогда аят придёт прямо в приложение ${isH() ? 'жены' : 'мужа'}.</p>`}`;
+}
+A.msgOpen = () => { openSheet(msgSheetHtml()); };
+A.msgSit = el => { msgSit = el.dataset.k; const sh = $('.sheet'); if (sh) { sh.innerHTML = '<div class="grab"></div>' + msgSheetHtml(); sh.scrollTop = 0; } };
+A.msgSend = el => {
+  const i = msgItems(msgSit)[Number(el.dataset.k)]; if (!i) return;
+  put('msg', { to: other(), t: i.t, src: i.src, tr: i.tr || '', sit: msgSit, read: false });
+  closeSheet(); render(); toast(`Отправлено ${isH() ? 'жене' : 'мужу'} 💌`);
+};
+A.msgShare = async el => {
+  const i = msgItems(msgSit)[Number(el.dataset.k)]; if (!i) return;
+  const text = `${i.t}${i.tr ? '\n' + i.tr : ''}\n— ${i.src}`;
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text); toast('Скопировано'); } catch (e) {}
+};
+A.msgRead = el => { const it = getItem(el.dataset.id); if (it) put('msg', { ...it.data, read: true }, it.id); render(); toast('❤️'); };
+function msgHome() {
+  const all = list('msg').sort((a, b) => b.data._created - a.data._created);
+  const inbox = all.filter(m => m.data.to === L.role && !m.data.read);
+  let s = '';
+  for (const m of inbox.slice(0, 3)) {
+    const sit = SITUATIONS.find(x => x[0] === m.data.sit);
+    s += `<div class="card gold msgcard"><h3>💌 ${esc(nameOf(m.data._by))} ${m.data._by === 'wife' ? 'отправила' : 'отправил'} вам ${sit ? `<span class="badge">${sit[1]}</span>` : ''}</h3>
+      <div class="quote">${esc(m.data.t)}</div>${m.data.tr ? `<div class="tr">${esc(m.data.tr)}</div>` : ''}<div class="src">${esc(m.data.src)}</div>
+      <div class="btns h" style="margin-top:12px"><button class="btn sm" data-act="msgRead" data-id="${m.id}">❤️ Прочитано</button><button class="btn sm ghost" data-act="msgOpen">Ответить аятом</button></div></div>`;
+  }
+  const sent = all.find(m => m.data._by === L.role);
+  s += `<div class="card rose tap" data-act="msgOpen"><div class="row"><div style="font-size:34px">💌</div><div class="grow"><h3 style="margin:0 0 2px">Аят для ${isH() ? 'жены' : 'мужа'}</h3>
+    <p class="sub small" style="margin:0">${sent ? `Последний отправлен ${relDay(toISO(new Date(sent.data._created)))}${sent.data.read ? ' · прочитан ❤️' : ''}` : 'Выберите по ситуации и состоянию дня и отправьте'}</p></div><span class="chev">›</span></div></div>`;
+  return s;
+}
+
 /* ============ Игра «Тропинка домой» (гонка с перегородками для двоих) ============ */
 const GN = 9, GWALLS = 10;
 const GAME_GOAL = { husband: 0, wife: GN - 1 };
@@ -2056,7 +2198,7 @@ function gPollStart() {
 }
 
 function gameMenu() {
-  let s = hdr('Игры для двоих', 'us');
+  let s = hdr('Тропинка домой', 'us/game');
   const loc = gState('local'), onl = gState('online');
   s += `<div class="card game-hero"><div style="font-size:46px">🏡</div><div class="grow"><h3 style="margin:0 0 4px">Тропинка домой</h3>
     <p class="small" style="margin:0">Кто первым доведёт свою фишку до другого края поля? Ходите по очереди: шаг фишкой или перегородка на пути соперника. У каждого 10 перегородок.</p></div></div>`;
@@ -2070,17 +2212,18 @@ function gameMenu() {
     'Нельзя полностью закрывать сопернику путь — хотя бы одна дорога должна оставаться.',
     'Если фишки стоят рядом, можно перепрыгнуть соперника. Если за ним стена — можно сойти наискосок.',
   ])}</div>`;
-  s += `<h2>🌐 Wrong Way</h2><div class="card"><p class="small">Похожая онлайн-игра — открывается в браузере. Там можно играть на одном телефоне или по приватному коду.</p>
-    <a class="btn ghost" href="https://wrongway.app" target="_blank" rel="noopener">Открыть Wrong Way ↗</a></div>`;
   return s;
 }
 
 function gameView(mode) {
-  if (mode !== 'local' && mode !== 'online') return gameMenu();
+  if (!mode) return gamesMenu();
+  if (mode === 'path') return gameMenu();
+  const q = quickGame(mode); if (q) return q;
+  if (mode !== 'local' && mode !== 'online') return gamesMenu();
   if (mode === 'online' && !Sync.linked()) return gameMenu();
   if (mode === 'online') { if (!G.timer) gPollStart(); }
   const st = gState(mode);
-  let s = hdr(mode === 'online' ? 'Игра вдвоём' : 'На одном телефоне', 'us/game', `<button class="iconbtn" data-act="gNewGame" data-mode="${mode}" aria-label="Новая игра">↺</button>`);
+  let s = hdr(mode === 'online' ? 'Игра вдвоём' : 'На одном телефоне', 'us/game/path', `<button class="iconbtn" data-act="gNewGame" data-mode="${mode}" aria-label="Новая игра">↺</button>`);
   if (!st) return s + `<div class="card center"><div style="font-size:48px">🏡</div><h3>Начнём?</h3><p class="sub small">Кто ходит первым?</p>
     <div class="btns h"><button class="btn" data-act="gStart" data-mode="${mode}" data-first="husband">🧔🏻 ${esc(nameOf('husband'))}</button><button class="btn" data-act="gStart" data-mode="${mode}" data-first="wife">🧕🏻 ${esc(nameOf('wife'))}</button></div></div>`;
   const can = gCanAct(mode, st), me = mode === 'online' ? L.role : st.turn;
@@ -2168,6 +2311,167 @@ function gameHomeCard() {
   const st = Sync.linked() && gState('online');
   if (!st || st.winner || st.turn !== L.role || !st.n) return '';
   return `<div class="card sage tap" data-go="us/game/online"><div class="row"><div style="font-size:34px">🏡</div><div class="grow"><h3 style="margin:0">Ваш ход в игре!</h3><p class="sub small" style="margin:0">${esc(partnerName())} ждёт вашего хода в «Тропинке домой».</p></div><span class="chev">›</span></div></div>`;
+}
+
+/* ============ Быстрые игры вдвоём на одном телефоне ============ */
+const GAMES = [
+  ['path', '🏡', 'Тропинка домой', 'Гонка с перегородками · можно на двух телефонах'],
+  ['ttt', '❌', 'Крестики-нолики', '3 в ряд · 1 минута'],
+  ['c4', '🔴', 'Четыре в ряд', 'Бросайте фишки в колонки'],
+  ['dots', '🟦', 'Точки и квадратики', 'Замыкайте клетки — кто больше'],
+  ['memo', '🃏', 'Найди пару', 'Тренируем память вдвоём'],
+];
+const GS = { score: {} };
+const oppOf = r => r === 'husband' ? 'wife' : 'husband';
+const pIc = r => ROLE[r].ic, pN = r => esc(nameOf(r));
+function gScore(id, winner) { if (!winner || winner === 'draw') return; GS.score[id] = GS.score[id] || { husband: 0, wife: 0 }; GS.score[id][winner]++; }
+function scoreBar(id, turn, extra) {
+  const sc = GS.score[id] || { husband: 0, wife: 0 };
+  return `<div class="gbar">${['husband', 'wife'].map(r => `<div class="gpl ${r} ${turn === r ? 'on' : ''}"><span>${pIc(r)}</span><b>${pN(r)}</b><small><i>${extra ? extra(r) : ''}</i></small><em>${sc[r]}</em></div>`).join('')}</div>`;
+}
+function gamesMenu() {
+  let s = hdr('Игры для двоих', 'us');
+  s += `<p class="sub">Играйте вдвоём на одном телефоне — ходы мгновенные, без загрузки.</p>`;
+  s += GAMES.map(([id, ic, n, sub]) => `<button class="care-pick game" data-go="us/game/${id}"><span class="ic">${ic}</span><span><b>${n}</b><br><span class="sub">${sub}</span></span><span class="chev">›</span></button>`).join('');
+  s += `<div class="card"><h3>🌐 Wrong Way</h3><p class="small">Похожая онлайн-игра — открывается в браузере.</p><a class="btn ghost" href="https://wrongway.app" target="_blank" rel="noopener">Открыть Wrong Way ↗</a></div>`;
+  return s;
+}
+function gStatus(st, extraWin) {
+  if (st.winner === 'draw') return `<div class="gstatus win">🤝 Ничья!</div>`;
+  if (st.winner) return `<div class="gstatus win">🎉 Победил${st.winner === 'wife' ? 'а' : ''} ${pN(st.winner)}!${extraWin || ''}</div>`;
+  return `<div class="gstatus">👉 Ходит ${pIc(st.turn)} ${pN(st.turn)}</div>`;
+}
+const againBtn = id => `<button class="btn" data-act="qNew" data-g="${id}">Ещё раз</button>`;
+const newIcon = id => `<button class="iconbtn" data-act="qNew" data-g="${id}" aria-label="Новая игра">↺</button>`;
+function qInit(id) {
+  const prev = GS[id], first = prev ? oppOf(prev.first) : 'husband';
+  if (id === 'ttt') GS[id] = { b: Array(9).fill(null), turn: first, first, winner: null, line: null };
+  if (id === 'c4') GS[id] = { b: Array.from({ length: 6 }, () => Array(7).fill(null)), turn: first, first, winner: null, line: [] , last: null };
+  if (id === 'dots') GS[id] = { h: Array.from({ length: 5 }, () => Array(4).fill(0)), v: Array.from({ length: 4 }, () => Array(5).fill(0)), box: Array.from({ length: 4 }, () => Array(4).fill(null)), turn: first, first, winner: null };
+  if (id === 'memo') {
+    const em = ['🌸', '🌙', '🍼', '🧸', '🍎', '⭐', '🕌', '🎈'];
+    const cards = [...em, ...em].map(e => ({ e, open: false, own: null }));
+    for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    GS[id] = { cards, sel: [], turn: first, first, winner: null, lock: false };
+  }
+  return GS[id];
+}
+A.qNew = el => { qInit(el.dataset.g); render(); };
+
+/* Крестики-нолики */
+const TTT_L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function tttView() {
+  const st = GS.ttt || qInit('ttt');
+  let s = hdr('Крестики-нолики', 'us/game', newIcon('ttt'));
+  s += scoreBar('ttt', st.winner ? null : st.turn, r => r === 'husband' ? '✕' : '◯');
+  s += `<div class="ttt">${st.b.map((v, i) => `<button class="tc ${v || ''} ${st.last === i ? 'new' : ''} ${st.line && st.line.includes(i) ? 'wl' : ''}" data-act="tttMove" data-i="${i}" ${v || st.winner ? 'disabled' : ''}>${v === 'husband' ? '✕' : v === 'wife' ? '◯' : ''}</button>`).join('')}</div>`;
+  s += gStatus(st) + (st.winner ? againBtn('ttt') : '');
+  return s;
+}
+A.tttMove = el => {
+  const st = GS.ttt, i = Number(el.dataset.i); if (!st || st.winner || st.b[i]) return;
+  st.b[i] = st.turn; st.last = i;
+  const l = TTT_L.find(l => l.every(k => st.b[k] === st.turn));
+  if (l) { st.winner = st.turn; st.line = l; } else if (st.b.every(Boolean)) st.winner = 'draw'; else st.turn = oppOf(st.turn);
+  if (st.winner) gScore('ttt', st.winner);
+  render();
+};
+
+/* Четыре в ряд */
+function c4View() {
+  const st = GS.c4 || qInit('c4');
+  let s = hdr('Четыре в ряд', 'us/game', newIcon('c4'));
+  s += scoreBar('c4', st.winner ? null : st.turn, r => r === 'husband' ? '🟢' : '🟠');
+  const wl = new Set(st.line.map(x => x.join()));
+  s += `<div class="c4">`;
+  for (let c = 0; c < 7; c++) {
+    s += `<button class="c4col" data-act="c4Drop" data-c="${c}" ${st.winner || st.b[0][c] ? 'disabled' : ''}>`;
+    for (let r = 0; r < 6; r++) { const v = st.b[r][c]; s += `<i class="${v || ''} ${wl.has(r + ',' + c) ? 'wl' : ''} ${st.last && st.last[0] === r && st.last[1] === c ? 'drop' : ''}"></i>`; }
+    s += `</button>`;
+  }
+  s += `</div>`;
+  s += gStatus(st) + (st.winner ? againBtn('c4') : `<p class="sub center small">Нажмите на колонку — фишка упадёт вниз.</p>`);
+  return s;
+}
+A.c4Drop = el => {
+  const st = GS.c4, c = Number(el.dataset.c); if (!st || st.winner) return;
+  let r = 5; while (r >= 0 && st.b[r][c]) r--; if (r < 0) return;
+  st.b[r][c] = st.turn; st.last = [r, c];
+  for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+    const line = [[r, c]];
+    for (const k of [1, -1]) { let rr = r + dr * k, cc = c + dc * k; while (rr >= 0 && rr < 6 && cc >= 0 && cc < 7 && st.b[rr][cc] === st.turn) { line.push([rr, cc]); rr += dr * k; cc += dc * k; } }
+    if (line.length >= 4) { st.winner = st.turn; st.line = line; break; }
+  }
+  if (!st.winner && st.b[0].every(Boolean)) st.winner = 'draw';
+  if (!st.winner) st.turn = oppOf(st.turn); else gScore('c4', st.winner);
+  render();
+};
+
+/* Точки и квадратики */
+function dotsView() {
+  const st = GS.dots || qInit('dots');
+  const cnt = r => st.box.flat().filter(x => x === r).length;
+  let s = hdr('Точки и квадратики', 'us/game', newIcon('dots'));
+  s += scoreBar('dots', st.winner ? null : st.turn, r => `квадратов: ${cnt(r)}`);
+  const S = 70, P = 14, W = S * 4 + P * 2;
+  let o = `<svg class="dots" viewBox="0 0 ${W} ${W}">`;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (st.box[r][c]) o += `<rect class="bx ${st.box[r][c]}" x="${P + c * S + 5}" y="${P + r * S + 5}" width="${S - 10}" height="${S - 10}" rx="10"/><text x="${P + c * S + S / 2}" y="${P + r * S + S / 2 + 9}" text-anchor="middle" font-size="26">${pIc(st.box[r][c])}</text>`;
+  const ln = (x1, y1, x2, y2, on, act) => `<line class="ln ${on ? 'on ' + on : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>` + (on || st.winner ? '' : `<line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${act}/>`);
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) o += ln(P + c * S, P + r * S, P + (c + 1) * S, P + r * S, st.h[r][c], `data-act="dotsLine" data-o="h" data-r="${r}" data-c="${c}"`);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) o += ln(P + c * S, P + r * S, P + c * S, P + (r + 1) * S, st.v[r][c], `data-act="dotsLine" data-o="v" data-r="${r}" data-c="${c}"`);
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) o += `<circle class="dt" cx="${P + c * S}" cy="${P + r * S}" r="6"/>`;
+  s += o + `</svg>`;
+  s += gStatus(st) + (st.winner ? againBtn('dots') : `<p class="sub center small">Проведите линию между соседними точками. Замкнули квадрат — он ваш, и вы ходите ещё раз.</p>`);
+  return s;
+}
+A.dotsLine = el => {
+  const st = GS.dots; if (!st || st.winner) return;
+  const o = el.dataset.o, r = Number(el.dataset.r), c = Number(el.dataset.c);
+  const arr = o === 'h' ? st.h : st.v; if (arr[r][c]) return;
+  arr[r][c] = st.turn;
+  const full = (br, bc) => br >= 0 && br < 4 && bc >= 0 && bc < 4 && st.h[br][bc] && st.h[br + 1][bc] && st.v[br][bc] && st.v[br][bc + 1];
+  const cand = o === 'h' ? [[r - 1, c], [r, c]] : [[r, c - 1], [r, c]];
+  let got = false;
+  for (const [br, bc] of cand) if (full(br, bc) && !st.box[br][bc]) { st.box[br][bc] = st.turn; got = true; }
+  if (st.box.flat().every(Boolean)) {
+    const a = st.box.flat().filter(x => x === 'husband').length, b = 16 - a;
+    st.winner = a === b ? 'draw' : a > b ? 'husband' : 'wife'; gScore('dots', st.winner);
+  } else if (!got) st.turn = oppOf(st.turn);
+  render();
+};
+
+/* Найди пару */
+function memoView() {
+  const st = GS.memo || qInit('memo');
+  const cnt = r => st.cards.filter(x => x.own === r).length / 2;
+  let s = hdr('Найди пару', 'us/game', newIcon('memo'));
+  s += scoreBar('memo', st.winner ? null : st.turn, r => `пар: ${cnt(r)}`);
+  s += `<div class="memo">${st.cards.map((x, i) => `<button class="mc ${x.open || x.own ? 'open' : ''} ${x.open ? 'fl' : ''} ${x.own || ''}" data-act="memoFlip" data-i="${i}" ${x.own ? 'disabled' : ''}><span>${x.open || x.own ? x.e : ''}</span></button>`).join('')}</div>`;
+  s += gStatus(st) + (st.winner ? againBtn('memo') : `<p class="sub center small">Откройте две карточки. Нашли пару — ходите ещё раз.</p>`);
+  return s;
+}
+A.memoFlip = el => {
+  const st = GS.memo, i = Number(el.dataset.i); if (!st || st.winner || st.lock) return;
+  const x = st.cards[i]; if (x.open || x.own) return;
+  x.open = true; st.sel.push(i);
+  if (st.sel.length === 2) {
+    const [a, b] = st.sel.map(k => st.cards[k]);
+    if (a.e === b.e) {
+      a.own = b.own = st.turn; a.open = b.open = false; st.sel = [];
+      if (st.cards.every(c => c.own)) { const h = st.cards.filter(c => c.own === 'husband').length; st.winner = h === 8 ? 'draw' : h > 8 ? 'husband' : 'wife'; gScore('memo', st.winner); }
+    } else {
+      st.lock = true;
+      setTimeout(() => { a.open = b.open = false; st.sel = []; st.lock = false; st.turn = oppOf(st.turn); if (route()[2] === 'memo') render(); }, 900);
+    }
+  }
+  render();
+};
+function quickGame(id) {
+  if (id === 'ttt') return tttView();
+  if (id === 'c4') return c4View();
+  if (id === 'dots') return dotsView();
+  if (id === 'memo') return memoView();
+  return null;
 }
 
 /* ============ Синхронизация (Supabase REST) ============ */
