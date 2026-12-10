@@ -414,6 +414,8 @@ svg.dots .bx.wife{fill:var(--peach-l)}
 .fixhint{display:inline-block;font-size:12px;font-weight:600;color:#B5654B;background:rgba(201,139,115,.14);border-radius:999px;padding:1px 8px;margin-left:2px}
 .inote{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted);line-height:1.5}
 
+.ck-ro{flex:none;font-size:20px;line-height:1.2;width:30px;text-align:center}
+
 </style>
 </head>
 <body>
@@ -1494,7 +1496,7 @@ const NOTE_FIELDS = [['title','Заголовок','text'],['text','Текст',
 const LOVE_CATS = ['Еда','Сладкое','Напитки','Цветы','Подарки','Занятия','Места','Слова','Не любит','Другое'];
 const LOVE_FIELDS = [['text','Что любит','text'],['cat','Категория','pick',LOVE_CATS]];
 const GOAL_FIELDS = [['text','Текст','textarea'],['kind','Тип','pick',['Дуа','Цель']]];
-const CARE_FIELDS = [['text','Дело заботы','text'],['for','Для кого','pick',['Для жены','Для мужа','Для себя']]];
+const CARE_FIELDS = [['text','Дело заботы','text'],['for','Для кого','pick',['Для жены','Для мужа','Для себя','Для обоих']]];
 const BAG_FIELDS = [['text','Вещь','text'],['group','Раздел','pick',Object.keys(BAG_DEFAULT)]];
 const ciFields = () => [
   ['mood','Как твоё настроение?','pick',MOODS],
@@ -1990,26 +1992,42 @@ function loveView(who) {
   }
   return s;
 }
+/* Кто добавил дело и для кого оно. Личное (для себя) видит только автор; для супруга и общее — оба. */
+const ROLE_FOR = { 'Для жены': 'wife', 'Для мужа': 'husband' };
+const careOwner = d => d._by || (d.for === 'Для мужа' ? 'wife' : 'husband');
+const careTarget = d => d.for === 'Для себя' ? careOwner(d) : d.for === 'Для обоих' ? 'both' : ROLE_FOR[d.for] || 'wife';
+const careSort = (x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created);
+function careRows(arr, canTick) {
+  return `<div class="card">${arr.map(i => `<div class="li">${canTick ? checkBtn(i) : `<span class="ck-ro">${i.data.done ? '✅' : '⬜'}</span>`}<div class="body ${i.data.done ? 'done' : ''}" ${canTick ? `data-act="editCare" data-id="${i.id}"` : 'style="cursor:default"'}>${esc(i.data.text)}<div class="meta">${byAuthor(i.data)}${careTarget(i.data) === 'both' ? ' · 👫 вместе' : ''}</div></div></div>`).join('')}</div>`;
+}
 function careView(arg) {
-  const tab = arg === 'self' && !isH() ? 'self' : 'partner';
-  const who = other(); // о ком забочусь
+  const tab = arg === 'self' ? 'self' : 'partner';
+  const me = L.role, who = other();
+  const all = list('care').map(i => ({ i, o: careOwner(i.data), t: careTarget(i.data) }));
   const forTxt = tab === 'self' ? 'Для себя' : who === 'wife' ? 'Для жены' : 'Для мужа';
-  const cats = tab === 'self' ? CARE_MORE.wife.filter(c => c.self) : CARE_MORE[who].filter(c => !c.self);
+  const cats = tab === 'self' ? (isH() ? [] : CARE_MORE.wife.filter(c => c.self)) : CARE_MORE[who].filter(c => !c.self);
   const ideas = cats.flatMap(c => c.items);
-  const arr = list('care').filter(i => (i.data.for || 'Для жены') === forTxt).sort((x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created));
   const pn = who === 'wife' ? 'жены' : 'мужа';
   let s = hdr('💝 Забота', 'us', `<button class="iconbtn" data-act="addCare" data-for="${forTxt}" aria-label="Добавить своё">＋</button>`);
-  if (!isH()) s += `<div class="seg"><button class="${tab === 'partner' ? 'on' : ''}" data-go="us/care">🌿 Для мужа</button><button class="${tab === 'self' ? 'on' : ''}" data-go="us/care/self">🌸 Для себя</button></div>`;
-  s += `<div class="card ${who === 'wife' ? 'rose' : 'sage'}"><p style="margin:0">${tab === 'self'
-    ? 'Идеи, как <b>беречь себя</b> во время беременности: отдых, спокойствие, маленькие радости.'
-    : `Идеи, что <b>вы</b> можете сделать для ${pn} — каждый день понемногу. Нажмите <b>＋</b>, чтобы добавить в чек-лист.`}</p></div>`;
-  const done = arr.filter(i => i.data.done).length;
-  s += `<h2>✅ Чек-лист ${arr.length ? `<span class="sub small">${done} из ${arr.length}</span>` : ''}</h2>`;
-  s += arr.length ? `<div class="card">${arr.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editCare" data-id="${i.id}">${esc(i.data.text)}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>` : `<div class="card soft small">Пока пусто — добавьте идеи ниже кнопкой ＋.</div>`;
+  s += `<div class="seg"><button class="${tab === 'partner' ? 'on' : ''}" data-go="us/care">${who === 'wife' ? '🌸 Для жены' : '🌿 Для мужа'}</button><button class="${tab === 'self' ? 'on' : ''}" data-go="us/care/self">🔒 Для себя</button></div>`;
+  if (tab === 'self') {
+    const mine = all.filter(x => x.o === me && x.t === me).map(x => x.i).sort(careSort);
+    s += `<div class="card soft"><p style="margin:0">🔒 <b>Личные дела</b> — их видите только вы, ${isH() ? 'жене' : 'мужу'} они не показываются.${isH() ? '' : ' Ниже — идеи, как беречь себя во время беременности.'}</p></div>`;
+    const done = mine.filter(i => i.data.done).length;
+    s += `<h2>✅ Мой чек-лист ${mine.length ? `<span class="sub small">${done} из ${mine.length}</span>` : ''}</h2>`;
+    s += mine.length ? careRows(mine, true) : `<div class="card soft small">Пока пусто — нажмите ＋ вверху${ideas.length ? ' или у идеи ниже' : ''}.</div>`;
+  } else {
+    const forPartner = all.filter(x => x.o === me && (x.t === who || x.t === 'both')).map(x => x.i).sort(careSort);
+    const forMe = all.filter(x => x.o === who && (x.t === me || x.t === 'both')).map(x => x.i).sort(careSort);
+    s += `<div class="card ${who === 'wife' ? 'rose' : 'sage'}"><p style="margin:0">Идеи, что <b>вы</b> можете сделать для ${pn} — каждый день понемногу. Нажмите <b>＋</b>, чтобы добавить в чек-лист. ${partnerName()} тоже видит этот список.</p></div>`;
+    const done = forPartner.filter(i => i.data.done).length;
+    s += `<h2>✅ Мои дела для ${pn} ${forPartner.length ? `<span class="sub small">${done} из ${forPartner.length}</span>` : ''}</h2>`;
+    s += forPartner.length ? careRows(forPartner, true) : `<div class="card soft small">Пока пусто — добавьте идеи ниже кнопкой ＋.</div>`;
+    if (forMe.length) s += `<h2>💌 ${esc(partnerName())} для вас</h2><p class="sub small">Что ${who === 'wife' ? 'жена запланировала' : 'муж запланировал'} сделать для вас.</p>` + careRows(forMe, false);
+  }
   if (ideas.length) s += `<div class="card"><h3>🎲 Идея на сейчас</h3><p id="rndIdea" style="font-size:18px">${esc(ideas[Math.floor(Math.random() * ideas.length)])}</p>
     <div class="btns h"><button class="btn sm ghost" data-act="rndIdea" data-who="${tab}">Другая</button><button class="btn sm" data-act="rndToList" data-for="${forTxt}">＋ В чек-лист</button></div></div>`;
-  s += `<h2>💡 Идеи по темам</h2>`;
-  s += cats.map(c => `<details class="card carecat"><summary><span>${c.h}</span><span class="who">${tab === 'self' ? '🧕🏻 Для себя' : ROLE[L.role].ic + (who === 'wife' ? ' Жене' : ' Мужу')}</span></summary>
+  if (cats.length) s += `<h2>💡 Идеи по темам</h2>` + cats.map(c => `<details class="card carecat"><summary><span>${c.h}</span><span class="who">${tab === 'self' ? '🔒 Для себя' : ROLE[me].ic + (who === 'wife' ? ' Жене' : ' Мужу')}</span></summary>
     ${c.items.map(t => `<div class="li"><div class="body" style="cursor:default">${esc(t)}</div><button class="plus" data-act="ideaToList" data-for="${forTxt}" data-t="${esc(t)}" aria-label="В чек-лист">＋</button></div>`).join('')}</details>`).join('');
   return s;
 }
@@ -2236,7 +2254,7 @@ A.editGoal = el => editor({ col: 'goal', id: el.dataset.id, title: '🤲 Дуа 
 A.addCare = el => editor({ col: 'care', title: '💝 Забота', fields: CARE_FIELDS, defaults: { for: el.dataset.for || (isH() ? 'Для жены' : 'Для мужа') }, validate: d => !d.text ? 'Напишите текст' : '' });
 A.editCare = el => editor({ col: 'care', id: el.dataset.id, title: '💝 Забота', fields: CARE_FIELDS });
 A.ideaToList = el => { put('care', { text: el.dataset.t, for: el.dataset.for || (isH() ? 'Для жены' : 'Для мужа'), done: false }); toast('Добавлено в чек-лист заботы ✓'); render(); };
-A.rndIdea = el => { const ideas = (el.dataset.who === 'self' ? CARE_MORE.wife.filter(c => c.self) : CARE_MORE[other()].filter(c => !c.self)).flatMap(c => c.items); $('#rndIdea').textContent = ideas[Math.floor(Math.random() * ideas.length)]; };
+A.rndIdea = el => { const ideas = (el.dataset.who === 'self' ? (isH() ? [] : CARE_MORE.wife.filter(c => c.self)) : CARE_MORE[other()].filter(c => !c.self)).flatMap(c => c.items); if (!ideas.length) return; $('#rndIdea').textContent = ideas[Math.floor(Math.random() * ideas.length)]; };
 A.rndToList = el => { put('care', { text: $('#rndIdea').textContent, for: el.dataset.for, done: false }); toast('Добавлено ✓'); render(); };
 A.addBag = () => editor({ col: 'bag', title: '👜 Вещь в сумку', fields: BAG_FIELDS, defaults: { group: 'Для мамы' }, validate: d => !d.text ? 'Напишите вещь' : '' });
 A.editBag = el => editor({ col: 'bag', id: el.dataset.id, title: '👜 Вещь в сумку', fields: BAG_FIELDS });
