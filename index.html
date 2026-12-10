@@ -1465,6 +1465,7 @@ V.home = () => {
   const greet = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 17 ? 'Добрый день' : h < 23 ? 'Добрый вечер' : 'Доброй ночи';
   let s = `<div class="hello"><div class="sub">${greet} · ${fmtDate(todayStr(), true)}</div><h1>Ассаляму алейкум, ${esc(myName())}!</h1>${syncBadge()}</div>`;
   if (Sync.configured() && !Sync.linked()) s += `<div class="card rose tap" data-go="settings/sync"><div class="row"><div style="font-size:38px">💞</div><div class="grow"><h3 style="margin:0 0 4px">Подключите ${isH() ? 'жену' : 'мужа'}</h3><p class="sub small" style="margin:0">Создайте код семьи и отправьте ${isH() ? 'ей' : 'ему'} — и вы будете видеть ответы и записи друг друга.</p></div><span style="font-size:22px;color:var(--muted)">›</span></div></div>`;
+  if (Sync.linked() && Push.supported() && Notification.permission === 'default') s += `<div class="card gold"><div class="row"><div style="font-size:34px">🔔</div><div class="grow"><h3 style="margin:0 0 2px">Включите уведомления</h3><p class="sub small" style="margin:0">Чтобы сразу узнавать о покупках, просьбах и аятах от ${isH() ? 'жены' : 'мужа'}.</p></div></div><button class="btn sm mt" data-act="askNotify">Включить</button></div>`;
   s += homeInbox();
   s += gameHomeCard();
   s += remindersDue();
@@ -1932,9 +1933,11 @@ V.settings = (sub) => {
     <p class="sub small" style="margin:0">От этого зависит, какие советы показываются первыми.</p></div>`;
   const tp = themePref();
   s += `<div class="card"><h3>🎨 Оформление</h3><div class="seg theme3" style="margin:0">${[['light', '☀️ Дневной'], ['dark', '🌙 Ночной'], ['auto', '📱 Как в телефоне']].map(([k, n]) => `<button class="${tp === k ? 'on' : ''}" data-act="setTheme" data-t="${k}">${n}</button>`).join('')}</div></div>`;
-  const np = 'Notification' in window ? Notification.permission : 'none';
-  s += `<div class="card"><h3>🔔 Уведомления</h3><p class="sub small">Покупки, просьбы и аяты от ${isH() ? 'жены' : 'мужа'} появляются на главной сразу. Чтобы приходили и уведомления телефона — разрешите их.</p>
-    ${np === 'granted' ? '<p class="small" style="margin:0">✅ Уведомления включены</p>' : `<button class="btn sm ghost" data-act="askNotify">Разрешить уведомления</button>`}</div>`;
+  const np = Push.supported() ? Notification.permission : 'none';
+  s += `<div class="card"><h3>🔔 Уведомления</h3><p class="sub small">Когда ${isH() ? 'жена' : 'муж'} добавит покупки, попросит о чём-то или отправит аят — на телефон придёт уведомление, даже если приложение закрыто.</p>
+    ${np === 'granted' ? `<p class="small">✅ Уведомления включены</p>${Sync.linked() ? `<button class="btn sm ghost" data-act="testPush">Отправить проверочное ${isH() ? 'жене' : 'мужу'}</button>` : '<p class="sub small">Свяжите телефоны, чтобы уведомления начали приходить.</p>'}`
+      : np === 'denied' ? '<p class="small">Уведомления запрещены. Включите: Настройки iPhone → Уведомления → Семья.</p>'
+      : `<button class="btn sm" data-act="askNotify">🔔 Включить уведомления</button>${np === 'none' ? '<p class="sub small mt">На iPhone: сначала добавьте приложение на экран «Домой» через Safari (iOS 16.4 и новее).</p>' : ''}`}</div>`;
   s += `<div class="card"><h3>🤰 Беременность</h3><p>${p ? `Срок: <b>${termText(p)}</b><br>ПДР: <b>${fmtDate(p.due)}</b>` : 'Срок не указан'}</p><button class="btn sm ghost" data-act="pregSetup">${p ? 'Изменить срок' : 'Указать срок'}</button></div>`;
   s += `<div class="card tap" data-go="settings/sync"><div class="row between"><h3 style="margin:0">📱 Связать телефоны мужа и жены</h3><span style="font-size:22px;color:var(--muted)">›</span></div>
     <p class="sub small" style="margin:6px 0 0">${Sync.linked() ? `Связано · код семьи ${esc(L.family.code)}` : 'Не связано — данные только на этом телефоне'}</p></div>`;
@@ -2012,10 +2015,12 @@ A.saveEntity = () => {
   const d = { ...(o.base || {}), ...(prev ? prev.data : {}), ...readFields(o.fields) };
   const err = o.validate && o.validate(d); if (err) return toast(err);
   put(o.col, d, o.id || o.fixedId);
+  if (o.col === 'req' && !o.id) Push.send(`🙏 ${myName()} просит: ${d.text}${d.urgent ? ' (срочно)' : ''}`, 'req');
+  if (o.col === 'shop' && !o.id) Push.queueShop([d.text]);
   closeSheet(); render(); toast('Сохранено ✓');
 };
 A.deleteEntity = () => { if (!ctx || !confirm('Удалить эту запись?')) return; del(ctx.id); closeSheet(); render(); toast('Удалено'); };
-A.toggleDone = el => { const it = getItem(el.dataset.id); if (!it) return; const done = !it.data.done; put(it.col, { ...it.data, done, doneAt: done ? Date.now() : 0 }, it.id); if (it.col === 'req' && done) toast('Выполнено ✓ ' + partnerName() + ' увидит'); render(); Sync.schedule(300); };
+A.toggleDone = el => { const it = getItem(el.dataset.id); if (!it) return; const done = !it.data.done; put(it.col, { ...it.data, done, doneAt: done ? Date.now() : 0 }, it.id); if (it.col === 'req' && done) { toast('Выполнено ✓ ' + partnerName() + ' увидит'); if (it.data._by === other()) Push.send(`✅ ${myName()} ${g('выполнил', 'выполнила')}: ${it.data.text}`, 'done'); } render(); Sync.schedule(300); };
 
 A.addDiary = el => {
   const type = el.dataset.type;
@@ -2148,15 +2153,15 @@ A.wipe = async () => {
 /* Облако */
 A.saveCfg = () => { L.sbUrl = $('#sbUrl').value.trim(); L.sbKey = $('#sbKey').value.trim(); saveL(); render(); };
 async function busyBtn(el, fn) { el.disabled = true; const t = el.textContent; el.textContent = 'Подождите…'; try { await fn(); } catch (e) { toast(Sync.humanError(e), 4000); } finally { el.disabled = false; el.textContent = t; } }
-A.createFamily = el => busyBtn(el, async () => { await Sync.createFamily(); render(); toast('Код создан ✓ Отправьте его ' + (isH() ? 'жене' : 'мужу')); await Sync.run(true); });
-A.joinFamily = el => busyBtn(el, async () => { const c = $('#joinCode').value.trim(); if (!c) throw new Error('Введите код'); await Sync.joinFamily(c); render(); await Sync.run(true); toast('Вы присоединились к семье ✓'); });
+A.createFamily = el => busyBtn(el, async () => { await Sync.createFamily(); Push.subscribe().catch(() => {}); render(); toast('Код создан ✓ Отправьте его ' + (isH() ? 'жене' : 'мужу')); await Sync.run(true); });
+A.joinFamily = el => busyBtn(el, async () => { const c = $('#joinCode').value.trim(); if (!c) throw new Error('Введите код'); await Sync.joinFamily(c); Push.subscribe().catch(() => {}); render(); await Sync.run(true); toast('Вы присоединились к семье ✓'); });
 A.syncNow = el => busyBtn(el, async () => { await Sync.run(true); if (Sync.state === 'err') throw new Error(Sync.lastError); toast('Готово ✓'); render(); });
 A.shareCode = async () => {
   const text = `Код нашей семьи в приложении «Семья»: ${L.family.code}\nНастройки → «Связать телефоны» → ввести код.`;
   try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { return; }
   try { await navigator.clipboard.writeText(text); toast('Код скопирован'); } catch (e) { toast(L.family.code, 4000); }
 };
-A.signOut = () => { if (!confirm('Отвязать этот телефон от семьи? Данные на телефоне останутся, а вернуть связь можно тем же кодом.')) return; L.session = null; L.family = null; L.cursor = ''; saveL(); render(); };
+A.signOut = async () => { if (!confirm('Отвязать этот телефон от семьи? Данные на телефоне останутся, а вернуть связь можно тем же кодом.')) return; await Push.forget(); L.session = null; L.family = null; L.cursor = ''; saveL(); render(); };
 
 
 /* ============ Аят для супруга ============ */
@@ -2189,6 +2194,7 @@ A.msgSit = el => { msgSit = el.dataset.k; const sh = $('.sheet'); if (sh) { sh.i
 A.msgSend = el => {
   const i = msgItems(msgSit)[Number(el.dataset.k)]; if (!i) return;
   put('msg', { to: other(), t: i.t, src: i.src, tr: i.tr || '', sit: msgSit, read: false });
+  Push.send(`💌 ${myName()} ${g('отправил', 'отправила')} вам аят: «${i.t.slice(0, 90)}${i.t.length > 90 ? '…' : ''}»`, 'msg');
   closeSheet(); render(); toast(`Отправлено ${isH() ? 'жене' : 'мужу'} 💌`);
 };
 A.msgShare = async el => {
@@ -2606,6 +2612,7 @@ A.shopCat = el => { ctxShopCat = Number(el.dataset.i); $$('#shopCat .chip').forE
 A.shopAdd = () => {
   const inp = $('#shopIn'), v = inp.value.trim(); if (!v) return;
   v.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean).forEach((t, k) => put('shop', { text: t, cat: SHOP_CATS[ctxShopCat], done: false, _created: Date.now() + k }));
+  Push.queueShop(v.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean));
   inp.value = ''; render(); setTimeout(() => $('#shopIn') && $('#shopIn').focus(), 0); Sync.schedule(300);
 };
 A.shopEdit = el => editor({ col: 'shop', id: el.dataset.id, title: '🛒 Покупка', fields: [['text', 'Что купить', 'text'], ['qty', 'Сколько (необязательно)', 'text'], ['cat', 'Раздел', 'pick', SHOP_CATS]] });
@@ -2634,7 +2641,53 @@ A.reqEdit = el => editor({ col: 'req', id: el.dataset.id, title: '🙏 Прос�
 A.reqQuick = el => {
   const inp = $('#reqIn'); const t = el.dataset.t || (inp && inp.value.trim()); if (!t) return;
   put('req', { text: t, to: other(), done: false, urgent: false }); if (inp && !el.dataset.t) inp.value = '';
+  Push.send(`🙏 ${myName()} просит: ${t}`, 'req');
   Sync.schedule(300); render(); toast(`Отправлено ${isH() ? 'жене' : 'мужу'} 🙏`);
+};
+
+/* ============ Push-уведомления (приходят и при закрытом приложении) ============ */
+const Push = {
+  supported() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; },
+  key: '',
+  async publicKey() {
+    if (this.key) return this.key;
+    const r = await fetch(Sync.cfg().url + '/functions/v1/notify', { headers: { apikey: Sync.cfg().key } });
+    const j = await r.json(); if (!j.publicKey) throw new Error('Нет ключа уведомлений');
+    return (this.key = j.publicKey);
+  },
+  async subscribe() {
+    if (!this.supported() || Notification.permission !== 'granted' || !Sync.linked()) return false;
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const k = await this.publicKey(), raw = atob(k.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - k.length % 4) % 4));
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, c => c.charCodeAt(0)) });
+    }
+    const j = sub.toJSON();
+    if (L.pushSaved === j.endpoint + L.family.id) return true;
+    await Sync.req('/rest/v1/push_subs?on_conflict=endpoint', { method: 'POST', body: { endpoint: j.endpoint, family_id: L.family.id, user_id: L.session.user.id, role: L.role, p256dh: j.keys.p256dh, auth: j.keys.auth }, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+    L.pushSaved = j.endpoint + L.family.id; saveL();
+    return true;
+  },
+  async forget() {
+    try {
+      const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+      if (sub && L.session) await Sync.req('/rest/v1/push_subs?endpoint=eq.' + encodeURIComponent(sub.endpoint), { method: 'DELETE' });
+    } catch (e) {}
+    L.pushSaved = ''; saveL();
+  },
+  async send(body, tag) {
+    if (!Sync.linked()) return;
+    try { await Sync.req('/functions/v1/notify', { method: 'POST', body: { title: 'Семья', body, tag: tag || 'semya' } }); } catch (e) { console.warn('push', e); }
+  },
+  shopQ: [], shopT: null,
+  queueShop(texts) {
+    this.shopQ.push(...texts); clearTimeout(this.shopT);
+    this.shopT = setTimeout(() => {
+      const q = this.shopQ; this.shopQ = [];
+      this.send(`🛒 ${myName()} ${g('добавил', 'добавила')} в покупки: ${q.slice(0, 6).join(', ')}${q.length > 6 ? ` и ещё ${q.length - 6}` : ''}`, 'shop');
+    }, 4000);
+  },
 };
 
 /* Уведомления о новом от партнёра */
@@ -2662,11 +2715,15 @@ function sysNotify(body) {
     else new Notification('Семья', { body, icon: 'icon-192.png' });
   } catch (e) {}
 }
-A.askNotify = async () => {
-  if (!('Notification' in window)) return toast('На iPhone уведомления работают, когда приложение добавлено на экран «Домой» (iOS 16.4+)', 5000);
-  const p = await Notification.requestPermission(); render();
-  toast(p === 'granted' ? 'Уведомления включены ✓' : 'Уведомления не разрешены', 3000);
+A.askNotify = async el => {
+  if (!Push.supported()) return toast(/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone ? 'Сначала добавьте «Семью» на экран «Домой» через Safari и откройте её оттуда — тогда уведомления заработают' : 'Этот браузер не поддерживает уведомления', 6000);
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') { render(); return toast('Уведомления не разрешены. Включить можно в Настройках iPhone → Уведомления → Семья', 5000); }
+  if (!Sync.linked()) { render(); return toast('Разрешено ✓ Теперь свяжите телефоны — и уведомления начнут приходить', 4000); }
+  try { await Push.subscribe(); toast('Уведомления включены ✓', 3000); } catch (e) { toast('Не получилось включить: ' + Sync.humanError(e), 5000); }
+  render();
 };
+A.testPush = async () => { await Push.send(`🔔 ${myName()} проверяет уведомления — всё работает!`, 'test'); toast(`Отправлено на телефон ${isH() ? 'жены' : 'мужа'}`); };
 
 /* ============ Синхронизация (Supabase REST) ============ */
 const Sync = {
@@ -2880,6 +2937,7 @@ function introStart() {
   render();
   Sync.run();
   setInterval(() => { if (!document.hidden) Sync.run(); }, 10000);
+  setTimeout(() => Push.subscribe().catch(e => console.warn('push sub', e)), 3000);
   updateBadge();
   setInterval(remindersTick, 30000); remindersTick();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
