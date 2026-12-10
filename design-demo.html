@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F1EA">
+<title>Семья — новый дизайн (макет)</title>
+<style>
+:root{
+  --bg:#F7F1EA; --bg2:#EFE4D7; --card:#FFFFFF; --card2:#FBF7F2; --ink:#3E2D24; --muted:#9A8577; --line:rgba(94,67,52,.08);
+  --acc:#C98B73; --acc2:#E7B39C; --sage:#8FA287; --sage2:#C6D2BC; --gold:#D4AE6E; --gold2:#F1DDB1;
+  --sh:0 1px 1px rgba(94,67,52,.04),0 8px 24px -6px rgba(94,67,52,.14),0 24px 48px -24px rgba(94,67,52,.18);
+  --hi:inset 0 1px 0 rgba(255,255,255,.9);
+  --glass:rgba(255,255,255,.72);
+}
+[data-theme=dark]{
+  --bg:#17120F; --bg2:#211915; --card:#231B17; --card2:#2A211C; --ink:#F3E6D6; --muted:#A8917F; --line:rgba(243,230,214,.07);
+  --acc:#D99A80; --acc2:#8A5A47; --sage:#A3B69A; --sage2:#3E4A39; --gold:#D9B77E; --gold2:#4A3C26;
+  --sh:0 1px 1px rgba(0,0,0,.3),0 10px 30px -8px rgba(0,0,0,.55);
+  --hi:inset 0 1px 0 rgba(255,255,255,.06);
+  --glass:rgba(35,27,23,.72);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Avenir Next",Avenir,-apple-system,"SF Pro Text",Helvetica,sans-serif;color:var(--ink);background:#E9DFD4;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;align-items:center;transition:background .5s}
+[data-theme=dark] body{background:#0D0A08}
+.phone{position:relative;width:100%;max-width:420px;height:100%;max-height:900px;background:var(--bg);overflow:hidden;transition:background .5s}
+@media (min-width:500px){.phone{height:860px;border-radius:44px;box-shadow:0 40px 80px -20px rgba(60,40,30,.35),0 0 0 10px #2B211B}}
+/* мягкие «облака» цвета на фоне — медленно плывут */
+.aurora{position:absolute;inset:-20%;pointer-events:none;filter:blur(50px);opacity:.55}
+.aurora i{position:absolute;width:55%;height:40%;border-radius:50%;animation:float 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--acc2);left:-5%;top:0}
+.aurora i:nth-child(2){background:var(--sage2);right:-10%;top:30%;animation-duration:28s;animation-delay:-6s}
+.aurora i:nth-child(3){background:var(--gold2);left:20%;bottom:-5%;animation-duration:34s;animation-delay:-12s}
+[data-theme=dark] .aurora{opacity:.35}
+@keyframes float{to{transform:translate(12%,10%) scale(1.15)}}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 18px) 18px 130px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.screen{display:none}
+.screen.on{display:block;animation:scrIn .55s cubic-bezier(.2,.9,.25,1) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.screen.on .rv{animation:rv .7s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--d,0) * 60ms + 60ms)}
+@keyframes rv{from{opacity:0;transform:translateY(18px) rotateX(8deg)}}
+
+/* верх */
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 18px}
+.top .date{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.top h1{font-size:27px;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin-top:2px}
+.logo-btn{width:46px;height:46px;border-radius:16px;background:var(--card);box-shadow:var(--sh),var(--hi);display:grid;place-items:center;border:0;cursor:pointer;flex:none}
+.logo-btn svg{width:30px;height:30px;color:var(--ink)}
+.logo-btn:active{transform:scale(.92)}
+
+/* карточки */
+.card{position:relative;background:var(--card);border-radius:28px;padding:18px;margin-bottom:14px;box-shadow:var(--sh),var(--hi);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.9,.25,1),box-shadow .35s;will-change:transform}
+.tilt{cursor:pointer}
+.card h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;line-height:1.45}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 4px 10px}
+
+/* главная: неделя */
+.hero{display:flex;align-items:center;gap:14px;padding:20px;overflow:hidden;background:linear-gradient(140deg,var(--card) 30%,var(--card2))}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:var(--line);stroke-width:9;fill:none}
+.ring .fg{stroke:url(#gr);stroke-width:9;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.screen.on .ring .fg{animation:ring 1.6s .35s cubic-bezier(.3,.8,.2,1) forwards}
+@keyframes ring{to{stroke-dashoffset:.4}}
+.ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n b{font-size:38px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.ring .n span{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.hero .info{flex:1;min-width:0}
+.hero .info b{display:block;font-size:17px;font-weight:600}
+.fruit{position:relative;width:64px;height:76px;margin:0 auto 4px}
+.fruit .e{position:absolute;inset:0;display:grid;place-items:center;font-size:46px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(94,67,52,.25))}
+.fruit .s{position:absolute;left:50%;bottom:0;width:38px;height:8px;margin-left:-19px;border-radius:50%;background:rgba(94,67,52,.18);filter:blur(3px);animation:shadow 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes shadow{50%{transform:scale(.7);opacity:.6}}
+.chipline{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--bg2);color:var(--ink)}
+.pill.sage{background:color-mix(in srgb,var(--sage) 22%,transparent);color:color-mix(in srgb,var(--sage) 70%,var(--ink))}
+.pill.acc{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.pill.gold{background:color-mix(in srgb,var(--gold) 22%,transparent);color:color-mix(in srgb,var(--gold) 70%,var(--ink))}
+
+/* 3D-иконки */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.q{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink);background:none;border:0;cursor:pointer;font-family:inherit}
+.bub{position:relative;width:62px;height:62px;border-radius:22px;display:grid;place-items:center;font-size:27px;background:linear-gradient(155deg,var(--c1),var(--c2));box-shadow:0 10px 18px -8px var(--c3),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.08);transform:perspective(300px) rotateX(8deg);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.bub::after{content:"";position:absolute;left:12%;top:7%;width:55%;height:32%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0));filter:blur(1px)}
+.q:active .bub{transform:perspective(300px) rotateX(18deg) scale(.9)}
+.b1{--c1:#F6D3C3;--c2:#E6A58B;--c3:rgba(201,139,115,.7)}
+.b2{--c1:#DCE6D4;--c2:#A9BC9F;--c3:rgba(143,162,135,.7)}
+.b3{--c1:#F7E8C6;--c2:#DDBA7B;--c3:rgba(212,174,110,.7)}
+.b4{--c1:#EADBF0;--c2:#C3A6CF;--c3:rgba(160,120,175,.6)}
+[data-theme=dark] .bub{filter:saturate(.85) brightness(.9)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+
+/* аят дня */
+.ayah{background:linear-gradient(150deg,color-mix(in srgb,var(--gold2) 70%,var(--card)),var(--card));overflow:hidden}
+.ayah .q{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;line-height:1.55;font-weight:400}
+.ayah .src{margin-top:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ayah .orn{position:absolute;right:-30px;top:-30px;width:130px;opacity:.12;color:var(--gold);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;font-family:inherit;font-size:15px;font-weight:600;padding:12px 18px;border-radius:16px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.btn:active{transform:scale(.95)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.soft{background:var(--bg2);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+
+/* уведомление */
+.inbox{display:flex;gap:14px;align-items:center;padding:14px 16px}
+.inbox .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--acc) 14%,transparent);flex:none}
+.inbox b{font-size:15px}
+.chev{color:var(--muted);font-size:22px}
+
+/* настроение */
+.moods{display:flex;gap:8px;margin-top:12px}
+.mood{flex:1;aspect-ratio:1;border-radius:18px;border:0;background:var(--bg2);font-size:24px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s}
+.mood.on{background:linear-gradient(155deg,var(--acc2),var(--acc));transform:translateY(-4px) scale(1.06);box-shadow:0 10px 18px -8px var(--acc)}
+
+/* сегменты с «бегущей» подложкой */
+.seg{position:relative;display:flex;background:var(--bg2);border-radius:16px;padding:4px;margin-bottom:14px}
+.seg button{position:relative;z-index:1;flex:1;border:0;background:none;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);padding:10px 6px;cursor:pointer;transition:color .3s}
+.seg button.on{color:var(--ink)}
+.seg .ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:12px;background:var(--card);box-shadow:0 4px 12px -4px rgba(94,67,52,.25);transition:transform .45s cubic-bezier(.3,1.3,.4,1),width .45s}
+
+/* лента недель */
+.weeks{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 16px;padding:4px 18px 10px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.weeks::-webkit-scrollbar{display:none}
+.wk{flex:none;width:52px;height:64px;border-radius:18px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:18px;scroll-snap-align:center;border:0;color:var(--ink);font-family:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.5,.4,1)}
+.wk small{font-size:10px;color:var(--muted);font-weight:600}
+.wk.on{background:linear-gradient(155deg,var(--acc2),var(--acc));color:#fff;transform:translateY(-3px)}
+.wk.on small{color:rgba(255,255,255,.8)}
+.big3d{display:flex;align-items:center;gap:16px}
+.big3d .fruit{width:96px;height:104px;margin:0}
+.big3d .fruit .e{font-size:68px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat div{background:var(--bg2);border-radius:18px;padding:12px}
+.stat b{display:block;font-size:20px;font-weight:600}
+.stat span{font-size:12px;color:var(--muted)}
+.bodytxt{font-size:15px;line-height:1.55;animation:fadeSwap .4s ease both}
+@keyframes fadeSwap{from{opacity:0;transform:translateX(10px)}}
+
+/* список анализов */
+.li{display:flex;align-items:center;gap:12px;padding:13px 0}
+.li+.li{border-top:1px solid var(--line)}
+.li .t{font-size:15px;font-weight:600}
+.li .m{font-size:13px;color:var(--muted);margin-top:2px}
+.dot{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:var(--bg2);flex:none}
+
+/* чек-лист */
+.ck{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid color-mix(in srgb,var(--muted) 50%,transparent);display:grid;place-items:center;cursor:pointer;transition:all .35s cubic-bezier(.3,1.6,.5,1);background:none}
+.ck svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .1s ease}
+.ck.on{background:var(--sage);border-color:var(--sage);transform:scale(1.08)}
+.ck.on svg{stroke-dashoffset:0}
+.li.done .t{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.prog{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sage2),var(--sage));transition:width .6s cubic-bezier(.3,1.2,.4,1)}
+
+/* карточка-идея с 3D-переворотом */
+.flip{perspective:900px;margin-bottom:14px}
+.flip .inner{position:relative;transition:transform .8s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.flip.go .inner{transform:rotateY(180deg)}
+.flip .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;margin:0}
+.flip .back{position:absolute;inset:0;transform:rotateY(180deg)}
+.idea{background:linear-gradient(150deg,color-mix(in srgb,var(--sage2) 60%,var(--card)),var(--card))}
+.idea p{font-size:18px;line-height:1.45;font-weight:500;margin:6px 0 14px}
+
+/* ислам */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:26px;padding:16px;box-shadow:var(--sh),var(--hi);text-align:left;border:0;font-family:inherit;color:var(--ink);cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.tile .bub{width:52px;height:52px;border-radius:18px;font-size:23px;margin-bottom:12px}
+.tile b{display:block;font-size:15px}
+.tile span{font-size:12px;color:var(--muted)}
+
+/* плавающая панель вкладок */
+.tabbar{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);height:66px;border-radius:26px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 14px 30px -10px rgba(60,40,30,.3),inset 0 1px 0 rgba(255,255,255,.5);display:flex;padding:6px;z-index:10}
+[data-theme=dark] .tabbar{box-shadow:0 14px 30px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.tabbar .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 4);border-radius:20px;background:var(--card);box-shadow:0 6px 14px -6px rgba(94,67,52,.35);transition:transform .5s cubic-bezier(.3,1.35,.4,1)}
+.tabbar button{position:relative;z-index:1;flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:inherit;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;transition:color .3s}
+.tabbar button svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.8,.4,1)}
+.tabbar button.on{color:var(--ink)}
+.tabbar button.on svg{transform:translateY(-2px) scale(1.12)}
+
+/* переключатель темы (только для макета) */
+.demo-note{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:6px}
+.demo-note button{border:0;font-family:inherit;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 4px 12px -4px rgba(0,0,0,.2);cursor:pointer}
+.scroll{padding-top:calc(env(safe-area-inset-top) + 54px)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="demo-note"><button id="themeBtn">🌙 Ночной режим</button></div>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7B39C"/><stop offset="1" stop-color="#C98B73"/></linearGradient>
+    <symbol id="heart" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linejoin="round">
+      <path d="M0 0.9 C -0.2 0.7 -1 0.2 -1 -0.35 C -1 -0.75 -0.65 -1 -0.35 -1 C -0.15 -1 -0.05 -0.9 0 -0.75 C 0.05 -0.9 0.15 -1 0.35 -1 C 0.65 -1 1 -0.75 1 -0.35 C 1 0.2 0.2 0.7 0 0.9 Z" transform="translate(100 104) scale(30)" stroke-width=".22"/>
+      <path d="M0 0.9 C -0.2 0.7 -1 0.2 -1 -0.35 C -1 -0.75 -0.65 -1 -0.35 -1 C -0.15 -1 -0.05 -0.9 0 -0.75 C 0.05 -0.9 0.15 -1 0.35 -1 C 0.65 -1 1 -0.75 1 -0.35 C 1 0.2 0.2 0.7 0 0.9 Z" transform="translate(100 112) scale(55)" stroke-width=".13"/>
+      <path d="M0 0.9 C -0.2 0.7 -1 0.2 -1 -0.35 C -1 -0.75 -0.65 -1 -0.35 -1 C -0.15 -1 -0.05 -0.9 0 -0.75 C 0.05 -0.9 0.15 -1 0.35 -1 C 0.65 -1 1 -0.75 1 -0.35 C 1 0.2 0.2 0.7 0 0.9 Z" transform="translate(100 120) scale(80)" stroke-width=".09"/>
+    </g></symbol>
+  </defs></svg>
+
+  <div class="scroll" id="scroll">
+    <!-- ГЛАВНАЯ -->
+    <section class="screen on" data-s="home">
+      <div class="top rv" style="--d:0"><div><div class="date">Четверг, 11 декабря</div><h1>Ассаляму алейкум,<br>Мубина</h1></div><button class="logo-btn"><svg><use href="#heart"/></svg></button></div>
+      <div class="card hero tilt rv" style="--d:1">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" pathLength="1"/></svg><div class="n"><b>24</b><span>неделя</span></div></div>
+        <div class="info"><div class="fruit"><div class="s"></div><div class="e">🌽</div></div><b>Малыш — как кукуруза</b><div class="sub">30 см · 600 г</div><div class="chipline"><span class="pill acc">2 триместр</span><span class="pill">ещё 112 дней</span></div></div>
+      </div>
+      <div class="quick rv" style="--d:2">
+        <button class="q"><span class="bub b1">🛒<span class="badge">3</span></span>Покупки</button>
+        <button class="q"><span class="bub b2">🤝</span>Просьбы</button>
+        <button class="q"><span class="bub b3">🩸</span>Анализы</button>
+        <button class="q"><span class="bub b4">📔</span>Дневник</button>
+      </div>
+      <div class="label rv" style="--d:3">Сегодня</div>
+      <div class="card inbox tilt rv" style="--d:3"><div class="ic">🛒</div><div class="grow"><b>Маруф добавил в покупки</b><div class="sub">Финики, кефир, гранат</div></div><span class="chev">›</span></div>
+      <div class="card ayah tilt rv" style="--d:4">
+        <svg class="orn" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="18"/></g></svg>
+        <div class="label" style="margin:0 0 8px">Аят дня</div>
+        <span class="q">«Поистине, за тягостью — облегчение»</span>
+        <div class="src">Сура аш-Шарх · 94:6</div>
+        <div class="row" style="margin-top:14px"><button class="btn main">💌 Отправить мужу</button><button class="btn soft">Другой</button></div>
+      </div>
+      <div class="card rv" style="--d:5"><h3>Как ты сегодня?</h3><div class="sub">Маруф увидит твой ответ</div>
+        <div class="moods" id="moods"><button class="mood">😊</button><button class="mood">😌</button><button class="mood">😴</button><button class="mood">🤢</button><button class="mood">😢</button></div>
+      </div>
+    </section>
+
+    <!-- БЕРЕМЕННОСТЬ -->
+    <section class="screen" data-s="preg">
+      <div class="top rv" style="--d:0"><div><div class="date">Срок</div><h1>24 неделя</h1></div><button class="logo-btn"><svg><use href="#heart"/></svg></button></div>
+      <div class="weeks rv" style="--d:1" id="weeks"></div>
+      <div class="card tilt rv" style="--d:2">
+        <div class="big3d"><div class="fruit"><div class="s"></div><div class="e">🌽</div></div><div><div class="label" style="margin:0 0 4px">Размер малыша</div><h3 style="font-size:22px">Как кукуруза</h3><div class="sub">Малыш реагирует на звуки и узнаёт голос мамы</div></div></div>
+        <div class="stat"><div><b>30 см</b><span>рост</span></div><div><b>600 г</b><span>вес</span></div></div>
+      </div>
+      <div class="label rv" style="--d:3">Что происходит в организме</div>
+      <div class="seg rv" style="--d:3" id="bodySeg"><span class="ind"></span><button class="on" data-t="0">Физически</button><button data-t="1">Гормоны</button><button data-t="2">Эмоции</button></div>
+      <div class="card rv" style="--d:4"><p class="bodytxt" id="bodyTxt"></p></div>
+      <div class="label rv" style="--d:5">Анализы</div>
+      <div class="card rv" style="--d:5">
+        <div class="li"><div class="dot">🩸</div><div class="grow"><div class="t">Гемоглобин</div><div class="m">118 г/л · 5 декабря</div></div><span class="pill sage">норма</span></div>
+        <div class="li"><div class="dot">🧲</div><div class="grow"><div class="t">Ферритин</div><div class="m">14 мкг/л · 5 декабря</div></div><span class="pill gold">ниже · 💡</span></div>
+        <div class="li"><div class="dot">🍬</div><div class="grow"><div class="t">ГТТ</div><div class="m">сдать на 24–28 неделе</div></div><span class="pill">скоро</span></div>
+      </div>
+    </section>
+
+    <!-- МЫ -->
+    <section class="screen" data-s="us">
+      <div class="top rv" style="--d:0"><div><div class="date">Мы</div><h1>Забота</h1></div><button class="logo-btn"><svg><use href="#heart"/></svg></button></div>
+      <div class="seg rv" style="--d:1" id="careSeg"><span class="ind"></span><button class="on">🌿 Для мужа</button><button>🔒 Для себя</button></div>
+      <div class="card rv" style="--d:2">
+        <div class="row"><h3 class="grow" style="margin:0">Мои дела для мужа</h3><span class="sub" id="ckCount">1 из 3</span></div>
+        <div class="prog"><i id="ckProg" style="width:33%"></i></div>
+        <div id="cklist" style="margin-top:6px">
+          <div class="li done"><button class="ck on"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></button><div class="grow"><div class="t">Встретить с работы с улыбкой</div></div></div>
+          <div class="li"><button class="ck"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></button><div class="grow"><div class="t">Приготовить его любимый плов</div></div></div>
+          <div class="li"><button class="ck"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></button><div class="grow"><div class="t">Сказать «спасибо» за заботу</div></div></div>
+        </div>
+      </div>
+      <div class="flip rv" style="--d:3" id="flip"><div class="inner">
+        <div class="card idea face front"><div class="label" style="margin:0">🎲 Идея на сейчас</div><p id="ideaA">Напиши ему тёплое сообщение посреди дня</p><div class="row"><button class="btn soft" data-flip>Другая</button><button class="btn main">＋ В чек-лист</button></div></div>
+        <div class="card idea face back"><div class="label" style="margin:0">🎲 Идея на сейчас</div><p id="ideaB"></p><div class="row"><button class="btn soft" data-flip>Другая</button><button class="btn main">＋ В чек-лист</button></div></div>
+      </div></div>
+      <div class="card inbox tilt rv" style="--d:4"><div class="ic" style="background:color-mix(in srgb,var(--sage) 18%,transparent)">💌</div><div class="grow"><b>Маруф для вас</b><div class="sub">3 дела заботы на эту неделю</div></div><span class="chev">›</span></div>
+    </section>
+
+    <!-- ИСЛАМ -->
+    <section class="screen" data-s="islam">
+      <div class="top rv" style="--d:0"><div><div class="date">Ханафитский мазхаб</div><h1>Ислам и семья</h1></div><button class="logo-btn"><svg><use href="#heart"/></svg></button></div>
+      <div class="card ayah tilt rv" style="--d:1">
+        <svg class="orn" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="18"/></g></svg>
+        <span class="q">«И установил между вами любовь и милосердие»</span>
+        <div class="src">Сура ар-Рум · 30:21</div>
+      </div>
+      <div class="grid2">
+        <button class="tile tilt rv" style="--d:2"><span class="bub b3">🌴</span><b>По Сунне</b><span>еда и дуа для мамы</span></button>
+        <button class="tile tilt rv" style="--d:3"><span class="bub b1">📖</span><b>Аяты</b><span>о семье</span></button>
+        <button class="tile tilt rv" style="--d:4"><span class="bub b2">🕊️</span><b>Хадисы</b><span>слова Пророка ﷺ</span></button>
+        <button class="tile tilt rv" style="--d:5"><span class="bub b4">🤲</span><b>Дуа</b><span>о детях и лёгких родах</span></button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabbar" id="tabbar">
+    <span class="ind"></span>
+    <button class="on" data-s="home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Главная</button>
+    <button data-s="preg"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M9.5 21v-6.5c-1.2-.6-1.8-1.8-1.5-3.4l.6-2.6c.3-1.2 1.3-1.8 2.4-1.5 2.6.7 4.6 2.6 4.6 5.3 0 1.8-1 3-2.6 3.4V21"/></svg>Беременность</button>
+    <button data-s="us"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6C5 7.5 7 6 9 6c1.4 0 2.4.7 3 1.7C12.6 6.7 13.6 6 15 6c2 0 4 1.5 4 4.4C19 15.6 12 20 12 20z"/></svg>Мы</button>
+    <button data-s="islam"><svg viewBox="0 0 24 24"><path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15a7 7 0 0 1-5-11.5z"/><path d="m18 5 .6 1.4L20 7l-1.4.6L18 9l-.6-1.4L16 7l1.4-.6z"/></svg>Ислам</button>
+  </nav>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// вкладки
+const tabs = $$('#tabbar button'), ind = $('#tabbar .ind');
+function go(name) {
+  tabs.forEach((b, i) => { const on = b.dataset.s === name; b.classList.toggle('on', on); if (on) ind.style.transform = `translateX(${i * 100}%)`; });
+  $$('.screen').forEach(s => s.classList.toggle('on', s.dataset.s === name));
+  $('#scroll').scrollTop = 0;
+  setTimeout(() => { $$('.seg').forEach(placeSeg); if (name === 'preg') { const w = $('.wk.on'), box = $('#weeks'); box.scrollLeft = w.offsetLeft - box.clientWidth / 2 + w.offsetWidth / 2; } }, 30);
+}
+tabs.forEach(b => b.addEventListener('click', () => go(b.dataset.s)));
+// 3D-наклон карточек за пальцем
+$$('.tilt').forEach(el => {
+  const reset = () => { el.style.transform = ''; };
+  el.addEventListener('pointerdown', e => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `perspective(700px) rotateX(${(-y * 8).toFixed(1)}deg) rotateY(${(x * 10).toFixed(1)}deg) scale(.98)`;
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, reset));
+});
+// сегменты
+function placeSeg(seg) {
+  const on = seg.querySelector('button.on'), i = seg.querySelector('.ind'); if (!on || !i || !on.offsetWidth) return;
+  i.style.width = on.offsetWidth + 'px'; i.style.transform = `translateX(${on.offsetLeft - 4}px)`;
+}
+$$('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); placeSeg(seg);
+  if (seg.id === 'bodySeg') setBody(+b.dataset.t);
+}));
+const BODY = [
+  'Матка поднялась выше пупка, живот заметно растёт. Могут появиться тянущие боли в спине и ногах, изжога и лёгкие отёки к вечеру — больше отдыхайте с поднятыми ногами.',
+  'Плацента вырабатывает много прогестерона и эстрогенов: кожа и волосы часто становятся красивее, но связки расслабляются — отсюда боли в спине и тазу.',
+  'Многие чувствуют прилив сил и нежности — малыш уже заметно толкается. Хорошее время, чтобы вместе с мужем выбрать имя и начать готовить детский уголок.',
+];
+function setBody(i) { const p = $('#bodyTxt'); p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; p.textContent = BODY[i]; }
+setBody(0);
+// недели
+$('#weeks').innerHTML = Array.from({ length: 40 }, (_, i) => `<button class="wk ${i + 1 === 24 ? 'on' : ''}">${i + 1}<small>нед</small></button>`).join('');
+// настроение
+$('#moods').addEventListener('click', e => { const b = e.target.closest('.mood'); if (!b) return; $$('.mood').forEach(m => m.classList.toggle('on', m === b)); });
+// чек-лист
+function count() { const all = $$('#cklist .ck'), on = all.filter(c => c.classList.contains('on')).length; $('#ckCount').textContent = `${on} из ${all.length}`; $('#ckProg').style.width = (on / all.length * 100) + '%'; }
+$('#cklist').addEventListener('click', e => { const c = e.target.closest('.ck'); if (!c) return; c.classList.toggle('on'); c.closest('.li').classList.toggle('done', c.classList.contains('on')); count(); });
+// идея — переворот карточки
+const IDEAS = ['Напиши ему тёплое сообщение посреди дня', 'Встреть его чаем и финиками', 'Сделай дуа за него вслух', 'Похвали его при родителях', 'Устройте вечер без телефонов', 'Приготовь его любимое блюдо'];
+let ii = 0, back = false;
+$('#flip').addEventListener('click', e => {
+  if (!e.target.closest('[data-flip]')) return;
+  ii = (ii + 1) % IDEAS.length; $(back ? '#ideaA' : '#ideaB').textContent = IDEAS[ii];
+  back = !back; $('#flip').classList.toggle('go', back);
+});
+// тема
+$('#themeBtn').addEventListener('click', () => {
+  const d = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = d; $('#themeBtn').textContent = d === 'dark' ? '☀️ Дневной режим' : '🌙 Ночной режим';
+  document.querySelector('meta[name=theme-color]').content = d === 'dark' ? '#17120F' : '#F7F1EA';
+});
+setTimeout(() => $$('.seg').forEach(placeSeg), 50);
+window.addEventListener('resize', () => $$('.seg').forEach(placeSeg));
+</script>
+</body>
+</html>
