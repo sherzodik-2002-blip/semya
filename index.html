@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Семья">
+<meta name="theme-color" content="#FAF5EF">
+<meta name="format-detection" content="telephone=no">
+<title>Семья</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{
+  --bg:#FAF5EF; --card:#FFFFFF; --ink:#4A3B35; --muted:#97877C; --line:#EFE4D9;
+  --peach:#E39A7F; --peach-d:#C2705A; --peach-l:#FCE9E0;
+  --sage:#8DAE89; --sage-d:#5E8A5A; --sage-l:#E6F0E3;
+  --rose:#E7A6A1; --rose-l:#FBEAE8;
+  --sand:#F4E9DB; --gold:#B8913F; --gold-l:#F8F0DC;
+  --danger:#C4574B; --danger-l:#FBE6E2;
+  --sky:#7FA6C9; --sky-l:#E7F0F8;
+  --sh:0 1px 2px rgba(120,80,60,.05),0 8px 24px rgba(120,80,60,.07);
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body.noscroll{overflow:hidden}
+#view{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 104px)}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15;margin:4px 0 6px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:24px 2px 10px}
+h3{font-size:17px;margin:0 0 8px;font-weight:650}
+p{margin:0 0 8px}
+.sub{color:var(--muted);font-size:15px}
+.small{font-size:14px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.between{justify-content:space-between}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.mt{margin-top:12px}
+
+/* Шапка экранов */
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.top h1{margin:0;flex:1;font-size:27px}
+.back{flex:none;border:0;background:var(--card);width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--peach-d);box-shadow:var(--sh);cursor:pointer;display:grid;place-items:center;padding-bottom:3px}
+.iconbtn{flex:none;border:0;background:var(--card);min-width:44px;height:44px;border-radius:22px;font-size:20px;box-shadow:var(--sh);cursor:pointer;color:var(--peach-d);padding:0 12px;font-family:inherit}
+.hello{margin:6px 2px 16px}
+
+/* Карточки */
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--sh);margin-bottom:14px;position:relative}
+.card.tap{cursor:pointer}
+.card.tap:active{transform:scale(.99)}
+.card h3 .ic{margin-right:6px}
+.card.soft{background:var(--sand);box-shadow:none}
+.card.sage{background:var(--sage-l);box-shadow:none}
+.card.rose{background:var(--rose-l);box-shadow:none}
+.card.gold{background:var(--gold-l);box-shadow:none}
+.card.sky{background:var(--sky-l);box-shadow:none}
+.card.dont{background:var(--danger-l);box-shadow:none}
+.card.dont h3{color:var(--danger)}
+.card.sage h3{color:var(--sage-d)}
+.card.gold h3{color:var(--gold)}
+.hero{background:linear-gradient(140deg,#F4C2AC 0%,#EBA58B 55%,#DD8E74 100%);color:#fff;box-shadow:0 10px 30px rgba(221,142,116,.35)}
+.hero .label{font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.hero .big{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.1;margin:2px 0}
+.hero .fruit{font-size:64px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
+.progress{height:10px;background:rgba(255,255,255,.35);border-radius:6px;overflow:hidden;margin:14px 0 8px}
+.progress i{display:block;height:100%;background:#fff;border-radius:6px}
+
+ul.tips{margin:0;padding-left:0;list-style:none}
+ul.tips li{position:relative;padding-left:22px;margin:8px 0}
+ul.tips li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--peach)}
+.sage ul.tips li::before{background:var(--sage)}
+.dont ul.tips li::before{content:"✕";background:none;color:var(--danger);font-size:13px;font-weight:700;top:1px;left:2px;width:auto;height:auto}
+
+/* Плитки */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.tile{background:var(--card);border-radius:20px;padding:16px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:var(--sh);cursor:pointer;border:0;text-align:left;font:inherit;color:inherit}
+.tile:active{transform:scale(.98)}
+.tile .ic{font-size:30px;line-height:1}
+.tile b{font-size:16px;font-weight:650;line-height:1.25}
+.tile span.sub{font-size:13px;line-height:1.3}
+
+/* Кнопки */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--peach);color:#fff;font:inherit;font-weight:650;cursor:pointer;padding:0 18px;text-decoration:none}
+.btn:active{filter:brightness(.95)}
+.btn.ghost{background:var(--peach-l);color:var(--peach-d)}
+.btn.sage{background:var(--sage)}
+.btn.light{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.btn.danger{background:var(--danger-l);color:var(--danger)}
+.btn.sm{min-height:42px;width:auto;font-size:15px;border-radius:14px;padding:0 16px}
+.btn:disabled{opacity:.5}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btns.h{flex-direction:row}
+.btns.h .btn{flex:1}
+.link{border:0;background:none;color:var(--peach-d);font:inherit;font-weight:600;cursor:pointer;padding:6px 0}
+
+/* Чипсы и переключатели */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:2px 16px 6px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;background:var(--sand);border:0;font:inherit;font-size:15px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.chip.on{background:var(--peach);color:#fff}
+.chip.static{cursor:default}
+.chip.sage{background:var(--sage-l);color:var(--sage-d)}
+.chips.big .chip{font-size:16px;padding:11px 16px}
+.seg{display:flex;background:var(--sand);border-radius:16px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:11px 6px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(120,80,60,.1)}
+
+/* Формы */
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:#FFFDFB;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:0;-webkit-appearance:none;appearance:none}
+input[type=date],input[type=time]{min-height:52px}
+input:focus,textarea:focus,select:focus{border-color:var(--peach)}
+textarea{min-height:100px;resize:vertical}
+label.f{display:block;margin:14px 2px 6px;font-size:14px;color:var(--muted);font-weight:650}
+.inline{display:flex;gap:8px}
+.inline input{flex:1}
+
+/* Списки */
+.li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0;padding-top:2px}
+.li:last-child{padding-bottom:2px}
+.li .body{flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere}
+.li .meta{font-size:13px;color:var(--muted);margin-top:2px}
+.check{width:30px;height:30px;border-radius:50%;border:2px solid var(--sage);flex:none;display:grid;place-items:center;background:#fff;cursor:pointer;color:#fff;font-size:16px;padding:0;margin-top:-2px}
+.check.on{background:var(--sage)}
+.done{text-decoration:line-through;color:var(--muted)}
+.plus{flex:none;border:0;background:var(--peach-l);color:var(--peach-d);width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.empty .ic{font-size:40px;margin-bottom:6px}
+
+/* Ислам */
+.quote{font-family:var(--serif);font-size:18px;line-height:1.55}
+.src{color:var(--gold);font-size:14px;font-weight:650;margin-top:10px}
+.tr{font-style:italic;color:var(--muted);font-size:15px;margin-top:8px}
+
+/* Недели */
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+@media(min-width:600px){.weeks{grid-template-columns:repeat(7,1fr)}}
+.weeks button{aspect-ratio:1;border:0;border-radius:16px;background:var(--card);font:inherit;font-weight:650;font-size:17px;cursor:pointer;box-shadow:var(--sh);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.weeks button small{font-size:16px;line-height:1}
+.weeks button.past{background:var(--peach-l);color:var(--peach-d);box-shadow:none}
+.weeks button.cur{background:var(--peach);color:#fff}
+.weeknav{display:flex;gap:10px;margin-top:6px}
+.weeknav .btn{flex:1}
+.stat{display:flex;gap:10px;margin-top:12px}
+.stat div{flex:1;background:var(--sand);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:17px}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* Фото */
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.photos .ph{position:relative}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:pointer;display:block;background:var(--sand)}
+.photos .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px;cursor:pointer}
+.addph{aspect-ratio:1;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;font-size:30px;color:var(--peach-d);cursor:pointer;background:#FFFDFB}
+.viewer{position:fixed;inset:0;background:rgba(20,12,8,.92);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.viewer img{max-width:100%;max-height:100%;border-radius:10px}
+.viewer button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}
+
+/* Записи дневника */
+.entry{display:flex;gap:12px}
+.entry .eic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none;background:var(--peach-l)}
+.entry .eb{flex:1;min-width:0}
+.entry .kv{font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.entry .kv b{font-weight:600}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--peach);color:#fff;vertical-align:middle}
+.badge.sage{background:var(--sage)}
+.badge.gray{background:var(--line);color:var(--muted)}
+.badge.red{background:var(--danger)}
+
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;font-size:13px;padding:6px 4px}
+table.t td{padding:9px 4px;border-top:1px solid var(--line)}
+
+/* Опрос */
+.ci{display:flex;gap:12px;align-items:flex-start}
+.ci .face{font-size:38px;line-height:1}
+.pair{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.pair{grid-template-columns:1fr 1fr}}
+
+/* Нижнее меню */
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,251,247,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:20}
+.tabbar .in{display:flex;max-width:720px;margin:0 auto}
+.tabbar button{flex:1;border:0;background:none;font:inherit;font-size:11px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 2px;cursor:pointer}
+.tabbar .ic{font-size:25px;line-height:1.1;filter:grayscale(.7);opacity:.65;transition:.2s}
+.tabbar button.on{color:var(--peach-d)}
+.tabbar button.on .ic{filter:none;opacity:1;transform:translateY(-1px)}
+
+/* Шторка */
+.sheet-bg{position:fixed;inset:0;background:rgba(60,40,30,.38);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 20px);animation:up .28s cubic-bezier(.2,.8,.3,1)}
+.sheet h2{margin-top:6px}
+.grab{width:42px;height:5px;border-radius:3px;background:#E3D5C7;margin:0 auto 6px}
+@media(min-width:760px){.sheet-bg{align-items:center}.sheet{border-radius:26px;max-height:86vh}}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;z-index:90;font-size:15px;max-width:90vw;text-align:center;animation:fade .2s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.syncdot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:4px}
+.syncdot i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.syncdot.ok i{background:var(--sage)}
+.syncdot.busy i{background:var(--gold)}
+.syncdot.err i{background:var(--danger)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:30px;letter-spacing:.2em;font-weight:700;color:var(--peach-d);text-align:center;background:var(--peach-l);border-radius:16px;padding:14px;margin:10px 0;user-select:all;-webkit-user-select:all}
+svg.chart{width:100%;height:auto;display:block}
+.card.sage .chip.static,.card.rose .chip.static,.card.soft .chip.static{background:#fff}
+.ci .chip{font-size:14px;padding:7px 12px}
+.hero .big{font-size:32px}
+
+</style>
+</head>
+<body>
+<main id="view"></main>
+<nav class="tabbar" id="tabbar" hidden></nav>
+<script>
+/* Беременность по неделям (акушерский срок — от первого дня последних месячных).
+   Поля: emoji, fruit — «размером с …», len/wt — примерные размеры, baby — малыш,
+   body — тело, emo — эмоции, husband — советы мужу, dont — чего НЕ говорить/делать, wife — забота о себе. */
+const WEEKS = [
+{w:1, emoji:'🌱', fruit:'—', len:'', wt:'',
+ baby:'Малыша ещё нет. Акушерский срок считают от первого дня последних месячных, поэтому первые две недели — это подготовка организма к зачатию.',
+ body:'Идут месячные, организм запускает новый цикл и готовит яйцеклетку. Возможны привычные ощущения: тянущая боль внизу живота, усталость.',
+ emo:'Обычное состояние цикла. Если пара ждёт беременность — может быть волнение и ожидание.',
+ husband:['Поддерживайте спокойную, доброжелательную атмосферу дома — стресс никому не помогает.','Вместе ведите здоровый режим: сон, прогулки, нормальное питание.','Делайте дуа о праведном потомстве — вместе и по отдельности.'],
+ dont:['Не давите вопросами «ну когда уже?» и не превращайте ожидание в экзамен.','Не сравнивайте с другими парами.'],
+ wife:['Уточните у врача приём фолиевой кислоты — её советуют начинать ещё до зачатия.','Отдыхайте и не вините себя ни в чём.']},
+{w:2, emoji:'🌱', fruit:'—', len:'', wt:'',
+ baby:'Ближе к концу недели происходит овуляция — созревшая яйцеклетка выходит и готова к оплодотворению.',
+ body:'Может ощущаться лёгкая боль сбоку внизу живота во время овуляции, повышаются энергия и либидо.',
+ emo:'Настроение обычно ровное, у многих — прилив сил.',
+ husband:['Будьте внимательны и нежны к жене — близость в исламе тоже поклонение, когда она с правильным намерением.','Берегите её от лишних нагрузок и переживаний.'],
+ dont:['Не превращайте близость в «задание по графику» — это давит на обоих.'],
+ wife:['Продолжайте фолиевую кислоту, если её назначил врач.','Ограничьте кофе и избегайте лекарств без согласования с врачом.']},
+{w:3, emoji:'✨', fruit:'крупинку', len:'0,1 мм', wt:'',
+ baby:'Происходит зачатие. Оплодотворённая клетка делится и движется по маточной трубе к матке, превращаясь в бластоцисту.',
+ body:'Ощущений почти нет. Тест пока покажет отрицательный результат — гормона ХГЧ ещё слишком мало.',
+ emo:'Обычно жена ещё не знает о беременности. Возможна лёгкая раздражительность, как перед месячными.',
+ husband:['Продолжайте заботиться о ней так, будто уже знаете: спокойствие, помощь, тепло.','Если ждёте — поддерживайте надежду, но без давления.'],
+ dont:['Не просите делать тест «прямо сейчас» — рано, это только расстроит.'],
+ wife:['Не принимайте лекарства и алкогольсодержащие средства без врача.','Высыпайтесь.']},
+{w:4, emoji:'🌸', fruit:'маковое зерно', len:'1 мм', wt:'',
+ baby:'Зародыш прикрепляется к стенке матки (имплантация). Начинают формироваться зародышевые листки — из них разовьются все органы. Вырабатывается гормон ХГЧ.',
+ body:'Может быть задержка месячных, небольшие мажущие выделения при имплантации, чувствительность груди, лёгкая тянущая боль внизу живота, усталость. Тест к концу недели может показать вторую полоску.',
+ emo:'Узнав о беременности — радость, шок, тревога одновременно. Это нормально, особенно в первые дни.',
+ husband:['Встретьте новость тепло: обнимите, скажите «Альхамдулиллях, я рядом, мы справимся».','Вместе запишитесь к врачу и сдайте кровь на ХГЧ.','Договоритесь, кому и когда сообщать — решение за вами обоими, но последнее слово дайте ей.','Сделайте вместе дуа благодарности.'],
+ dont:['Не говорите «Ты уверена?», «Как не вовремя», «А мы потянем?» в первые минуты.','Не рассказывайте родственникам без её согласия.'],
+ wife:['Сдайте ХГЧ из вены — это точнее теста.','Сообщите врачу обо всех лекарствах, которые принимаете.']},
+{w:5, emoji:'🌾', fruit:'кунжутное семечко', len:'2 мм', wt:'',
+ baby:'Формируется нервная трубка — будущий мозг и позвоночник. Начинает закладываться сердце.',
+ body:'ХГЧ быстро растёт. Появляется сильная усталость (из-за прогестерона), может начаться тошнота, грудь болит и наливается, чаще хочется в туалет.',
+ emo:'Тревога «всё ли хорошо», перепады настроения, повышенная чувствительность к словам.',
+ husband:['Возьмите на себя готовку с резкими запахами (жарка, лук, рыба) и чаще проветривайте.','Держите у её кровати сухарики, крекеры и воду — утром это облегчает тошноту.','Разрешите ей много спать и не считайте это ленью.'],
+ dont:['Не пользуйтесь резким парфюмом и не курите рядом (и лучше вообще).','Не говорите «Беременность — не болезнь, соберись».'],
+ wife:['Ешьте понемногу и часто, не допускайте пустого желудка.','Пейте воду небольшими глотками.']},
+{w:6, emoji:'🫘', fruit:'чечевицу', len:'4–6 мм', wt:'',
+ baby:'Сердечко начинает биться — около 100–110 ударов в минуту. Появляются зачатки рук, ног, глаз и ушей.',
+ body:'Тошнота, слюнотечение, сонливость, частое мочеиспускание, чувствительная грудь. На УЗИ можно увидеть плодное яйцо и иногда сердцебиение.',
+ emo:'Сильные перепады: то радость, то слёзы без причины. Может быть страх за малыша.',
+ husband:['Возьмите домашние дела на себя: посуда, уборка, покупки.','Спрашивайте: «Что тебе сейчас хочется съесть?» — и покупайте это.','Сходите вместе на первое УЗИ, держите её за руку.','Если она плачет — просто обнимите, не ищите сразу причину и решение.'],
+ dont:['Не говорите «Опять спишь?» или «Ты преувеличиваешь».','Не шутите над её капризами, внешностью или аппетитом.'],
+ wife:['Отдыхайте днём, если есть возможность.','Не стесняйтесь просить о помощи — мужу так проще, чем угадывать.']},
+{w:7, emoji:'🫐', fruit:'чернику', len:'≈1 см', wt:'',
+ baby:'Быстро растёт мозг. Ручки и ножки похожи на маленькие лопаточки. Формируются печень, почки, кишечник.',
+ body:'Токсикоз часто на пике между 7 и 10 неделями: тошнота, отвращение к запахам и некоторым продуктам, изжога, запоры, головокружение.',
+ emo:'Плаксивость и раздражительность — это гормоны, а не «плохой характер». Ей самой сейчас непросто.',
+ husband:['Не принимайте её раздражение на свой счёт — отвечайте мягко или промолчите.','Готовьте маленькие перекусы: фрукты, сухари, йогурт.','Помогите встать на учёт в женской консультации и собрать документы.','Если рвота много раз в день и она не может удержать даже воду — везите к врачу.'],
+ dont:['Не спорьте о мелочах — сейчас лучше уступить.','Не говорите «Ты стала другой» или «Раньше ты была спокойнее».'],
+ wife:['Попробуйте имбирный чай, лимонную воду, сухие продукты по утрам.','Если тошнота мешает есть и пить — скажите врачу, это лечится.']},
+{w:8, emoji:'🍇', fruit:'малину', len:'≈1,6 см', wt:'',
+ baby:'Появляются пальчики, малыш начинает двигаться (ощутить пока нельзя). Сердце уже разделено на камеры.',
+ body:'Матка размером с апельсин — бывают тянущие ощущения внизу живота. Грудь увеличивается, нужен удобный бюстгальтер. Усталость и тошнота продолжаются.',
+ emo:'Тревога перед УЗИ и анализами, усталость от постоянного недомогания.',
+ husband:['Купите вместе удобное бельё и одежду — пусть ей будет комфортно.','Берите на себя уборку с бытовой химией — ей лучше не вдыхать резкие средства.','Скажите ей, что она красивая. Сейчас это важно как никогда.'],
+ dont:['Не упрекайте «Ты почти ничего не ешь» — она и так старается.','Не оставляйте её одну с тяжёлыми сумками.'],
+ wife:['Носите удобную одежду без давления на талию.','Гуляйте на свежем воздухе понемногу, если самочувствие позволяет.']},
+{w:9, emoji:'🍒', fruit:'вишню', len:'≈2,3 см', wt:'≈2 г',
+ baby:'Эмбрион становится похож на человечка: видны пальцы, веки, уши. Формируются половые органы (пол пока не виден).',
+ body:'Усталость, токсикоз, может быть заложенность носа и кровоточивость дёсен. Объём крови растёт — бывают головокружения.',
+ emo:'Страх за малыша, особенно если раньше были потери или кто-то рассказал тревожную историю.',
+ husband:['Успокаивайте словами: «Аллах — лучший Хранитель, мы делаем всё, что можем».','Читайте вместе дуа и Коран — это даёт спокойствие обоим.','Ограждайте её от людей, которые рассказывают страшные истории о родах.'],
+ dont:['Не рассказывайте пугающие истории из интернета или от знакомых.','Не говорите «Не накручивай себя» — лучше «Я понимаю, давай спросим у врача».'],
+ wife:['Пользуйтесь мягкой зубной щёткой, сходите к стоматологу.','Задавайте врачу все вопросы — записывайте их заранее.']},
+{w:10, emoji:'🌴', fruit:'финик', len:'≈3 см', wt:'≈4 г',
+ baby:'Все основные органы заложены — самый ответственный период формирования позади. Дальше они будут расти и созревать.',
+ body:'Живот ещё не виден, но одежда может давить в талии. Тошнота у многих начинает понемногу отступать. Могут быть головные боли.',
+ emo:'Становится немного спокойнее, но перепады настроения остаются.',
+ husband:['Порадуйте её чем-нибудь маленьким: любимые фрукты, финики, цветы.','Планируйте вместе первый скрининг на 11–13 неделе.','Гуляйте вместе по вечерам — это сближает и полезно.'],
+ dont:['Не нагружайте её семейными проблемами и спорами с родственниками.'],
+ wife:['Ешьте финики, фрукты, овощи — малышу нужны витамины.','При головной боли не пейте таблетки без согласования с врачом.']},
+{w:11, emoji:'🍈', fruit:'инжир', len:'≈4 см', wt:'≈7 г',
+ baby:'Малыш активно шевелится, икает, открывает ротик. Формируются ногти и волосяные фолликулы.',
+ body:'Наступает срок первого скрининга (11–13 недель + 6 дней): УЗИ и анализ крови. Токсикоз у многих слабеет ближе к 12–14 неделе.',
+ emo:'Волнение перед скринингом, ожидание результатов.',
+ husband:['Пойдите на скрининг вместе. Если нельзя — будьте на связи и позвоните сразу после.','Помогите подготовить вопросы врачу.','Если есть результат, требующий консультации, — не паникуйте, а вместе выслушайте специалиста.'],
+ dont:['Не говорите «Да что там может быть плохого» — лучше спокойно поддержите.'],
+ wife:['Запишитесь на скрининг заранее — сроки ограничены.','Возьмите с собой воду и перекус.']},
+{w:12, emoji:'🍋', fruit:'лайм', len:'≈5,5 см', wt:'≈14 г',
+ baby:'Появляются рефлексы: малыш сжимает пальчики, сосёт палец. Работают почки.',
+ body:'Конец первого триместра. Матка выходит из малого таза — меньше давит на мочевой пузырь. Энергии становится больше.',
+ emo:'Облегчение после скрининга, больше радости и уверенности.',
+ husband:['Отметьте конец первого триместра: тихий ужин вдвоём, садака в благодарность Аллаху.','Обсудите вместе, когда и кому сообщать о беременности.','Скажите ей спасибо за то, как она прошла эти тяжёлые недели.'],
+ dont:['Не сообщайте новость всем подряд без её согласия.'],
+ wife:['Постепенно возвращайте лёгкую активность: прогулки, растяжка для беременных.','Пейте достаточно воды.']},
+{w:13, emoji:'🫛', fruit:'стручок гороха', len:'≈7 см', wt:'≈23 г',
+ baby:'Формируются голосовые связки, отпечатки пальцев. Кишечник занимает своё место в животе.',
+ body:'Начинается второй триместр — у многих самый приятный период. Возвращаются силы и аппетит.',
+ emo:'Настроение улучшается, появляется желание готовиться к малышу.',
+ husband:['Предложите ежедневные прогулки вместе — 20–30 минут.','Начните вместе обсуждать имя для малыша — красивое, с хорошим смыслом.','Проводите больше времени вдвоём, пока у неё есть силы.'],
+ dont:['Не нагружайте её сразу всеми отложенными делами, раз «ей стало лучше».'],
+ wife:['Пользуйтесь приливом сил, но не переутомляйтесь.','Ешьте белок: мясо, рыбу, яйца, бобовые, молочное.']},
+{w:14, emoji:'🍋', fruit:'лимон', len:'≈8,5 см', wt:'≈43 г',
+ baby:'Малыш умеет морщиться и щуриться, на теле появляется пушок (лануго).',
+ body:'Растёт аппетит. Может появиться тёмная полоска на животе и пигментные пятна на лице — это временно.',
+ emo:'Она может переживать из-за изменений внешности.',
+ husband:['Говорите о её красоте искренне и часто.','Готовьте или покупайте здоровую еду, которую она любит.'],
+ dont:['Никогда не говорите «Ты поправилась», «Ты стала круглее», даже в шутку.','Не комментируйте, сколько она ест.'],
+ wife:['Используйте солнцезащитный крем, чтобы пигментация была меньше.','Ешьте полноценно, но без «за двоих».']},
+{w:15, emoji:'🍏', fruit:'яблоко', len:'≈10 см', wt:'≈70 г',
+ baby:'Малыш реагирует на свет через живот, активно двигает руками и ногами. Формируются вкусовые рецепторы.',
+ body:'Заложенность носа, иногда носовые кровотечения, кровоточивость дёсен — из-за увеличения объёма крови.',
+ emo:'Спокойнее, но могут быть тревожные мысли о будущем, деньгах, родах.',
+ husband:['Возьмите на себя финансовое планирование и покупки для малыша — снимите с неё этот груз.','Скоро малыш начнёт слышать — читайте Коран вслух рядом с ней.'],
+ dont:['Не обсуждайте при ней денежные трудности в тревожном тоне.'],
+ wife:['Увлажняйте воздух в комнате, промывайте нос солевым раствором.','Посетите стоматолога, если ещё не были.']},
+{w:16, emoji:'🥑', fruit:'авокадо', len:'≈11,5 см', wt:'≈100 г',
+ baby:'Шея выпрямляется, малыш держит голову ровнее. Мышцы крепнут, движения становятся активнее.',
+ body:'Живот уже заметен. Повторнородящие могут почувствовать первые шевеления — как «бабочки» или пузырьки.',
+ emo:'Радость, что беременность «видна». Иногда неловкость перед людьми.',
+ husband:['Обновите вместе её гардероб — удобная одежда для беременных.','Защищайте её от бестактных вопросов и комментариев родственников.'],
+ dont:['Не трогайте её живот при людях, если ей это неприятно; не позволяйте другим делать это без спроса.'],
+ wife:['Спите на боку — так удобнее и полезнее.','Носите удобную обувь на низком каблуке.']},
+{w:17, emoji:'🍎', fruit:'гранат', len:'≈13 см', wt:'≈140 г',
+ baby:'Появляется жировая прослойка, которая будет согревать малыша. Скелет из хрящей превращается в кости.',
+ body:'Боли в спине, резкая боль сбоку внизу живота при поворотах (растягиваются связки матки). Может быть сложно найти удобную позу для сна.',
+ emo:'Усталость от неудобного сна.',
+ husband:['Купите подушку для беременных — это лучший подарок на этой неделе.','Делайте ей нежный массаж спины и стоп (без сильного давления).','Помогайте вставать и садиться, особенно утром.'],
+ dont:['Не говорите «Все беременные так ходят, терпи».'],
+ wife:['Поворачивайтесь и вставайте плавно, через бок.','Подкладывайте подушку между колен во сне.']},
+{w:18, emoji:'🫑', fruit:'сладкий перец', len:'≈14 см', wt:'≈190 г',
+ baby:'Малыш начинает слышать звуки — ваши голоса, сердцебиение мамы.',
+ body:'Головокружение при резком вставании, отёки ног к вечеру. Первые шевеления у первородящих возможны с 18–20 недели.',
+ emo:'Нежность и связь с малышом усиливаются.',
+ husband:['Разговаривайте с малышом — он начинает узнавать ваш голос.','Читайте рядом суры, делайте дуа вслух.','Сделайте дом тихим и спокойным местом.'],
+ dont:['Не повышайте голос дома — ни на неё, ни на других.'],
+ wife:['Вставайте медленно, особенно с кровати.','Поднимайте ноги вечером, чтобы уменьшить отёки.']},
+{w:19, emoji:'🥭', fruit:'манго', len:'≈15 см', wt:'≈240 г',
+ baby:'Кожа покрывается защитной смазкой. Развиваются органы чувств.',
+ body:'Срок второго скринингового УЗИ (около 19–21 недели) — врач смотрит строение органов малыша.',
+ emo:'Волнение перед УЗИ, радость увидеть малыша.',
+ husband:['Возьмите отгул и сходите на УЗИ вместе — это особенный момент.','Попросите распечатку или фото снимков и сохраните в приложении.'],
+ dont:['Не обсуждайте «а вдруг девочка/мальчик, я хотел другого» — любой ребёнок — дар Аллаха.'],
+ wife:['Запишите вопросы для врача УЗИ заранее.','Возьмите с собой салфетки и воду.']},
+{w:20, emoji:'🍌', fruit:'банан', len:'≈25 см (до пяток)', wt:'≈300 г',
+ baby:'Половина пути! Малыш глотает околоплодные воды, тренируя пищеварение. Часто на УЗИ уже виден пол.',
+ body:'Дно матки на уровне пупка. Шевеления становятся заметнее. Может появиться изжога.',
+ emo:'Радость и одновременно мысли о родах и материнстве.',
+ husband:['Положите руку на её живот — возможно, вы почувствуете толчки.','Благодарите Аллаха вместе за половину пройденного пути.','Начните вместе составлять список покупок для малыша.'],
+ dont:['Не говорите «Ещё целых 20 недель терпеть».'],
+ wife:['Ешьте небольшими порциями и не ложитесь сразу после еды — это уменьшит изжогу.']},
+{w:21, emoji:'🥕', fruit:'морковку', len:'≈27 см', wt:'≈360 г',
+ baby:'Движения становятся координированными, малыш спит и бодрствует по своему режиму.',
+ body:'Изжога, отёки ног к вечеру, ночные судороги в икрах.',
+ emo:'Ей может быть тяжело физически, хотя внешне «всё хорошо».',
+ husband:['При судороге помогите вытянуть ногу и потянуть носок на себя, помассируйте икру.','Носите сумки, поднимайтесь по лестнице первым, помогайте с обувью.'],
+ dont:['Не говорите «Ты же ничего тяжёлого не делаешь, почему устала?»'],
+ wife:['Скажите врачу о судорогах — иногда нужен магний или кальций.']},
+{w:22, emoji:'🍈', fruit:'папайю', len:'≈28 см', wt:'≈430 г',
+ baby:'Формируются брови и ресницы, малыш чувствует прикосновения через живот.',
+ body:'Могут появиться растяжки и зуд кожи живота. Пупок сглаживается.',
+ emo:'Переживания из-за растяжек и изменений тела.',
+ husband:['Предложите помочь нанести крем на живот и спину — это забота и близость.','Говорите, что любите её такой, какая она есть.'],
+ dont:['Не комментируйте растяжки, вес и изменения кожи.'],
+ wife:['Увлажняйте кожу живота, бёдер и груди ежедневно.','Пейте достаточно воды.']},
+{w:23, emoji:'🍊', fruit:'грейпфрут', len:'≈29 см', wt:'≈500 г',
+ baby:'Малыш набирает вес, развиваются лёгкие. Он слышит громкие звуки и может вздрагивать.',
+ body:'Могут начаться тренировочные схватки (Брэкстона-Хикса): живот твердеет на несколько секунд, без регулярности и боли.',
+ emo:'Страх «не роды ли это?».',
+ husband:['Изучите вместе, чем тренировочные схватки отличаются от настоящих.','Сохраните номер роддома и врача в телефоне.'],
+ dont:['Не отмахивайтесь от её беспокойства — лучше вместе позвонить врачу.'],
+ wife:['При регулярных болезненных схватках, кровянистых или водянистых выделениях — сразу к врачу.']},
+{w:24, emoji:'🌽', fruit:'початок кукурузы', len:'≈30 см', wt:'≈600 г',
+ baby:'Активно развиваются лёгкие и мозг. Кожа ещё тонкая и прозрачная.',
+ body:'Между 24 и 28 неделями обычно назначают глюкозотолерантный тест (на скрытый диабет беременных).',
+ emo:'Может накатывать усталость от постоянных анализов.',
+ husband:['Напомните про анализ и отвезите её — тест длится пару часов натощак.','Возьмите для неё перекус на после анализа.'],
+ dont:['Не ешьте вкусности при ней, пока она голодная перед анализом 😊'],
+ wife:['Возьмите с собой книгу или Коран — ждать придётся долго.']},
+{w:25, emoji:'🥦', fruit:'цветную капусту', len:'≈34 см', wt:'≈660 г',
+ baby:'Малыш реагирует на ваш голос и прикосновения — может толкнуться в ответ.',
+ body:'Запоры, геморрой, синдром беспокойных ног, боли в пояснице.',
+ emo:'«Мозг беременной»: забывчивость, рассеянность — это нормально.',
+ husband:['Помогайте с напоминаниями: визиты, анализы, витамины.','Готовьте блюда с клетчаткой: овощи, каши, чернослив.'],
+ dont:['Не подшучивайте над её забывчивостью.'],
+ wife:['Больше двигайтесь и пейте воду — это помогает при запорах.']},
+{w:26, emoji:'🥒', fruit:'кабачок', len:'≈35 см', wt:'≈760 г',
+ baby:'Малыш открывает глаза, моргает, реагирует на свет.',
+ body:'Бессонница, частые ночные пробуждения, неудобно лежать.',
+ emo:'Раздражительность от недосыпа.',
+ husband:['Возьмите на себя ночные хлопоты: вода у кровати, подушки, свет.','Дайте ей поспать утром в выходные.'],
+ dont:['Не будите её без необходимости и не включайте громко телефон ночью.'],
+ wife:['Отдыхайте днём, если ночью не выспались.']},
+{w:27, emoji:'🥬', fruit:'кочан капусты', len:'≈36 см', wt:'≈875 г',
+ baby:'Конец второго триместра. Мозг активно растёт, малыш может видеть сны.',
+ body:'Появляется одышка, тяжесть, ноги отекают сильнее.',
+ emo:'Мысли о родах становятся чаще.',
+ husband:['Начните обсуждать роддом, план на роды, кто будет рядом.','Узнайте о курсах подготовки к родам — сходите вместе.'],
+ dont:['Не решайте важные вопросы про роды без неё.'],
+ wife:['Обсудите с врачом, где и как рожать.']},
+{w:28, emoji:'🍆', fruit:'баклажан', len:'≈37 см', wt:'≈1 кг',
+ baby:'Начало третьего триместра. Малыш весит около килограмма, у него появляются ресницы.',
+ body:'Шевеления сильные и частые. Врач может попросить считать шевеления. Отёки, боли в спине, изжога.',
+ emo:'Нетерпение, тревога, желание «гнездиться» — готовить дом.',
+ husband:['Обустройте вместе место для малыша.','Следите, чтобы она не поднимала тяжёлое и не лазила на стремянки.','Если шевеления стали заметно реже — не ждите, вместе позвоните врачу.'],
+ dont:['Не говорите в приказном тоне «Тебе нельзя», «Ты должна» — лучше «Давай я сделаю».'],
+ wife:['Отмечайте шевеления малыша. Уменьшение шевелений — повод сразу обратиться к врачу.']},
+{w:29, emoji:'🎃', fruit:'маленькую тыкву', len:'≈38 см', wt:'≈1,15 кг',
+ baby:'Мышцы и лёгкие созревают, голова растёт, чтобы вместить развивающийся мозг.',
+ body:'Тяжесть, боль в тазу и лобке, трудно наклоняться.',
+ emo:'Чувство неуклюжести и беспомощности.',
+ husband:['Помогайте надевать обувь и носки — это мелочь, но очень ценная.','Сопровождайте её на прогулках, держите за руку.'],
+ dont:['Не смейтесь над её походкой («уточка» и т.п.).'],
+ wife:['Носите бандаж, если врач рекомендует.']},
+{w:30, emoji:'🥥', fruit:'кокос', len:'≈39 см', wt:'≈1,3 кг',
+ baby:'Малыш различает свет и темноту, костный мозг вырабатывает кровь.',
+ body:'Изжога сильнее, одышка. Срок третьего УЗИ (около 30–34 недель).',
+ emo:'Страх родов может стать сильнее.',
+ husband:['Слушайте её страхи без обесценивания. Скажите: «Я буду рядом, мы вместе».','Вместе читайте дуа об облегчении.','Сходите вместе на УЗИ.'],
+ dont:['Не говорите «Все рожают, и ты родишь» — это не успокаивает.'],
+ wife:['Спите с приподнятым изголовьем при изжоге.']},
+{w:31, emoji:'🍍', fruit:'ананас', len:'≈41 см', wt:'≈1,5 кг',
+ baby:'Все органы сформированы, малыш набирает вес и учится дышать (тренирует дыхательные движения).',
+ body:'Может подтекать молозиво из груди. Частые походы в туалет — малыш давит на мочевой пузырь.',
+ emo:'Устала от беременности, хочется, чтобы всё скорее закончилось.',
+ husband:['Возьмите на себя все поездки и дела вне дома.','Устраивайте ей маленькие радости: любимая еда, прогулка, тёплые слова.'],
+ dont:['Не жалуйтесь при ней на свою усталость в сравнении («я тоже устаю»).'],
+ wife:['Используйте вкладыши для бюстгальтера при подтекании.']},
+{w:32, emoji:'🍈', fruit:'дыню', len:'≈42 см', wt:'≈1,7 кг',
+ baby:'Малыш обычно поворачивается головой вниз. Ногти доросли до кончиков пальцев.',
+ body:'Назначают КТГ — запись сердцебиения малыша. Тренировочные схватки чаще.',
+ emo:'Мысли о сумке в роддом, документах, готовности.',
+ husband:['Соберите вместе сумку в роддом — в приложении есть готовый чек-лист.','Сделайте копии документов и положите в одну папку.'],
+ dont:['Не откладывайте подготовку «на потом» — роды могут начаться раньше.'],
+ wife:['Отдыхайте лёжа на левом боку.']},
+{w:33, emoji:'🥬', fruit:'кочан салата', len:'≈43 см', wt:'≈1,9 кг',
+ baby:'Кости твердеют, кроме костей черепа — они останутся подвижными для родов.',
+ body:'Усталость возвращается, тяжело спать, болят спина и ноги.',
+ emo:'Раздражительность, желание тишины и покоя.',
+ husband:['Обсудите, как распределите обязанности после родов: кто что делает по дому, кто помогает.','Ограничьте визиты гостей, если ей тяжело.'],
+ dont:['Не приглашайте гостей без её согласия.'],
+ wife:['Скажите мужу прямо, какая помощь вам нужна после родов.']},
+{w:34, emoji:'🍈', fruit:'дыню-канталупу', len:'≈45 см', wt:'≈2,1 кг',
+ baby:'Лёгкие почти созрели. Малыш, родившийся на этом сроке, обычно хорошо справляется при помощи врачей.',
+ body:'Давление на таз, частое мочеиспускание, бессонница.',
+ emo:'Тревога перед родами, мысли о своей готовности стать мамой.',
+ husband:['Проверьте маршрут до роддома днём и ночью, запасной вариант.','Держите бак машины заправленным или номер такси под рукой.'],
+ dont:['Не уезжайте надолго без необходимости — будьте на связи.'],
+ wife:['Обсудите с врачом признаки, при которых сразу ехать в роддом.']},
+{w:35, emoji:'🍈', fruit:'медовую дыню', len:'≈46 см', wt:'≈2,4 кг',
+ baby:'Малыш занимает почти всё место в матке, движений меньше по размаху, но они должны ощущаться.',
+ body:'У первородящих живот может опуститься за 2–4 недели до родов — становится легче дышать, но тяжелее ходить.',
+ emo:'Нетерпение и волнение.',
+ husband:['Телефон всегда заряжен и со звуком.','Повторите вместе признаки родов и что делать.'],
+ dont:['Не говорите «Ты ещё долго ходить будешь».'],
+ wife:['Подготовьте документы: паспорт, обменная карта, полис/направление.']},
+{w:36, emoji:'🥬', fruit:'салат-ромэн', len:'≈47 см', wt:'≈2,6 кг',
+ baby:'Малыш набирает жирок, щёчки округляются.',
+ body:'Визиты к врачу чаще. Давление на тазовые кости, трудно найти удобное положение.',
+ emo:'Хочется, чтобы всё скорее закончилось, и страшно одновременно.',
+ husband:['Установите автокресло в машине заранее.','Подготовьте дом к возвращению: чисто, продукты, удобно.'],
+ dont:['Не планируйте поездки и командировки на ближайший месяц.'],
+ wife:['Отдыхайте больше, это силы для родов.']},
+{w:37, emoji:'🌿', fruit:'пучок мангольда', len:'≈48 см', wt:'≈2,9 кг',
+ baby:'Беременность считается доношенной. Малыш готов к рождению.',
+ body:'Признаки приближения родов: отхождение слизистой пробки, тренировочные схватки чаще. Признаки начала родов: регулярные схватки, которые усиливаются, отхождение вод.',
+ emo:'Готовность и волнение.',
+ husband:['Знайте, когда ехать: регулярные схватки (как скажет врач, часто — каждые 5 минут в течение часа), отхождение вод, кровотечение — сразу.','Будьте рядом, говорите спокойно, делайте дуа.'],
+ dont:['Не паникуйте при ней — ваше спокойствие передаётся ей.'],
+ wife:['Отмечайте время схваток (интервал и длительность).']},
+{w:38, emoji:'🥬', fruit:'лук-порей', len:'≈49 см', wt:'≈3,1 кг',
+ baby:'Лануго почти исчезло, органы полностью готовы.',
+ body:'Усталость, тяжесть, «гнездование» — желание всё прибрать и подготовить.',
+ emo:'Нетерпение, может быть раздражение от вопросов окружающих.',
+ husband:['Отвечайте родственникам сами: «Как родим — сообщим», ограждая её от вопросов.','Помогайте с последними приготовлениями, не давайте ей перенапрягаться.'],
+ dont:['Не спрашивайте «Ну когда уже?» и не пересказывайте ей чужие вопросы.'],
+ wife:['Отдыхайте, не стремитесь сделать всё идеально.']},
+{w:39, emoji:'🍉', fruit:'небольшой арбуз', len:'≈50 см', wt:'≈3,3 кг',
+ baby:'Малыш полностью готов и ждёт своего времени, которое знает Аллах.',
+ body:'Шейка матки готовится к родам. Возможны тянущие боли внизу живота и пояснице.',
+ emo:'Нетерпение, усталость, страх и радость вместе.',
+ husband:['Читайте дуа об облегчении родов вместе с ней.','Будьте терпеливы и ласковы, даже если она раздражена.'],
+ dont:['Не говорите «Может, ты что-то не так делаешь, раз не рожаешь».'],
+ wife:['Сохраняйте спокойствие — каждый малыш приходит в своё время.']},
+{w:40, emoji:'🍉', fruit:'арбуз', len:'≈51 см', wt:'≈3,5 кг',
+ baby:'Предполагаемая дата родов. Лишь немногие дети рождаются точно в этот день — роды на 38–42 неделе считаются нормой.',
+ body:'Если роды не начались, врач наблюдает и решает, что делать дальше.',
+ emo:'Усталость от ожидания, волнение.',
+ husband:['Будьте рядом, следите за её самочувствием, выполняйте рекомендации врача.','Вместе делайте дуа: «Аллахумма ля сахля илля ма джаальтаху сахля…»','Подготовьте сообщения родным — отправите, когда будет можно.'],
+ dont:['Не отвлекайтесь на телефон и гостей в важный момент.'],
+ wife:['Доверьтесь Аллаху и врачам — вы справитесь, иншаАллах.']},
+];
+
+/* Когда срочно к врачу */
+const ALARMS = [
+ 'Кровотечение из половых путей (любое, кроме небольших мажущих выделений в самом начале — о них тоже скажите врачу)',
+ 'Сильная или нарастающая боль в животе',
+ 'Подтекание или отхождение вод (прозрачная жидкость) раньше срока',
+ 'Сильная головная боль, «мушки» перед глазами, внезапные сильные отёки лица и рук',
+ 'Температура выше 38 °C',
+ 'Рвота много раз в день, невозможно удержать даже воду',
+ 'После 28 недели — малыш стал шевелиться заметно меньше или перестал',
+ 'Регулярные схватки раньше 37 недели',
+ 'Резкая слабость, обморок, одышка в покое, боль в груди',
+ 'Сильная боль и отёк одной ноги',
+];
+
+/* Ориентировочные нормы ХГЧ по акушерским неделям (мМЕ/мл). У каждой лаборатории свои нормы! */
+const HCG_TABLE = [
+ {from:3, to:3, min:5, max:50, label:'3 нед.'},
+ {from:4, to:4, min:5, max:426, label:'4 нед.'},
+ {from:5, to:5, min:18, max:7340, label:'5 нед.'},
+ {from:6, to:6, min:1080, max:56500, label:'6 нед.'},
+ {from:7, to:8, min:7650, max:229000, label:'7–8 нед.'},
+ {from:9, to:12, min:25700, max:288000, label:'9–12 нед.'},
+ {from:13, to:16, min:13300, max:254000, label:'13–16 нед.'},
+ {from:17, to:24, min:4060, max:165400, label:'17–24 нед.'},
+ {from:25, to:40, min:3640, max:117000, label:'25–40 нед.'},
+];
+
+/* Обычный план обследований (точный план составляет ваш врач) */
+const PLAN = [
+ {from:4, to:12, icon:'📋', title:'Постановка на учёт', text:'Первый визит к врачу, анализы крови и мочи. Лучше до 12 недель.'},
+ {from:6, to:8, icon:'🩻', title:'Первое УЗИ (по желанию/назначению)', text:'Подтверждает беременность в матке и сердцебиение.'},
+ {from:11, to:14, icon:'🔬', title:'Первый скрининг', text:'УЗИ + анализ крови (PAPP-A, ХГЧ) строго в 11–13 недель 6 дней.'},
+ {from:18, to:21, icon:'🩻', title:'Второй скрининг (УЗИ)', text:'Подробное УЗИ строения органов малыша, часто виден пол.'},
+ {from:24, to:28, icon:'🧪', title:'Глюкозотолерантный тест', text:'Проверка на диабет беременных.'},
+ {from:30, to:34, icon:'🩻', title:'Третье УЗИ', text:'Рост, положение малыша, плацента, воды. Допплер по назначению.'},
+ {from:32, to:40, icon:'💓', title:'КТГ', text:'Запись сердцебиения малыша — регулярно до родов.'},
+ {from:32, to:36, icon:'👜', title:'Сумка в роддом', text:'Соберите сумку и документы заранее.'},
+ {from:37, to:42, icon:'👶', title:'Беременность доношенная', text:'Роды могут начаться в любой день. Знайте признаки и номер роддома.'},
+];
+
+/* Сумка в роддом — стандартный список */
+const BAG_DEFAULT = {
+ 'Документы':['Паспорт','Обменная карта','Полис / направление','Родовой сертификат (если есть)','Телефон и зарядка'],
+ 'Для мамы':['Халат и ночная сорочка (на пуговицах для кормления)','Тапочки моющиеся','Носки','Зубная щётка и паста','Расчёска, резинки','Послеродовые прокладки','Одноразовые трусы','Бюстгальтер для кормления','Вкладыши для груди','Крем для сосков','Бутылка воды','Перекус (финики, печенье)','Платок/одежда для выписки'],
+ 'Для малыша':['Подгузники для новорождённых','Влажные салфетки','Боди или распашонки (2–3)','Ползунки/штанишки (2–3)','Шапочка','Носочки и царапки','Пелёнки','Одежда и конверт на выписку','Автокресло'],
+};
+
+/* Исламский путеводитель для семьи.
+   Аяты — смысловой перевод на русский (не дословный текст Корана), с указанием суры и аята.
+   Хадисы — по известным сборникам с номерами. Положения фикха — по ханафитскому мазхабу, в общем виде.
+   Для точных решений в конкретной ситуации обращайтесь к имаму или знающему человеку. */
+const ISLAM = [
+{id:'wife_rights', icon:'🌸', title:'Права жены', sub:'Обязанности мужа перед женой',
+ intro:'Ислам возлагает на мужа ответственность за жену и семью. Исполнять эти права — не одолжение, а поклонение Аллаху.',
+ items:[
+  {h:'Махр', t:'Брачный дар — личная собственность жены. Муж обязан выплатить его полностью (сразу или в оговорённый срок), и никто не вправе забрать его без её согласия.', src:'«И давайте женщинам их брачные дары по доброй воле» — сура ан-Ниса, 4:4'},
+  {h:'Содержание (нафака)', t:'По ханафитскому мазхабу муж обязан обеспечивать жену едой, одеждой и жильём по своим возможностям — даже если она сама обеспеченна. Её собственные деньги и заработок принадлежат только ей.', src:'«Пусть обладающий достатком расходует по своему достатку» — сура ат-Таляк, 65:7'},
+  {h:'Отдельное жильё', t:'Жена имеет право на своё жилое пространство (хотя бы отдельную комнату с закрывающейся дверью, кухню и удобства), где она не обязана жить вместе с родственниками мужа против своей воли.', src:'Положение ханафитского фикха; основа — сура ат-Таляк, 65:6'},
+  {h:'Доброе обращение', t:'Мягкость, уважение, хорошие слова, терпение к её недостаткам. Пророк ﷺ называл лучшими тех, кто лучше всех к своей семье.', src:'«Обходитесь с ними достойно» — сура ан-Ниса, 4:19'},
+  {h:'Защита и забота', t:'Оберегать её честь, здоровье и душевный покой, не причинять ей вреда ни словом, ни делом.', src:'«Каждый из вас — пастырь, и каждый ответственен за свою паству» — аль-Бухари 893, Муслим 1829'},
+  {h:'Обучение религии', t:'Помогать жене в знании религии и поклонении — самому или давая возможность учиться.', src:'«Оберегайте себя и свои семьи от Огня» — сура ат-Тахрим, 66:6'},
+  {h:'Время и близость', t:'Уделять ей время, внимание и выполнять её право на супружескую близость.', src:'«У твоей жены есть право на тебя» — аль-Бухари 1975'},
+  {h:'Хранить тайны', t:'Не рассказывать никому о том, что происходит между супругами.', src:'Хадис о запрете раскрывать тайны супругов — Муслим 1437'},
+  {h:'Визиты к родителям', t:'В ханафитском мазхабе за женой признаётся право навещать своих родителей (в книгах фикха говорится — раз в неделю) и принимать их у себя.', src:'Положение ханафитского фикха'},
+ ]},
+{id:'husband_rights', icon:'🌿', title:'Права мужа', sub:'Обязанности жены перед мужем',
+ intro:'Права мужа — это доверие и уважение к тому, кто несёт ответственность за семью.',
+ items:[
+  {h:'Уважение и послушание в благом', t:'Жене следует уважать мужа и считаться с его решениями в семейных делах — в рамках дозволенного. В том, что является грехом, послушания творению нет.', src:'«Нет послушания творению в ослушании Творца» — Ахмад 1095; «Послушание — только в благом» — аль-Бухари 7257'},
+  {h:'Беречь дом и имущество', t:'Хранить честь мужа, его имущество и тайны дома в его отсутствие.', src:'«Праведные женщины покорны Аллаху и хранят то, что положено хранить в отсутствие мужей» — сура ан-Ниса, 4:34'},
+  {h:'Не впускать нежеланных', t:'Не впускать в дом тех, кого муж не хочет видеть у себя.', src:'Муслим 1218 (прощальная проповедь)'},
+  {h:'Выход из дома', t:'По ханафитскому мазхабу жене следует выходить из дома с ведома мужа, кроме необходимости; при этом муж не должен запрещать ей то, что положено по праву (например, навещать родителей).', src:'Положение ханафитского фикха'},
+  {h:'Супружеская близость', t:'Отвечать мужу на его право близости, если нет уважительной причины (болезнь, усталость, вред здоровью). Во время беременности — с учётом самочувствия и рекомендаций врача.', src:'аль-Бухари 5193, Муслим 1436'},
+  {h:'Благодарность', t:'Замечать и ценить его труд и старания для семьи.', src:'«Кто не благодарит людей, тот не благодарит Аллаха» — Абу Дауд 4811, ат-Тирмизи 1954'},
+  {h:'Домашние дела', t:'В ханафитском мазхабе ведение дома не считается юридической обязанностью жены, но по обычаю и по примеру жён сподвижников жена ведёт дом, а муж помогает, следуя Сунне Пророка ﷺ.', src:'Положение ханафитского фикха; см. раздел «Как Пророк ﷺ вёл себя дома»'},
+ ]},
+{id:'mutual', icon:'🤝', title:'Общие права супругов', sub:'Что принадлежит обоим',
+ intro:'Есть права, которые супруги имеют друг перед другом в равной мере.',
+ items:[
+  {h:'Любовь и милосердие', t:'Аллах сделал брак местом покоя, любви и милосердия.', src:'Сура ар-Рум, 30:21'},
+  {h:'Одеяние друг для друга', t:'Супруги покрывают недостатки друг друга, согревают и защищают, как одежда.', src:'«Они — одеяние для вас, а вы — одеяние для них» — сура аль-Бакара, 2:187'},
+  {h:'Права по справедливости', t:'У жён есть права, подобные их обязанностям, по справедливости.', src:'Сура аль-Бакара, 2:228'},
+  {h:'Взаимная благосклонность', t:'Не забывать о доброте и милости друг к другу.', src:'«Не забывайте о милости друг к другу» — сура аль-Бакара, 2:237'},
+  {h:'Наследование', t:'Супруги наследуют друг после друга по законам шариата.', src:'Сура ан-Ниса, 4:12'},
+  {h:'Почитание семей', t:'Уважать родителей и родственников друг друга, поддерживать родственные связи.', src:'Сура ан-Ниса, 4:1'},
+ ]},
+{id:'ayat', icon:'📖', title:'Аяты о семье', sub:'Брак, терпение, милосердие, беременность',
+ intro:'Смысловой перевод аятов на русский язык.',
+ items:[
+  {t:'Среди Его знамений — то, что Он сотворил из вас самих жён для вас, чтобы вы находили в них покой, и установил между вами любовь и милосердие. Воистину, в этом — знамения для людей размышляющих.', src:'Сура ар-Рум, 30:21'},
+  {t:'Они — одеяние для вас, а вы — одеяние для них.', src:'Сура аль-Бакара, 2:187'},
+  {t:'Обходитесь с ними достойно. Если же они вам неприятны, то, быть может, вам неприятно то, в чём Аллах заложил много блага.', src:'Сура ан-Ниса, 4:19'},
+  {t:'Аллах сотворил для вас жён из вас самих, и от ваших жён даровал вам детей и внуков, и наделил вас благами.', src:'Сура ан-Нахль, 16:72'},
+  {t:'Он — Тот, Кто сотворил вас из одной души и создал из неё пару, чтобы он находил в ней покой. Когда же она отяжелела, они оба взмолились Аллаху, своему Господу: «Если Ты даруешь нам праведного ребёнка, мы непременно будем благодарными».', src:'Сура аль-Араф, 7:189'},
+  {t:'Мы заповедали человеку доброту к родителям. Мать носила его с трудом и родила его с трудом.', src:'Сура аль-Ахкаф, 46:15'},
+  {t:'Мать носила его, испытывая слабость за слабостью.', src:'Сура Лукман, 31:14'},
+  {t:'И схватки привели её к стволу пальмы… «Потряси ствол пальмы — на тебя упадут свежие спелые финики. Ешь, пей и радуйся».', src:'Сура Марьям, 19:23–26'},
+  {t:'Аллах не возлагает на душу сверх её возможностей.', src:'Сура аль-Бакара, 2:286'},
+  {t:'Воистину, за трудностью — облегчение. Воистину, за трудностью — облегчение.', src:'Сура аш-Шарх, 94:5–6'},
+  {t:'О те, которые уверовали! Ищите помощи в терпении и молитве. Воистину, Аллах — с терпеливыми.', src:'Сура аль-Бакара, 2:153'},
+  {t:'…которые сдерживают гнев и прощают людей. Аллах любит творящих добро.', src:'Сура Али Имран, 3:134'},
+  {t:'Добро и зло не равны. Отвечай на зло тем, что лучше, и тогда тот, с кем у тебя вражда, станет словно близкий друг.', src:'Сура Фуссылят, 41:34'},
+  {t:'Пусть они прощают и будут снисходительны. Разве вы не хотите, чтобы Аллах простил вас?', src:'Сура ан-Нур, 24:22'},
+  {t:'А примирение — лучше.', src:'Сура ан-Ниса, 4:128'},
+  {t:'Господь наш! Даруй нам в наших супругах и потомстве отраду для глаз и сделай нас примером для богобоязненных.', src:'Сура аль-Фуркан, 25:74'},
+ ]},
+{id:'hadith', icon:'🕊️', title:'Хадисы о семье', sub:'Слова Пророка ﷺ',
+ intro:'Достоверные хадисы о браке, доброте и терпении.',
+ items:[
+  {t:'Лучший из вас тот, кто лучше всех относится к своей семье, а я лучше всех вас отношусь к своей семье.', src:'ат-Тирмизи 3895, Ибн Маджа 1977'},
+  {t:'Самые совершенные по вере из верующих — те, у кого лучший нрав, а лучшие из вас — лучшие по отношению к своим жёнам.', src:'ат-Тирмизи 1162'},
+  {t:'Пусть верующий не питает неприязни к верующей: если ему не нравится в ней одна черта, то понравится другая.', src:'Муслим 1469'},
+  {t:'Завещаю вам хорошо относиться к женщинам.', src:'аль-Бухари 5186, Муслим 1468'},
+  {t:'Этот мир — временное благо, а лучшее из благ этого мира — праведная жена.', src:'Муслим 1467'},
+  {t:'Даже кусок, который ты кладёшь в рот своей жене, — тебе за него награда (садака).', src:'аль-Бухари 56, Муслим 1628'},
+  {t:'Из динаров, которые ты расходуешь, самый великий по награде — тот, что ты потратил на свою семью.', src:'Муслим 995'},
+  {t:'Если женщина совершает пять молитв, постится в Рамадан, хранит целомудрие и слушается мужа, ей скажут: «Войди в Рай через любые врата, какие пожелаешь».', src:'Ахмад 1661'},
+  {t:'Мягкость, в чём бы она ни была, украшает это, а когда её лишается что-то — это обезображивает его.', src:'Муслим 2594'},
+  {t:'Твоя улыбка в лицо брату — садака.', src:'ат-Тирмизи 1956'},
+  {t:'Кто верует в Аллаха и в Последний день, пусть говорит благое или молчит.', src:'аль-Бухари 6018, Муслим 47'},
+  {t:'Не тот силён, кто побеждает в борьбе, а силён тот, кто владеет собой в гневе.', src:'аль-Бухари 6114, Муслим 2609'},
+  {t:'Аллах снял с беременной и кормящей обязанность поста (в это время).', src:'Абу Дауд 2408, ат-Тирмизи 715'},
+ ]},
+{id:'prophet_home', icon:'🏡', title:'Как Пророк ﷺ вёл себя дома', sub:'Сунна в семейной жизни',
+ intro:'Примеры из жизни Посланника Аллаха ﷺ, на которые можно равняться.',
+ items:[
+  {h:'Помогал по дому', t:'Аишу спросили, чем Пророк ﷺ занимался дома. Она ответила: «Он был занят служением своей семье, а когда наступало время молитвы, выходил на молитву».', src:'аль-Бухари 676'},
+  {h:'Делал домашнюю работу сам', t:'Аиша рассказывала, что он сам чинил свою обувь, зашивал одежду и работал по дому, как любой из вас.', src:'Ахмад 24903'},
+  {h:'Шутил и играл', t:'Пророк ﷺ устраивал с Аишей забег — однажды она его обогнала, а в другой раз он её, и он сказал: «Это за тот раз».', src:'Абу Дауд 2578'},
+  {h:'Знал её настроение', t:'Он говорил Аише: «Я знаю, когда ты мной довольна и когда сердишься». Когда она была довольна, она говорила «Нет, клянусь Господом Мухаммада», а когда сердилась — «Нет, клянусь Господом Ибрахима».', src:'аль-Бухари 5228, Муслим 2439'},
+  {h:'Пил из той же чаши', t:'Аиша рассказывала, что пила из чаши, а Пророк ﷺ брал её и прикладывал губы к тому же месту, откуда пила она.', src:'Муслим 300'},
+  {h:'Никогда не поднимал руку', t:'Посланник Аллаха ﷺ никогда никого не ударил рукой — ни женщину, ни слугу.', src:'Муслим 2328'},
+ ]},
+{id:'talk', icon:'💬', title:'Общение и прощение', sub:'Как говорить, чтобы слышали',
+ intro:'Практичные советы, основанные на Коране и Сунне.',
+ items:[
+  {h:'Говорите благое или молчите', t:'Перед тем как сказать — спросите себя: это правда? это нужно? это сказано мягко? Если нет — лучше промолчать.', src:'аль-Бухари 6018, Муслим 47'},
+  {h:'Начинайте с хорошего', t:'Прежде чем говорить о проблеме, скажите, что вы цените в супруге. Затем — о своих чувствах, а не о его/её недостатках: «Мне тяжело, когда…» вместо «Ты всегда…».', src:'«Скажи Моим рабам, чтобы они говорили наилучшее» — сура аль-Исра, 17:53'},
+  {h:'Улыбайтесь друг другу', t:'Улыбка — садака, а для супруга — особенно.', src:'ат-Тирмизи 1956'},
+  {h:'Благодарите за мелочи', t:'Скажите «спасибо» за ужин, за работу, за терпение. Благодарность людям — часть благодарности Аллаху.', src:'Абу Дауд 4811'},
+  {h:'Прощайте первыми', t:'Лучший из двух поссорившихся — тот, кто первым поздоровается и пойдёт на примирение.', src:'аль-Бухари 6077, Муслим 2560'},
+  {h:'Не ищите недостатки', t:'Если не нравится одна черта — вспомните другие, которые нравятся.', src:'Муслим 1469'},
+  {h:'Не держите обиду', t:'Не уходите спать в ссоре. Прощение облегчает сердце и приносит награду от Аллаха.', src:'Сура ан-Нур, 24:22'},
+ ]},
+{id:'conflict', icon:'🕊', title:'Конфликт по Сунне', sub:'Что делать, когда ссоритесь',
+ intro:'Ссоры бывают в каждой семье — даже в доме Пророка ﷺ. Важно, как вы через них проходите.',
+ items:[
+  {h:'1. Остановитесь и скажите «Аузу биЛлях»', t:'Двое поссорились при Пророке ﷺ, и он сказал: «Я знаю слова, если он их скажет, уйдёт то, что он испытывает: "Аузу би-Лляхи мина-ш-шайтани-р-раджим" (Прибегаю к Аллаху от проклятого шайтана)».', src:'аль-Бухари 3282, Муслим 2610'},
+  {h:'2. Замолчите', t:'«Если кто-то из вас разгневался, пусть замолчит».', src:'Ахмад 2136'},
+  {h:'3. Смените положение', t:'«Если кто-то из вас разгневается стоя, пусть сядет. Если гнев пройдёт — хорошо, а если нет — пусть ляжет».', src:'Абу Дауд 4782'},
+  {h:'4. Сделайте омовение', t:'Многие учёные советуют при гневе совершить омовение — вода успокаивает. Можно также совершить два ракаата.', src:'Совет учёных'},
+  {h:'5. Возьмите паузу, но не уходите в молчание надолго', t:'Скажите: «Давай поговорим через час, когда успокоимся». Мусульманину не дозволено избегать брата больше трёх дней — тем более супруга.', src:'аль-Бухари 6077, Муслим 2560'},
+  {h:'6. Мягко найдите', t:'Когда Фатима и Али поссорились, и Али ушёл спать в мечеть, Пророк ﷺ пришёл, стряхнул с него пыль и ласково сказал: «Вставай, Абу Тураб!» — без упрёков.', src:'аль-Бухари 441'},
+  {h:'7. Говорите о проблеме, а не о человеке', t:'Обсуждайте конкретную ситуацию. Не вспоминайте старые обиды, не обзывайте, не сравнивайте с другими, не угрожайте разводом.', src:'«Не обзывайте друг друга прозвищами» — сура аль-Худжурат, 49:11'},
+  {h:'8. Не выносите ссору из дома', t:'Не жалуйтесь родственникам и друзьям на каждую размолвку — это раздувает конфликт. Если нужен посредник — пусть будет по одному мудрому человеку с каждой стороны.', src:'Сура ан-Ниса, 4:35'},
+  {h:'9. Никакого насилия', t:'Ни словесного, ни физического. Пророк ﷺ никогда не поднимал руку на женщину.', src:'Муслим 2328'},
+  {h:'10. Примиритесь и сделайте дуа', t:'«А примирение — лучше». После примирения сделайте вместе дуа за вашу семью.', src:'Сура ан-Ниса, 4:128'},
+  {h:'Во время беременности', t:'Мужу — особенно терпеливо: её реакции усиливают гормоны. Жене — по возможности говорить о чувствах прямо, а не копить. Обоим — откладывать серьёзные разговоры, если она устала или плохо себя чувствует.', src:'Совет'},
+ ]},
+{id:'dua', icon:'🤲', title:'Дуа за семью', sub:'Мольбы о семье, детях, лёгких родах',
+ intro:'Перевод и произношение. Делайте дуа своими словами тоже — Аллах слышит на любом языке.',
+ items:[
+  {h:'О супругах и детях', t:'«Господь наш! Даруй нам в наших супругах и потомстве отраду для глаз и сделай нас примером для богобоязненных».', tr:'Раббана хаб ляна мин азваджина ва зуррийятина куррата аюн, ваджальна лиль-муттакына имама.', src:'Сура аль-Фуркан, 25:74'},
+  {h:'О праведном потомстве', t:'«Господи! Даруй мне от Тебя благое потомство. Воистину, Ты внемлешь мольбе».', tr:'Рабби хаб ли мин ладунка зуррийятан таййибатан, иннака сами‘уд-ду‘а.', src:'Сура Али Имран, 3:38'},
+  {h:'О молитве в семье', t:'«Господи! Сделай меня и моё потомство совершающими молитву. Господь наш! Прими мою мольбу».', tr:'Рабби-дж‘альни мукыма-с-саляти ва мин зуррийяти, раббана ва такаббаль ду‘а.', src:'Сура Ибрахим, 14:40'},
+  {h:'Об облегчении (в трудности и при родах)', t:'«О Аллах, нет лёгкого, кроме того, что Ты сделал лёгким, а трудное Ты делаешь лёгким, если пожелаешь».', tr:'Аллахумма ля сахля илля ма джа‘альтаху сахлян, ва анта тадж‘алюль-хазна иза ши’та сахля.', src:'Ибн Хиббан 974'},
+  {h:'При тревоге', t:'«Нет божества, кроме Аллаха, Великого, Кроткого. Нет божества, кроме Аллаха, Господа великого Трона. Нет божества, кроме Аллаха, Господа небес, Господа земли и Господа благородного Трона».', tr:'Ля иляха илля-Ллаху-ль-‘Азыму-ль-Халим, ля иляха илля-Ллаху Раббу-ль-‘арши-ль-‘азым, ля иляха илля-Ллаху Раббу-с-самавати ва Раббу-ль-арды ва Раббу-ль-‘арши-ль-карим.', src:'аль-Бухари 6346, Муслим 2730'},
+  {h:'О милости', t:'«О Аллах, на Твою милость я надеюсь, не оставляй меня наедине с собой ни на миг и исправь все мои дела. Нет божества, кроме Тебя».', tr:'Аллахумма рахматака арджу, фаля такильни иля нафси тарфата ‘айн, ва аслих ли ша’ни кулляху, ля иляха илля Анта.', src:'Абу Дауд 5090'},
+  {h:'Защита для детей', t:'Пророк ﷺ просил защиты для внуков словами: «Прибегаю к совершенным словам Аллаха от всякого шайтана, ядовитой твари и от всякого дурного глаза».', tr:'У‘изукума би-калимати-Ллахи-т-таммати мин кулли шайтанин ва хаммах, ва мин кулли ‘айнин ламмах.', src:'аль-Бухари 3371'},
+  {h:'Пожелание супругам', t:'«Да благословит тебя Аллах, да ниспошлёт тебе благодать и соединит вас в благе».', tr:'Барака-Ллаху ляка, ва барака ‘аляйка, ва джама‘а байнакума фи хайр.', src:'Абу Дауд 2130, ат-Тирмизи 1091'},
+  {h:'Терпение', t:'«Господь наш! Излей на нас терпение и укрепи наши стопы».', tr:'Раббана африг ‘аляйна сабран ва саббит акдамана.', src:'Сура аль-Бакара, 2:250'},
+ ]},
+{id:'pregnancy', icon:'🤰', title:'Беременность и поклонение', sub:'По ханафитскому мазхабу',
+ intro:'Основные положения в общем виде. В конкретной ситуации уточняйте у имама.',
+ items:[
+  {h:'Пост в Рамадан', t:'Если беременная опасается за себя или за ребёнка, ей разрешено не поститься. По ханафитскому мазхабу она восполняет пропущенные дни позже (када), а искупление (фидья) с неё не требуется.', src:'Абу Дауд 2408; ханафитский фикх'},
+  {h:'Кровотечение во время беременности', t:'По ханафитскому мазхабу кровь у беременной не считается менструацией (хайд) — это истихада. Она совершает молитвы и пост, делая омовение для каждой молитвы. Но о любом кровотечении обязательно сообщите врачу!', src:'Ханафитский фикх'},
+  {h:'Молитва сидя', t:'Если трудно стоять или делать земной поклон — можно молиться сидя, а поклоны обозначать наклоном головы (земной ниже поясного).', src:'аль-Бухари 1117'},
+  {h:'Послеродовой период (нифас)', t:'По ханафитскому мазхабу максимальный срок нифаса — 40 дней. Если кровь прекратилась раньше, женщина совершает полное омовение и приступает к молитвам.', src:'Ханафитский фикх'},
+  {h:'Награда за трудности', t:'Любая усталость, боль и тревога, которые испытывает верующий, становятся искуплением грехов. Терпение будущей мамы — великое поклонение.', src:'аль-Бухари 5641, Муслим 2573'},
+  {h:'После рождения', t:'Сунной считается произнести азан в правое ухо новорождённого, сделать тахник (смазать нёбо разжёванным фиником), на седьмой день дать хорошее имя, сбрить волосы и раздать садака, принести акыку.', src:'Абу Дауд 5105, ат-Тирмизи 1514, аль-Бухари 5467'},
+ ]},
+];
+
+/* Идеи заботы */
+const CARE_IDEAS = {
+ toWife:[
+  'Приготовь ей чай или полезный перекус без просьбы','Сделай массаж стоп или спины 10 минут','Возьми на себя посуду сегодня вечером','Напиши ей тёплое сообщение посреди дня','Купи её любимые фрукты или финики','Скажи, за что ты её ценишь — конкретно','Погуляйте вместе 20 минут','Сделай за неё одно дело из её списка','Дай ей поспать подольше утром','Прочитай ей суру вслух перед сном','Сделайте вместе дуа за малыша','Подготовь ей тёплую ванну для ног','Спроси «Как ты себя чувствуешь?» и выслушай до конца','Убери в квартире без напоминаний','Сделай ей маленький подарок без повода','Отвези её на приём к врачу','Обними её просто так','Сделай ей комплимент при родных','Принеси воду и подушку, когда она отдыхает','Выключи телефон и проведи вечер только с ней','Купи ей цветы','Сделай фото её живота на память','Приготовь ужин сам','Скажи «спасибо» за то, что она носит вашего ребёнка','Разгрузи её от разговоров с назойливыми родственниками',
+ ],
+ toHusband:[
+  'Встреть его с улыбкой после работы','Скажи, за что ты им гордишься','Приготовь его любимое блюдо, когда есть силы','Напиши ему благодарное сообщение','Поблагодари за помощь по дому','Сделайте вместе дуа','Спроси, как прошёл его день, и послушай','Дай ему время отдохнуть после работы','Расскажи ему о шевелениях малыша','Попроси его положить руку на живот','Похвали его при родных','Сделай ему чай','Скажи прямо, чем он может помочь — ему так легче','Вспомните вместе, как познакомились','Запиши для него короткое голосовое с тёплыми словами','Сделай дуа за него в его отсутствие','Предложи погулять вместе','Улыбнись ему — это садака',
+ ],
+};
+
+/* Питание при беременности */
+const NUTRITION = [
+ {id:'basics', icon:'🥗', title:'Основы', items:[
+  {h:'Не «за двоих», а «для двоих»', t:'В первом триместре дополнительные калории почти не нужны. Во втором — примерно +300 ккал в день (тарелка каши с фруктом), в третьем — около +450. Важнее качество еды, чем количество.'},
+  {h:'Тарелка на каждый день', t:'Половина — овощи и фрукты, четверть — белок (мясо, птица, рыба, яйца, бобовые, творог), четверть — сложные углеводы (гречка, рис, овсянка, цельнозерновой хлеб). Плюс немного полезных жиров (оливковое масло, орехи).'},
+  {h:'Часто и понемногу', t:'5–6 небольших приёмов пищи лучше 2–3 больших: меньше тошноты, изжоги и скачков сахара.'},
+  {h:'Вода', t:'Около 1,5–2 литров жидкости в день, если врач не сказал иначе. Лучше вода, некрепкий чай, компоты без сахара.'},
+  {h:'Витамины', t:'Обычно назначают фолиевую кислоту (особенно в первом триместре), часто — йод, витамин D, железо по анализам. Принимайте только то, что назначил врач.'},
+ ]},
+ {id:'good', icon:'✅', title:'Полезно', items:[
+  {h:'Белок', t:'Говядина, курица, индейка (хорошо прожаренные), яйца (полностью сваренные), творог, кефир, йогурт, чечевица, нут, фасоль.'},
+  {h:'Железо', t:'Говядина, печень (умеренно, не чаще раза в неделю из-за витамина А), гречка, чечевица, шпинат. Ешьте с источниками витамина C (цитрусовые, перец, киви) — так железо лучше усваивается.'},
+  {h:'Кальций', t:'Молоко, кефир, творог, твёрдые сыры (пастеризованные), кунжут, миндаль.'},
+  {h:'Омега-3', t:'Рыба с низким содержанием ртути 1–2 раза в неделю: лосось, скумбрия, сардины, сельдь. Грецкие орехи, льняное масло.'},
+  {h:'Клетчатка', t:'Овощи, фрукты, каши, чернослив, курага — помогают при запорах.'},
+  {h:'Финики', t:'Сунна и польза: источник энергии, калия и клетчатки. Некоторые исследования связывают употребление фиников в последние недели с более лёгким течением родов. При диабете беременных — согласуйте количество с врачом.'},
+ ]},
+ {id:'avoid', icon:'⛔', title:'Чего избегать', items:[
+  {h:'Сырое и недоваренное', t:'Сырое мясо и фарш, кровянистые стейки, сырые или всмятку яйца, сырая рыба (суши), недоваренные морепродукты — риск инфекций.'},
+  {h:'Непастеризованное', t:'Сырое молоко, домашние сыры из непастеризованного молока, мягкие сыры с плесенью (бри, камамбер) — риск листериоза.'},
+  {h:'Рыба с большим количеством ртути', t:'Акула, рыба-меч, королевская макрель, крупный тунец (консервированный лёгкий тунец — умеренно).'},
+  {h:'Кофеин', t:'Не больше 200 мг в день — это примерно 1 чашка кофе или 2–3 чашки чая. Энергетики — нельзя.'},
+  {h:'Плохо вымытое', t:'Тщательно мойте овощи, фрукты и зелень. Отдельная доска для сырого мяса.'},
+  {h:'Травы и добавки', t:'Травяные чаи и БАДы — только после согласования с врачом: многие травы при беременности противопоказаны.'},
+  {h:'Сладкое и фастфуд', t:'Не запрещено, но немного — лишний сахар повышает риск диабета беременных и лишнего веса.'},
+ ]},
+ {id:'tri', icon:'🗓️', title:'По триместрам', items:[
+  {h:'1 триместр (1–13 нед.)', t:'Главное — фолиевая кислота и справиться с тошнотой. Ешьте то, что «заходит», понемногу. Не переживайте, если рацион неидеален — малышу пока нужно немного.'},
+  {h:'2 триместр (14–27 нед.)', t:'Аппетит возвращается: добавьте белок, кальций, железо. Следите за весом — без резких скачков. Сладкое ограничьте перед глюкозотестом и вообще.'},
+  {h:'3 триместр (28–40 нед.)', t:'Малыш быстро набирает вес. Небольшие порции из-за изжоги и тесноты в животе. Меньше соли при отёках (по рекомендации врача). Финики в последние недели.'},
+ ]},
+ {id:'help', icon:'💡', title:'При недомоганиях', items:[
+  {h:'Тошнота', t:'Сухарик или крекер утром до того, как встать. Имбирь (чай, имбирное печенье), лимон, холодные блюда (меньше запаха). Не допускайте пустого желудка. Пейте между едой, а не во время.'},
+  {h:'Изжога', t:'Маленькие порции, не ложиться 2 часа после еды, меньше жирного, острого, кислого, кофе. Спать с приподнятым изголовьем. Помогает стакан молока или горсть миндаля.'},
+  {h:'Запоры', t:'Больше воды, овощей, чернослива, кураги, каш. Ежедневная ходьба. Железо может усиливать запоры — скажите врачу.'},
+  {h:'Отёки', t:'Не ограничивайте воду самостоятельно. Меньше солёного и копчёного, поднимайте ноги, больше двигайтесь. Внезапные сильные отёки лица и рук — срочно к врачу.'},
+  {h:'Анемия', t:'Мясо, гречка, бобовые + витамин C. Чай и кофе пейте отдельно от еды — они мешают усвоению железа. Препараты железа — по назначению врача.'},
+ ]},
+];
+
+/* Ежедневный опрос */
+const CHECKIN = {
+ moods:[['😢','Очень плохо'],['😕','Так себе'],['😐','Нормально'],['🙂','Хорошо'],['😊','Отлично']],
+ energy:[['🪫','Нет сил'],['🔋','Мало'],['⚡','Нормально'],['🚀','Много']],
+ needs:['Обнять меня','Выслушать','Тишина и отдых','Помощь по дому','Время вдвоём','Прогулка','Вкусная еда','Слова поддержки','Помолиться вместе','Пространство для себя','Поговорить о важном','Ничего, всё хорошо'],
+ feelings:['Спокойствие','Радость','Усталость','Тревога','Раздражение','Грусть','Нежность','Благодарность','Стресс на работе','Плохое самочувствие'],
+};
+
+'use strict';
+/* ============ Облако (Supabase). Заполняется после создания проекта ============ */
+const SUPABASE_URL = 'https://mciiejmpcovsunvputqn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_oy2KBU395WxuTETjW7bo3A_xF-XASiY';
+
+/* ============ Утилиты ============ */
+const DAY = 864e5;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl = s => esc(s).replace(/\n/g, '<br>');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const z2 = n => String(n).padStart(2, '0');
+const toISO = d => `${d.getFullYear()}-${z2(d.getMonth() + 1)}-${z2(d.getDate())}`;
+const parseISO = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const todayStr = () => toISO(new Date());
+const dayNum = () => Math.round(parseISO(todayStr()).getTime() / DAY);
+const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const WDAYS = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+function fmtDate(s, withWeekday) {
+  if (!s) return '';
+  const d = parseISO(s), y = new Date().getFullYear();
+  let t = `${d.getDate()} ${MONTHS[d.getMonth()]}` + (d.getFullYear() !== y ? ` ${d.getFullYear()}` : '');
+  if (withWeekday) t = `${WDAYS[d.getDay()]}, ${t}`;
+  return t;
+}
+function relDay(s) {
+  const diff = Math.round((parseISO(s) - parseISO(todayStr())) / DAY);
+  if (diff === 0) return 'сегодня';
+  if (diff === 1) return 'завтра';
+  if (diff === -1) return 'вчера';
+  if (diff > 1 && diff < 7) return `через ${diff} ${plural(diff, 'день', 'дня', 'дней')}`;
+  return fmtDate(s);
+}
+function plural(n, a, b, c) { n = Math.abs(n); const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return a; if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return b; return c; }
+const fmtNum = n => Number(n).toLocaleString('ru-RU');
+
+/* ============ Хранилище (IndexedDB) ============ */
+const idb = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('semya', 1);
+      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('items', { keyPath: 'id' }); d.createObjectStore('kv'); };
+      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  tx(store, mode, fn) {
+    if (!this.db) return Promise.resolve();
+    return new Promise((res, rej) => {
+      const t = this.db.transaction(store, mode); const req = fn(t.objectStore(store));
+      t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error);
+    });
+  },
+  all() { return this.tx('items', 'readonly', s => s.getAll()); },
+  put(it) { return this.tx('items', 'readwrite', s => s.put(it)); },
+  clear() { return this.tx('items', 'readwrite', s => s.clear()); },
+  get(k) { return this.tx('kv', 'readonly', s => s.get(k)); },
+  set(k, v) { return this.tx('kv', 'readwrite', s => s.put(v, k)); },
+};
+
+let items = new Map();
+let L = { role: null, name: '', session: null, family: null, cursor: '', lastSync: 0, sbUrl: '', sbKey: '', notified: {} };
+const saveL = () => idb.set('local', L).catch(() => {});
+
+const list = col => [...items.values()].filter(i => i.col === col && !i.deleted);
+const getItem = id => { const i = items.get(id); return i && !i.deleted ? i : null; };
+function put(col, data, id) {
+  id = id || uid();
+  const prev = items.get(id);
+  const d = { ...data };
+  d._created = prev && prev.data && prev.data._created || d._created || Date.now();
+  d._by = prev && prev.data && prev.data._by || d._by || L.role;
+  const it = { id, col, data: d, updated_at: Math.max(Date.now(), (prev ? prev.updated_at : 0) + 1), deleted: false, dirty: 1 };
+  items.set(id, it); idb.put(it); Sync.schedule();
+  return it;
+}
+function del(id) {
+  const prev = items.get(id); if (!prev) return;
+  const it = { ...prev, data: null, deleted: true, updated_at: Math.max(Date.now(), prev.updated_at + 1), dirty: 1 };
+  items.set(id, it); idb.put(it); Sync.schedule();
+}
+
+/* ============ Роли ============ */
+const ROLE = { husband: { n: 'Муж', ic: '🧔🏻' }, wife: { n: 'Жена', ic: '🧕🏻' } };
+const other = () => L.role === 'husband' ? 'wife' : 'husband';
+const isH = () => L.role === 'husband';
+const g = (m, f) => isH() ? m : f;          // род для текущего пользователя
+const pg = (m, f) => isH() ? f : m;         // род для партнёра
+const nameOf = role => { const p = getItem('profile_' + role); return (p && p.data.name) || (role === L.role && L.name) || ROLE[role].n; };
+const myName = () => L.name || nameOf(L.role);
+const partnerName = () => nameOf(other());
+
+/* ============ Срок беременности ============ */
+function preg() {
+  const s = getItem('preg');
+  if (!s || !s.data.lmp) return null;
+  const lmp = parseISO(s.data.lmp), t = parseISO(todayStr());
+  const days = Math.round((t - lmp) / DAY);
+  if (days < 0) return null;
+  const w = Math.floor(days / 7), d = days % 7;
+  const cur = Math.min(40, Math.max(1, w + 1));
+  const due = new Date(lmp.getTime() + 280 * DAY);
+  return { days, w, d, cur, due: toISO(due), left: Math.round((due - t) / DAY), tri: cur <= 13 ? 1 : cur <= 27 ? 2 : 3, pct: Math.min(100, days / 280 * 100) };
+}
+const termText = p => `${p.w} ${plural(p.w, 'неделя', 'недели', 'недель')}${p.d ? ` ${p.d} ${plural(p.d, 'день', 'дня', 'дней')}` : ''}`;
+
+/* ============ Интерфейс: шторка, уведомления, фото ============ */
+let ctx = null, sheetPhotos = [];
+function openSheet(html) {
+  closeSheet(true);
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`;
+  bg.addEventListener('click', e => { if (e.target === bg) closeSheet(); });
+  document.body.appendChild(bg);
+  document.body.classList.add('noscroll');
+  return bg.querySelector('.sheet');
+}
+function closeSheet(keepCtx) {
+  $$('.sheet-bg').forEach(n => n.remove());
+  document.body.classList.remove('noscroll');
+  if (!keepCtx) ctx = null;
+  if (pendingRender) render();
+}
+let toastT;
+function toast(msg, ms = 2200) {
+  $$('.toast').forEach(n => n.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), ms);
+}
+function viewPhoto(src) {
+  const v = document.createElement('div'); v.className = 'viewer';
+  v.innerHTML = `<img src="${src}" alt=""><button aria-label="Закрыть">✕</button>`;
+  v.addEventListener('click', () => v.remove());
+  document.body.appendChild(v);
+}
+function resizeImage(file, max = 1280, q = 0.78) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      let w = img.naturalWidth, h = img.naturalHeight; const k = Math.min(1, max / Math.max(w, h));
+      w = Math.round(w * k); h = Math.round(h * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Не удалось открыть фото')); };
+    img.src = url;
+  });
+}
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+/* ============ Универсальные формы ============ */
+function photosHtml() {
+  return sheetPhotos.map((src, i) => `<div class="ph"><img src="${src}" data-act="viewPhoto" alt=""><button class="x" data-act="rmPhoto" data-i="${i}" aria-label="Убрать">✕</button></div>`).join('')
+    + `<label class="addph" aria-label="Добавить фото">＋<input type="file" accept="image/*" multiple data-change="addPhotos" hidden></label>`;
+}
+function field(f, val) {
+  const [key, label, type, opts] = f, id = 'f_' + key;
+  switch (type) {
+    case 'textarea': return `<label class="f" for="${id}">${label}</label><textarea id="${id}">${esc(val)}</textarea>`;
+    case 'photos': sheetPhotos = [...(val || [])]; return `<label class="f">${label}</label><div class="photos" id="photosBox">${photosHtml()}</div>`;
+    case 'chips': return `<label class="f">${label}</label><div class="chips" data-multi="${key}">${opts.map(o => `<button type="button" class="chip ${(val || []).includes(o) ? 'on' : ''}" data-act="chip" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    case 'pick': return `<label class="f">${label}</label><div class="chips big" data-single="${key}">${opts.map(o => `<button type="button" class="chip ${val === o ? 'on' : ''}" data-act="chip" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+    case 'number': return `<label class="f" for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(val)}">`;
+    default: return `<label class="f" for="${id}">${label}</label><input id="${id}" type="${type || 'text'}" value="${esc(val)}" ${type === 'text' || !type ? 'autocomplete="off"' : ''}>`;
+  }
+}
+function readFields(fields) {
+  const d = {};
+  for (const [key, , type] of fields) {
+    if (type === 'photos') d[key] = sheetPhotos.slice();
+    else if (type === 'chips') d[key] = $$(`[data-multi="${key}"] .chip.on`).map(b => b.dataset.v);
+    else if (type === 'pick') { const b = $(`[data-single="${key}"] .chip.on`); d[key] = b ? b.dataset.v : ''; }
+    else { const el = $('#f_' + key); const v = el ? el.value.trim() : ''; d[key] = type === 'number' ? (v === '' ? '' : Number(v.replace(',', '.'))) : v; }
+  }
+  return d;
+}
+/* editor({col, id, title, fields, defaults, base, validate, fixedId}) */
+function editor(o) {
+  const it = o.id && getItem(o.id);
+  const data = it ? it.data : (o.defaults || {});
+  ctx = { ...o, kind: 'entity' };
+  openSheet(`<h2>${o.title}</h2>${o.fields.map(f => field(f, data[f[0]])).join('')}${o.extra || ''}
+    <div class="btns"><button class="btn" data-act="saveEntity">Сохранить</button>
+    ${it && !o.noDelete ? `<button class="btn danger" data-act="deleteEntity">Удалить</button>` : ''}</div>`);
+}
+
+/* ============ Определения сущностей ============ */
+const SYMPTOMS = ['Тошнота','Рвота','Усталость','Сонливость','Головная боль','Головокружение','Изжога','Запор','Боль в спине','Тянет живот','Отёки','Бессонница','Судороги','Грудь болит','Частый туалет','Перепады настроения','Шевеления ❤️'];
+const MOODS = CHECKIN.moods.map(([e, l]) => `${e} ${l}`);
+const DT = {
+  visit: { ic: '👩‍⚕️', n: 'Визит к врачу', many: 'Визиты к врачу', fields: [['date','Дата','date'],['doctor','Врач / клиника','text'],['said','Что сказал врач','textarea'],['weight','Вес, кг','number'],['bp','Давление','text'],['next','Следующий визит','date'],['photos','Фото (направления, заключения)','photos']] },
+  uzi:   { ic: '🩻', n: 'УЗИ', many: 'УЗИ и фото', fields: [['date','Дата','date'],['term','Срок по УЗИ (например, 6 нед. 5 дн.)','text'],['hr','ЧСС малыша, уд/мин','number'],['size','Размеры (КТР и др.)','text'],['note','Заключение и заметки','textarea'],['photos','Фото УЗИ','photos']] },
+  hcg:   { ic: '🧪', n: 'ХГЧ', many: 'ХГЧ', fields: [['date','Дата сдачи','date'],['value','ХГЧ, мМЕ/мл','number'],['lab','Лаборатория','text']] },
+  test:  { ic: '🩸', n: 'Анализ', many: 'Анализы', fields: [['date','Дата','date'],['name','Название анализа','text'],['result','Результат','textarea'],['photos','Фото бланка','photos']] },
+  feel:  { ic: '💗', n: 'Самочувствие', many: 'Самочувствие', fields: [['date','Дата','date'],['mood','Настроение','pick',MOODS],['symptoms','Симптомы','chips',SYMPTOMS],['text','Заметка','textarea']] },
+};
+const REM_FIELDS = [['title','Что напомнить','text'],['date','Дата','date'],['time','Время','time'],['who','Для кого','pick',['Для обоих','Для мужа','Для жены']],['note','Комментарий','textarea']];
+const NOTE_FIELDS = [['title','Заголовок','text'],['text','Текст','textarea']];
+const LOVE_CATS = ['Еда','Сладкое','Напитки','Цветы','Подарки','Занятия','Места','Слова','Не любит','Другое'];
+const LOVE_FIELDS = [['text','Что любит','text'],['cat','Категория','pick',LOVE_CATS]];
+const GOAL_FIELDS = [['text','Текст','textarea'],['kind','Тип','pick',['Дуа','Цель']]];
+const CARE_FIELDS = [['text','Дело заботы','text'],['for','Для кого','pick',['Для жены','Для мужа']]];
+const BAG_FIELDS = [['text','Вещь','text'],['group','Раздел','pick',Object.keys(BAG_DEFAULT)]];
+const ciFields = () => [
+  ['mood','Как твоё настроение?','pick',MOODS],
+  ['energy','Сколько сил?','pick',CHECKIN.energy.map(([e, l]) => `${e} ${l}`)],
+  ['feelings','Что ты сейчас чувствуешь?','chips',CHECKIN.feelings],
+  ['needs',`Что тебе сегодня нужно от ${isH() ? 'жены' : 'мужа'}?`,'chips',CHECKIN.needs],
+  ['worry','Что беспокоит? (необязательно)','textarea'],
+  ['thanks',`За что ты ${g('благодарен', 'благодарна')} ${isH() ? 'жене' : 'мужу'} сегодня?`,'textarea'],
+];
+
+/* ============ Компоненты ============ */
+const hdr = (title, back, right = '') => `<div class="top">${back ? `<button class="back" data-go="${back}" aria-label="Назад">‹</button>` : ''}<h1>${title}</h1>${right}</div>`;
+const tile = (go, ic, t, s = '') => `<button class="tile" data-go="${go}"><span class="ic">${ic}</span><span><b>${t}</b>${s ? `<br><span class="sub">${s}</span>` : ''}</span></button>`;
+const tips = arr => `<ul class="tips">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+const empty = (ic, t) => `<div class="empty"><div class="ic">${ic}</div>${t}</div>`;
+const checkBtn = (it) => `<button class="check ${it.data.done ? 'on' : ''}" data-act="toggleDone" data-id="${it.id}" aria-label="Отметить">${it.data.done ? '✓' : ''}</button>`;
+const byAuthor = d => d && d._by ? `${ROLE[d._by] ? ROLE[d._by].ic : ''} ${esc(nameOf(d._by))}` : '';
+
+function heroCard(p, go = true) {
+  const W = WEEKS[p.cur - 1];
+  return `<div class="card hero ${go ? 'tap' : ''}" ${go ? `data-go="preg/week/${p.cur}"` : ''}>
+    <div class="row between"><div><div class="label">Срок беременности</div><div class="big">${termText(p)}</div>
+    <div>идёт ${p.cur}-я неделя · ${p.tri}-й триместр</div></div><div class="fruit">${W.emoji}</div></div>
+    <div class="progress"><i style="width:${p.pct.toFixed(1)}%"></i></div>
+    <div class="row between small"><span>${W.fruit !== '—' ? `Малыш размером с ${W.fruit}` : 'Подготовка к зачатию'}</span>
+    <span>${p.left > 0 ? `до родов ~${p.left} ${plural(p.left, 'день', 'дня', 'дней')}` : 'ПДР наступила'}</span></div></div>`;
+}
+function setupPregCard() {
+  return `<div class="card soft"><h3>🤰 Укажите срок беременности</h3><p class="sub">Приложение будет само показывать текущую неделю, советы и план обследований.</p>
+    <button class="btn sm" data-act="pregSetup">Указать срок</button></div>`;
+}
+function syncBadge() {
+  if (!Sync.ready()) return '';
+  const st = Sync.state;
+  const txt = st === 'busy' ? 'синхронизация…' : st === 'err' ? 'нет связи с облаком' : L.lastSync ? 'синхронизировано' : 'облако подключено';
+  return `<div class="syncdot ${st === 'busy' ? 'busy' : st === 'err' ? 'err' : 'ok'}"><i></i>${txt}</div>`;
+}
+
+/* ============ Экраны ============ */
+const V = {};
+
+V.home = () => {
+  const p = preg();
+  const h = new Date().getHours();
+  const greet = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 17 ? 'Добрый день' : h < 23 ? 'Добрый вечер' : 'Доброй ночи';
+  let s = `<div class="hello"><div class="sub">${greet} · ${fmtDate(todayStr(), true)}</div><h1>Ассаляму алейкум, ${esc(myName())}!</h1>${syncBadge()}</div>`;
+  if (Sync.configured() && !Sync.linked()) s += `<div class="card rose tap" data-go="settings/sync"><div class="row"><div style="font-size:38px">💞</div><div class="grow"><h3 style="margin:0 0 4px">Подключите ${isH() ? 'жену' : 'мужа'}</h3><p class="sub small" style="margin:0">Создайте код семьи и отправьте ${isH() ? 'ей' : 'ему'} — и вы будете видеть ответы и записи друг друга.</p></div><span style="font-size:22px;color:var(--muted)">›</span></div></div>`;
+  s += remindersDue();
+  s += checkinHome();
+  if (p) {
+    s += heroCard(p);
+    const W = WEEKS[p.cur - 1];
+    if (isH()) {
+      s += `<div class="card sage tap" data-go="preg/week/${p.cur}"><h3>💚 Как поддержать её на этой неделе</h3>${tips(W.husband.slice(0, 3))}</div>`;
+      s += `<div class="card dont tap" data-go="preg/week/${p.cur}"><h3>🚫 Что НЕ говорить и не делать</h3>${tips(W.dont)}</div>`;
+    } else {
+      s += `<div class="card tap" data-go="preg/week/${p.cur}"><h3>🌸 Что сейчас происходит</h3><p>${esc(W.body)}</p></div>`;
+      s += `<div class="card sage tap" data-go="preg/week/${p.cur}"><h3>💚 Забота о себе</h3>${tips(W.wife)}</div>`;
+    }
+  } else s += setupPregCard();
+  s += nextVisitCard();
+  const ideas = isH() ? CARE_IDEAS.toWife : CARE_IDEAS.toHusband;
+  const idea = ideas[dayNum() % ideas.length];
+  s += `<div class="card rose"><h3>💝 Идея заботы на сегодня</h3><p>${esc(idea)}</p>
+    <button class="btn sm ghost" data-act="ideaToList" data-t="${esc(idea)}">Добавить в чек-лист</button></div>`;
+  const all = ISLAM.filter(x => x.id === 'ayat' || x.id === 'hadith').flatMap(x => x.items);
+  const q = all[(dayNum() * 7) % all.length];
+  s += `<div class="card gold tap" data-go="islam"><h3>🌙 Напоминание дня</h3><div class="quote">${esc(q.t)}</div><div class="src">${esc(q.src)}</div></div>`;
+  s += `<div class="grid">${tile('preg/diary/all', '📔', 'Дневник')}${tile('preg/hcg', '🧪', 'ХГЧ')}${tile('us/reminders', '⏰', 'Напоминания')}${tile('us/notes', '🗒️', 'Заметки')}${tile('preg/food', '🥗', 'Питание')}${tile('islam/dua', '🤲', 'Дуа')}</div>`;
+  return s;
+};
+
+function nextVisitCard() {
+  const t = todayStr();
+  const cands = [];
+  list('diary').forEach(i => {
+    if (i.data.type === 'visit' && i.data.next && i.data.next >= t) cands.push({ date: i.data.next, title: 'Следующий визит к врачу', sub: i.data.doctor });
+    if (i.data.date && i.data.date > t) cands.push({ date: i.data.date, title: DT[i.data.type] ? DT[i.data.type].n : 'Запись', sub: i.data.doctor || i.data.name || '' });
+  });
+  if (!cands.length) return '';
+  cands.sort((a, b) => a.date.localeCompare(b.date));
+  const c = cands[0];
+  return `<div class="card sky tap" data-go="preg/diary/visit"><h3>📅 ${esc(c.title)}</h3><p><b>${relDay(c.date)}</b>${relDay(c.date) !== fmtDate(c.date) ? ` · ${fmtDate(c.date)}` : ''}${c.sub ? ` · ${esc(c.sub)}` : ''}</p></div>`;
+}
+
+/* ---------- Ежедневный опрос ---------- */
+const ciId = (date, role) => `ci_${date}_${role}`;
+function ciSummary(d, full) {
+  if (!d) return '';
+  const face = (d.mood || '').split(' ')[0] || '🙂';
+  let s = `<div class="ci"><div class="face">${face}</div><div class="grow">`;
+  s += `<div><b>${esc((d.mood || '').split(' ').slice(1).join(' ') || '—')}</b>${d.energy ? ` · ${esc(d.energy)}` : ''}</div>`;
+  if (d.feelings && d.feelings.length) s += `<div class="sub">Чувствует: ${esc(d.feelings.join(', '))}</div>`;
+  if (d.needs && d.needs.length) s += `<div class="mt small"><b>Нужно:</b></div><div class="chips">${d.needs.map(n => `<span class="chip static sage">${esc(n)}</span>`).join('')}</div>`;
+  if (full || d.worry) { if (d.worry) s += `<div class="small"><b>Беспокоит:</b> ${nl(d.worry)}</div>`; }
+  if (d.thanks) s += `<div class="small mt"><b>Благодарность:</b> ${nl(d.thanks)}</div>`;
+  return s + '</div></div>';
+}
+function checkinHome() {
+  const t = todayStr(), mine = getItem(ciId(t, L.role)), theirs = getItem(ciId(t, other()));
+  const pn = esc(partnerName());
+  let s = '';
+  if (theirs) s += `<div class="card sage"><h3>${ROLE[other()].ic} ${pn} сегодня</h3>${ciSummary(theirs.data)}</div>`;
+  if (!mine) {
+    s += `<div class="card rose"><h3>📝 Как ты сегодня?</h3><p class="sub">Ответь на несколько вопросов — ${pn} ${Sync.linked() ? 'увидит' : 'сможет увидеть'}, в каком ты состоянии и что тебе нужно.</p>
+      <button class="btn" data-act="checkin">Ответить · 1 минута</button></div>`;
+  } else {
+    s += `<div class="card tap" data-act="checkin"><div class="row between"><h3 style="margin:0">✅ Ты ${g('ответил', 'ответила')} на опрос</h3><span class="link">Изменить</span></div>
+      ${!theirs ? `<p class="sub" style="margin:8px 0 0">${pn} ещё не ${pg('ответил', 'ответила')}${Sync.linked() ? '' : ' (свяжите телефоны в Настройках, чтобы видеть ответы друг друга)'}.</p>` : ''}</div>`;
+  }
+  return s;
+}
+
+/* ---------- Напоминания ---------- */
+function remAt(d) { return new Date(`${d.date || todayStr()}T${d.time || '09:00'}`); }
+function remindersForMe() {
+  return list('reminder').filter(r => !r.data.who || r.data.who === 'Для обоих' || (r.data.who === 'Для мужа') === isH());
+}
+function remindersDue() {
+  const t = todayStr();
+  const due = remindersForMe().filter(r => !r.data.done && (r.data.date || t) <= t).sort((a, b) => remAt(a.data) - remAt(b.data));
+  if (!due.length) return '';
+  return `<div class="card gold"><h3>⏰ Напоминания на сегодня</h3>${due.map(r => `<div class="li">${checkBtn(r)}<div class="body" data-act="editRem" data-id="${r.id}">${esc(r.data.title)}<div class="meta">${(r.data.date || t) < t ? 'просрочено · ' + fmtDate(r.data.date) : (r.data.time || '')}</div></div></div>`).join('')}</div>`;
+}
+
+/* ---------- Беременность ---------- */
+V.preg = (sub, arg) => {
+  if (sub === 'week') return weekView(arg === 'cur' ? (preg() || { cur: 1 }).cur : Number(arg) || 1);
+  if (sub === 'weeks') return weeksView();
+  if (sub === 'diary') return diaryView(arg || 'all');
+  if (sub === 'hcg') return hcgView();
+  if (sub === 'bag') return bagView();
+  if (sub === 'plan') return planView();
+  if (sub === 'alarm') return alarmView();
+  if (sub === 'food') return foodView(arg);
+  const p = preg();
+  let s = hdr('Беременность', '', `<button class="iconbtn" data-act="pregSetup" aria-label="Изменить срок">✎</button>`);
+  s += p ? heroCard(p) : setupPregCard();
+  if (p) {
+    const W = WEEKS[p.cur - 1];
+    s += `<div class="stat"><div><b>${fmtDate(p.due)}</b><span>дата родов (ПДР)</span></div><div><b>${W.len || '—'}</b><span>рост малыша</span></div><div><b>${W.wt || '—'}</b><span>вес малыша</span></div></div><div style="height:14px"></div>`;
+  }
+  s += `<div class="grid">
+    ${tile('preg/week/cur', '📅', 'Эта неделя', 'тело, эмоции, советы')}
+    ${tile('preg/weeks', '🗓️', 'Все недели', 'с 1 по 40')}
+    ${tile('preg/diary/all', '📔', 'Дневник', 'всё в одном месте')}
+    ${tile('preg/diary/uzi', '🩻', 'УЗИ и фото')}
+    ${tile('preg/diary/visit', '👩‍⚕️', 'Визиты к врачу')}
+    ${tile('preg/hcg', '🧪', 'ХГЧ', 'рост и нормы')}
+    ${tile('preg/diary/test', '🩸', 'Анализы')}
+    ${tile('preg/diary/feel', '💗', 'Самочувствие')}
+    ${tile('preg/food', '🥗', 'Питание')}
+    ${tile('preg/plan', '📋', 'Обследования', 'что и когда')}
+    ${tile('preg/bag', '👜', 'Сумка в роддом')}
+    ${tile('preg/alarm', '🚨', 'Срочно к врачу', 'тревожные признаки')}
+  </div>`;
+  return s;
+};
+
+function weekView(n) {
+  n = Math.min(40, Math.max(1, n));
+  const W = WEEKS[n - 1], p = preg();
+  const isCur = p && p.cur === n;
+  let s = hdr(`${n}-я неделя`, 'preg', isCur ? `<span class="badge">сейчас</span>` : '');
+  s += `<div class="card"><div class="row"><div style="font-size:54px;line-height:1">${W.emoji}</div><div class="grow">
+    <div class="sub">${n <= 13 ? '1' : n <= 27 ? '2' : '3'}-й триместр</div>
+    <h3 style="margin:2px 0">${W.fruit !== '—' ? `Малыш размером с ${esc(W.fruit)}` : 'Подготовка к зачатию'}</h3>
+    ${W.len || W.wt ? `<div class="sub">${[W.len, W.wt].filter(Boolean).join(' · ')}</div>` : ''}</div></div></div>`;
+  const sec = {
+    baby: `<div class="card"><h3>👶 Малыш</h3><p>${esc(W.baby)}</p></div>`,
+    body: `<div class="card"><h3>🌸 Тело ${isH() ? 'жены' : ''}</h3><p>${esc(W.body)}</p></div>`,
+    emo: `<div class="card"><h3>💭 Эмоции</h3><p>${esc(W.emo)}</p></div>`,
+    husband: `<div class="card sage"><h3>💚 ${isH() ? 'Как вести себя на этой неделе' : 'Чем может помочь муж'}</h3>${tips(W.husband)}</div>`,
+    dont: `<div class="card dont"><h3>🚫 Что НЕ говорить и не делать</h3>${tips(W.dont)}</div>`,
+    wife: `<div class="card rose"><h3>🌷 ${isH() ? 'Что важно для неё' : 'Забота о себе'}</h3>${tips(W.wife)}</div>`,
+  };
+  const order = isH() ? ['husband', 'dont', 'body', 'emo', 'baby', 'wife'] : ['baby', 'body', 'emo', 'wife', 'husband', 'dont'];
+  s += order.map(k => sec[k]).join('');
+  s += `<div class="weeknav">${n > 1 ? `<button class="btn light" data-go="preg/week/${n - 1}">‹ ${n - 1}-я</button>` : ''}${n < 40 ? `<button class="btn light" data-go="preg/week/${n + 1}">${n + 1}-я ›</button>` : ''}</div>`;
+  s += `<p class="sub center mt small">Советы общие. О своём самочувствии всегда говорите с врачом.</p>`;
+  return s;
+}
+
+function weeksView() {
+  const p = preg(), cur = p ? p.cur : 0;
+  const grp = (t, a, b) => `<h2>${t}</h2><div class="weeks">${Array.from({ length: b - a + 1 }, (_, i) => a + i).map(n => `<button class="${n === cur ? 'cur' : n < cur ? 'past' : ''}" data-go="preg/week/${n}">${n}<small>${WEEKS[n - 1].emoji}</small></button>`).join('')}</div>`;
+  return hdr('Все недели', 'preg') + grp('1-й триместр', 1, 13) + grp('2-й триместр', 14, 27) + grp('3-й триместр', 28, 40);
+}
+
+function entrySummary(d) {
+  const kv = (k, v) => v || v === 0 ? `<div class="kv"><b>${k}:</b> ${nl(v)}</div>` : '';
+  switch (d.type) {
+    case 'visit': return kv('Врач', d.doctor) + kv('Сказал', d.said) + kv('Вес', d.weight ? d.weight + ' кг' : '') + kv('Давление', d.bp) + kv('Следующий визит', d.next ? fmtDate(d.next) : '');
+    case 'uzi': return kv('Срок по УЗИ', d.term) + kv('ЧСС', d.hr ? d.hr + ' уд/мин' : '') + kv('Размеры', d.size) + kv('Заметки', d.note);
+    case 'hcg': return `<div class="kv" style="font-size:20px"><b>${fmtNum(d.value)}</b> мМЕ/мл</div>` + kv('Лаборатория', d.lab);
+    case 'test': return kv('Анализ', d.name) + kv('Результат', d.result);
+    case 'feel': return (d.mood ? `<div class="kv">${esc(d.mood)}</div>` : '') + (d.symptoms && d.symptoms.length ? `<div class="chips">${d.symptoms.map(x => `<span class="chip static">${esc(x)}</span>`).join('')}</div>` : '') + (d.text ? `<div class="kv">${nl(d.text)}</div>` : '');
+  }
+  return '';
+}
+function diaryView(type) {
+  const t = DT[type];
+  let s = hdr(t ? t.many : 'Дневник', type === 'all' ? 'preg' : 'preg', `<button class="iconbtn" data-act="addDiary" data-type="${type}" aria-label="Добавить">＋</button>`);
+  s += `<div class="chips scroll">${[['all', '📔 Все'], ...Object.entries(DT).map(([k, v]) => [k, `${v.ic} ${v.n}`])].map(([k, l]) => `<button class="chip ${k === type ? 'on' : ''}" data-go="preg/diary/${k}">${l}</button>`).join('')}</div>`;
+  const arr = list('diary').filter(i => type === 'all' || i.data.type === type).sort((a, b) => (b.data.date || '').localeCompare(a.data.date || '') || b.data._created - a.data._created);
+  if (!arr.length) s += empty(t ? t.ic : '📔', `Пока нет записей.<br><br><button class="btn sm" data-act="addDiary" data-type="${type}">Добавить запись</button>`);
+  s += arr.map(i => {
+    const d = i.data, T = DT[d.type] || { ic: '📄', n: 'Запись' };
+    const p = d.date && getItem('preg') ? termAt(d.date) : '';
+    return `<div class="card tap" data-act="editDiary" data-id="${i.id}"><div class="entry"><div class="eic">${T.ic}</div><div class="eb">
+      <div class="row between"><b>${T.n}</b><span class="sub small">${fmtDate(d.date)}</span></div>${p ? `<div class="sub small">${p}</div>` : ''}
+      ${entrySummary(d)}
+      ${d.photos && d.photos.length ? `<div class="photos">${d.photos.map(src => `<img src="${src}" data-act="viewPhoto" alt="">`).join('')}</div>` : ''}
+      <div class="meta sub small mt">${byAuthor(d)}</div></div></div></div>`;
+  }).join('');
+  return s;
+}
+function termAt(date) {
+  const s = getItem('preg'); if (!s || !s.data.lmp) return '';
+  const days = Math.round((parseISO(date) - parseISO(s.data.lmp)) / DAY);
+  if (days < 0 || days > 300) return '';
+  return `срок ${Math.floor(days / 7)} нед. ${days % 7} дн.`;
+}
+
+function hcgWeeks(v) {
+  const m = HCG_TABLE.filter(r => r.to <= 12 && v >= r.min && v <= r.max); // по ХГЧ срок оценивают только в первом триместре
+  return m.length ? m.map(r => r.label).join(', ') : (v < 5 ? 'беременность по ХГЧ не подтверждается (менее 5)' : 'вне диапазона первых 12 недель — уточните у врача');
+}
+function hcgView() {
+  const arr = list('diary').filter(i => i.data.type === 'hcg' && Number(i.data.value) > 0).sort((a, b) => a.data.date.localeCompare(b.data.date));
+  let s = hdr('ХГЧ', 'preg', `<button class="iconbtn" data-act="addDiary" data-type="hcg" aria-label="Добавить">＋</button>`);
+  s += `<div class="card"><h3>🔎 Определить срок по ХГЧ</h3><p class="sub small">Введите результат анализа — покажем, каким неделям беременности (от последних месячных) он примерно соответствует.</p>
+    <div class="inline"><input id="hcgCalc" type="number" inputmode="decimal" placeholder="мМЕ/мл"><button class="btn sm" data-act="hcgCalc">Узнать</button></div><div id="hcgRes" class="mt"></div></div>`;
+  if (arr.length >= 2) s += `<div class="card"><h3>📈 Динамика</h3>${hcgChart(arr)}</div>`;
+  if (arr.length) {
+    s += `<div class="card"><h3>Результаты</h3><table class="t"><tr><th>Дата</th><th>ХГЧ</th><th>Рост</th></tr>`;
+    arr.forEach((it, i) => {
+      let grow = '—';
+      if (i > 0) {
+        const a = arr[i - 1].data, b = it.data;
+        const hours = (parseISO(b.date) - parseISO(a.date)) / 36e5;
+        if (hours > 0 && b.value > a.value) {
+          const dt = hours * Math.LN2 / Math.log(b.value / a.value);
+          grow = `×${(b.value / a.value).toFixed(1)}<br><span class="sub small">удвоение ~${Math.round(dt)} ч</span>`;
+        } else if (hours > 0) grow = `<span style="color:var(--danger)">не растёт</span>`;
+      }
+      s += `<tr data-act="editDiary" data-id="${it.id}" style="cursor:pointer"><td>${fmtDate(it.data.date)}<br><span class="sub small">${termAt(it.data.date)}</span></td><td><b>${fmtNum(it.data.value)}</b></td><td>${grow}</td></tr>`;
+    });
+    s += `</table></div>`;
+  } else s += empty('🧪', `Добавьте результаты анализов ХГЧ — приложение посчитает время удвоения.<br><br><button class="btn sm" data-act="addDiary" data-type="hcg">Добавить результат</button>`);
+  s += `<div class="card soft"><h3>ℹ️ Как читать</h3><p class="small">В ранние сроки ХГЧ обычно удваивается каждые 48–72 часа, после ~1200 мМЕ/мл — медленнее (72–96 ч), а после 6000 — ещё медленнее. На 8–11 неделе ХГЧ достигает пика, затем снижается — это нормально.</p>
+    <table class="t"><tr><th>Срок</th><th>Норма, мМЕ/мл</th></tr>${HCG_TABLE.map(r => `<tr><td>${r.label}</td><td>${fmtNum(r.min)} – ${fmtNum(r.max)}</td></tr>`).join('')}</table>
+    <p class="sub small mt">Нормы ориентировочные, у каждой лаборатории свои. Выводы делает только врач.</p></div>`;
+  return s;
+}
+function hcgChart(arr) {
+  const W = 320, H = 160, P = 28;
+  const t0 = parseISO(arr[0].data.date).getTime(), t1 = parseISO(arr[arr.length - 1].data.date).getTime() || t0 + 1;
+  const vals = arr.map(i => Math.log10(i.data.value)), lo = Math.min(...vals), hi = Math.max(...vals) + 0.0001;
+  const pts = arr.map((i, k) => [P + (W - 2 * P) * ((parseISO(i.data.date).getTime() - t0) / Math.max(1, t1 - t0)), H - P - (H - 2 * P) * ((vals[k] - lo) / (hi - lo || 1))]);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}"><line x1="${P}" y1="${H - P}" x2="${W - P}" y2="${H - P}" stroke="#EFE4D9"/>
+    <polyline fill="none" stroke="#E39A7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.join(',')).join(' ')}"/>
+    ${pts.map((p, k) => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#C2705A" stroke-width="2.5"/><text x="${p[0]}" y="${p[1] - 10}" font-size="11" text-anchor="middle" fill="#4A3B35">${fmtNum(arr[k].data.value)}</text><text x="${p[0]}" y="${H - 10}" font-size="10" text-anchor="middle" fill="#97877C">${parseISO(arr[k].data.date).getDate()}.${z2(parseISO(arr[k].data.date).getMonth() + 1)}</text>`).join('')}</svg>
+    <p class="sub small">Шкала логарифмическая — равномерный рост выглядит как прямая.</p>`;
+}
+
+function bagView() {
+  const arr = list('bag');
+  let s = hdr('Сумка в роддом', 'preg', `<button class="iconbtn" data-act="addBag" aria-label="Добавить">＋</button>`);
+  if (!arr.length) return s + `<div class="card soft"><h3>👜 Список пока пуст</h3><p class="sub">Можно заполнить стандартным списком и потом отредактировать.</p><button class="btn" data-act="fillBag">Заполнить стандартным списком</button></div>`;
+  const done = arr.filter(i => i.data.done).length;
+  s += `<p class="sub">Собрано ${done} из ${arr.length}</p>`;
+  for (const grp of Object.keys(BAG_DEFAULT)) {
+    const a = arr.filter(i => (i.data.group || 'Для мамы') === grp).sort((x, y) => x.data._created - y.data._created);
+    if (!a.length) continue;
+    s += `<h2>${grp}</h2><div class="card">${a.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editBag" data-id="${i.id}">${esc(i.data.text)}</div></div>`).join('')}</div>`;
+  }
+  return s;
+}
+
+function planView() {
+  const p = preg(), cur = p ? p.cur : 0;
+  let s = hdr('Обследования', 'preg');
+  s += `<p class="sub">Обычный план. Точные сроки и анализы назначает ваш врач.</p>`;
+  s += PLAN.map(x => {
+    const st = !cur ? '' : cur > x.to ? 'past' : cur >= x.from ? 'now' : 'next';
+    return `<div class="card ${st === 'now' ? 'rose' : ''}" style="${st === 'past' ? 'opacity:.6' : ''}"><div class="row between"><h3 style="margin:0">${x.icon} ${x.title}</h3>
+      ${st === 'now' ? '<span class="badge">сейчас</span>' : st === 'past' ? '<span class="badge gray">позади</span>' : ''}</div>
+      <div class="sub small">${x.from}–${x.to} неделя</div><p class="mt" style="margin-bottom:0">${x.text}</p></div>`;
+  }).join('');
+  return s;
+}
+function alarmView() {
+  return hdr('Срочно к врачу', 'preg') + `<div class="card dont"><h3>🚨 Сразу обращайтесь к врачу или вызывайте скорую, если:</h3>${tips(ALARMS)}</div>
+    <div class="card"><h3>📞 Экстренные номера</h3><p>Единый номер экстренных служб — <b>112</b>. Скорая помощь — <b>103</b>.</p>
+    <div class="btns h"><a class="btn" href="tel:112">Позвонить 112</a><a class="btn ghost" href="tel:103">103</a></div>
+    <p class="sub small mt">Сохраните номер своего врача и роддома в контактах телефона.</p></div>`;
+}
+function foodView(sec) {
+  const cur = NUTRITION.find(x => x.id === sec) || NUTRITION[0];
+  let s = hdr('Питание', 'preg');
+  s += `<div class="chips scroll">${NUTRITION.map(x => `<button class="chip ${x.id === cur.id ? 'on' : ''}" data-go="preg/food/${x.id}">${x.icon} ${x.title}</button>`).join('')}</div>`;
+  const cls = cur.id === 'avoid' ? 'dont' : cur.id === 'good' ? 'sage' : '';
+  s += cur.items.map(i => `<div class="card ${cls}"><h3>${esc(i.h)}</h3><p style="margin:0">${esc(i.t)}</p></div>`).join('');
+  s += `<p class="sub small center">Индивидуальные рекомендации по питанию даёт врач.</p>`;
+  return s;
+}
+
+/* ---------- Ислам ---------- */
+V.islam = (sub) => {
+  if (sub) {
+    const S = ISLAM.find(x => x.id === sub);
+    if (S) {
+      let s = hdr(S.title, 'islam');
+      s += `<p class="sub">${esc(S.intro)}</p>`;
+      s += S.items.map(i => `<div class="card">${i.h ? `<h3>${esc(i.h)}</h3>` : ''}<div class="${i.h ? '' : 'quote'}">${esc(i.t)}</div>${i.tr ? `<div class="tr">${esc(i.tr)}</div>` : ''}<div class="src">${esc(i.src)}</div></div>`).join('');
+      s += `<p class="sub small center">Положения фикха даны в общем виде по ханафитскому мазхабу. В конкретной ситуации обращайтесь к имаму.</p>`;
+      return s;
+    }
+  }
+  return hdr('Ислам и семья') + `<p class="sub">Путеводитель по ханафитскому мазхабу: права, аяты, хадисы, дуа.</p><div class="grid">${ISLAM.map(x => tile('islam/' + x.id, x.icon, x.title, x.sub)).join('')}</div>`;
+};
+
+/* ---------- Мы ---------- */
+V.us = (sub, arg) => {
+  if (sub === 'love') return loveView(arg === 'husband' ? 'husband' : 'wife');
+  if (sub === 'care') return careView();
+  if (sub === 'goals') return goalsView();
+  if (sub === 'notes') return notesView();
+  if (sub === 'reminders') return remindersView();
+  if (sub === 'checkin') return checkinHistory();
+  let s = hdr('Мы');
+  s += checkinHome();
+  s += `<div class="grid">
+    ${tile('us/checkin', '📝', 'Опросы', 'история состояний')}
+    ${tile('us/love/wife', '🌸', 'Что любит жена')}
+    ${tile('us/love/husband', '🌿', 'Что любит муж')}
+    ${tile('us/care', '💝', 'Забота', 'идеи и чек-лист')}
+    ${tile('us/goals', '🤲', 'Дуа и цели')}
+    ${tile('us/notes', '🗒️', 'Заметки')}
+    ${tile('us/reminders', '⏰', 'Напоминания')}
+  </div>`;
+  return s;
+};
+function loveView(who) {
+  const col = 'love_' + who;
+  const arr = list(col);
+  let s = hdr(who === 'wife' ? 'Что любит жена' : 'Что любит муж', 'us', `<button class="iconbtn" data-act="addLove" data-col="${col}" aria-label="Добавить">＋</button>`);
+  s += `<div class="card"><div class="inline"><input id="quickLove" placeholder="Например: финики, белые розы…" enterkeyhint="done" data-enter="quickLove" data-col="${col}"><button class="btn sm" data-act="quickLove" data-col="${col}">＋</button></div></div>`;
+  if (!arr.length) return s + empty(who === 'wife' ? '🌸' : '🌿', `Запишите, что ${who === 'wife' ? 'она' : 'он'} любит: еду, цветы, занятия, слова. Это поможет радовать друг друга.`);
+  for (const c of LOVE_CATS) {
+    const a = arr.filter(i => (i.data.cat || 'Другое') === c).sort((x, y) => x.data._created - y.data._created);
+    if (!a.length) continue;
+    s += `<h2>${c}</h2><div class="card">${a.map(i => `<div class="li"><div class="body" data-act="editLove" data-col="${col}" data-id="${i.id}">${esc(i.data.text)}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>`;
+  }
+  return s;
+}
+function careView() {
+  const mineFor = isH() ? 'Для жены' : 'Для мужа';
+  const arr = list('care');
+  const ideas = isH() ? CARE_IDEAS.toWife : CARE_IDEAS.toHusband;
+  let s = hdr('Забота', 'us', `<button class="iconbtn" data-act="addCare" aria-label="Добавить">＋</button>`);
+  s += `<div class="card rose"><h3>🎲 Случайная идея</h3><p id="rndIdea">${esc(ideas[Math.floor(Math.random() * ideas.length)])}</p>
+    <div class="btns h"><button class="btn sm ghost" data-act="rndIdea">Другая</button><button class="btn sm" data-act="rndToList">В чек-лист</button></div></div>`;
+  for (const who of [mineFor, mineFor === 'Для жены' ? 'Для мужа' : 'Для жены']) {
+    const a = arr.filter(i => (i.data.for || 'Для жены') === who).sort((x, y) => (x.data.done - y.data.done) || (y.data._created - x.data._created));
+    s += `<h2>${who === 'Для жены' ? '🌸 Забота о жене' : '🌿 Забота о муже'}</h2>`;
+    s += a.length ? `<div class="card">${a.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editCare" data-id="${i.id}">${esc(i.data.text)}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>` : `<p class="sub">Пока пусто — добавьте идеи из списка ниже.</p>`;
+  }
+  s += `<h2>💡 Идеи</h2><div class="card">${ideas.map(t => `<div class="li"><div class="body" style="cursor:default">${esc(t)}</div><button class="plus" data-act="ideaToList" data-t="${esc(t)}" aria-label="В чек-лист">＋</button></div>`).join('')}</div>`;
+  return s;
+}
+function goalsView() {
+  const arr = list('goal');
+  let s = hdr('Дуа и цели', 'us', `<button class="iconbtn" data-act="addGoal" aria-label="Добавить">＋</button>`);
+  const duas = arr.filter(i => i.data.kind === 'Дуа').sort((a, b) => b.data._created - a.data._created);
+  const goals = arr.filter(i => i.data.kind !== 'Дуа').sort((a, b) => (a.data.done - b.data.done) || (b.data._created - a.data._created));
+  s += `<h2>🤲 Наши дуа</h2>` + (duas.length ? duas.map(i => `<div class="card gold tap" data-act="editGoal" data-id="${i.id}"><div class="quote">${nl(i.data.text)}</div><div class="meta sub small mt">${byAuthor(i.data)}</div></div>`).join('') : `<p class="sub">Запишите, о чём вы вместе просите Аллаха.</p>`);
+  s += `<h2>🎯 Совместные цели</h2>` + (goals.length ? `<div class="card">${goals.map(i => `<div class="li">${checkBtn(i)}<div class="body ${i.data.done ? 'done' : ''}" data-act="editGoal" data-id="${i.id}">${nl(i.data.text)}<div class="meta">${byAuthor(i.data)}</div></div></div>`).join('')}</div>` : `<p class="sub">Например: «Читать вместе одну страницу Корана каждый вечер».</p>`);
+  s += `<div class="btns"><button class="btn" data-act="addGoal">Добавить дуа или цель</button><button class="btn ghost" data-go="islam/dua">Дуа из Корана и Сунны</button></div>`;
+  return s;
+}
+function notesView() {
+  const arr = list('note').sort((a, b) => b.updated_at - a.updated_at);
+  let s = hdr('Заметки', 'us', `<button class="iconbtn" data-act="addNote" aria-label="Добавить">＋</button>`);
+  if (!arr.length) return s + empty('🗒️', `Здесь можно записывать всё, что важно для семьи.<br><br><button class="btn sm" data-act="addNote">Новая заметка</button>`);
+  return s + arr.map(i => `<div class="card tap" data-act="editNote" data-id="${i.id}">${i.data.title ? `<h3>${esc(i.data.title)}</h3>` : ''}<p style="margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${nl(i.data.text)}</p>
+    <div class="meta sub small mt">${byAuthor(i.data)} · ${fmtDate(toISO(new Date(i.updated_at)))}</div></div>`).join('');
+}
+function remindersView() {
+  const arr = list('reminder');
+  const act = arr.filter(r => !r.data.done).sort((a, b) => remAt(a.data) - remAt(b.data));
+  const done = arr.filter(r => r.data.done).sort((a, b) => remAt(b.data) - remAt(a.data)).slice(0, 20);
+  let s = hdr('Напоминания', 'us', `<button class="iconbtn" data-act="addRem" aria-label="Добавить">＋</button>`);
+  s += `<div class="card soft small">📲 Чтобы телефон напомнил вовремя, нажмите <b>📅</b> у напоминания — оно добавится в Календарь с уведомлением.</div>`;
+  const row = r => `<div class="li">${checkBtn(r)}<div class="body ${r.data.done ? 'done' : ''}" data-act="editRem" data-id="${r.id}">${esc(r.data.title)}
+    <div class="meta">${r.data.date ? relDay(r.data.date) : ''}${r.data.time ? ' · ' + r.data.time : ''}${r.data.who && r.data.who !== 'Для обоих' ? ' · ' + r.data.who.toLowerCase() : ''}</div></div>
+    <button class="plus" data-act="ics" data-id="${r.id}" aria-label="В календарь">📅</button></div>`;
+  s += act.length ? `<div class="card">${act.map(row).join('')}</div>` : empty('⏰', `Нет активных напоминаний.<br><br><button class="btn sm" data-act="addRem">Добавить</button>`);
+  if (done.length) s += `<h2>Выполнено</h2><div class="card">${done.map(row).join('')}</div>`;
+  s += `<h2>Быстро добавить</h2><div class="chips">${['Выпить витамины','Визит к врачу','Сдать анализы','УЗИ','Купить продукты','Позвонить родителям'].map(t => `<button class="chip" data-act="addRem" data-t="${t}">${t}</button>`).join('')}</div>`;
+  return s;
+}
+function checkinHistory() {
+  let s = hdr('Ежедневные опросы', 'us');
+  s += `<button class="btn" data-act="checkin">Пройти сегодняшний опрос</button><div style="height:12px"></div>`;
+  const dates = [...new Set(list('checkin').map(i => i.data.date))].sort().reverse().slice(0, 60);
+  if (!dates.length) return s + empty('📝', 'Пока нет ответов. Отвечайте каждый день — так проще понимать друг друга.');
+  for (const d of dates) {
+    const a = getItem(ciId(d, L.role)), b = getItem(ciId(d, other()));
+    s += `<h2>${d === todayStr() ? 'Сегодня' : fmtDate(d, true)}</h2><div class="pair">
+      <div class="card"><h3>${ROLE[L.role].ic} ${esc(myName())}</h3>${a ? ciSummary(a.data, true) : '<p class="sub">нет ответа</p>'}</div>
+      <div class="card"><h3>${ROLE[other()].ic} ${esc(partnerName())}</h3>${b ? ciSummary(b.data, true) : '<p class="sub">нет ответа</p>'}</div></div>`;
+  }
+  return s;
+}
+
+/* ---------- Настройки ---------- */
+V.settings = (sub) => {
+  if (sub === 'sync') return syncView();
+  const p = preg();
+  let s = hdr('Настройки');
+  s += `<div class="card"><h3>👤 Профиль</h3>
+    <label class="f" for="setName">Ваше имя</label><div class="inline"><input id="setName" value="${esc(L.name)}" placeholder="Имя"><button class="btn sm" data-act="saveName">Сохранить</button></div>
+    <label class="f">Кто вы</label><div class="seg"><button class="${isH() ? 'on' : ''}" data-act="setRole" data-r="husband">🧔🏻 Муж</button><button class="${!isH() ? 'on' : ''}" data-act="setRole" data-r="wife">🧕🏻 Жена</button></div>
+    <p class="sub small" style="margin:0">От этого зависит, какие советы показываются первыми.</p></div>`;
+  s += `<div class="card"><h3>🤰 Беременность</h3><p>${p ? `Срок: <b>${termText(p)}</b><br>ПДР: <b>${fmtDate(p.due)}</b>` : 'Срок не указан'}</p><button class="btn sm ghost" data-act="pregSetup">${p ? 'Изменить срок' : 'Указать срок'}</button></div>`;
+  s += `<div class="card tap" data-go="settings/sync"><div class="row between"><h3 style="margin:0">📱 Связать телефоны мужа и жены</h3><span style="font-size:22px;color:var(--muted)">›</span></div>
+    <p class="sub small" style="margin:6px 0 0">${Sync.linked() ? `Связано · код семьи ${esc(L.family.code)}` : 'Не связано — данные только на этом телефоне'}</p></div>`;
+  s += `<div class="card"><h3>💾 Резервная копия</h3><p class="sub small">Сохраните все данные в файл и восстановите на любом устройстве.</p>
+    <div class="btns h"><button class="btn sm ghost" data-act="exportData">Сохранить</button><label class="btn sm ghost" style="cursor:pointer">Загрузить<input type="file" accept=".json,application/json" data-change="importData" hidden></label></div></div>`;
+  s += `<div class="card soft"><h3>📲 Установить на телефон</h3><p class="small" style="margin:0"><b>iPhone:</b> откройте в Safari → «Поделиться» → «На экран „Домой“».<br><b>Android:</b> меню Chrome → «Добавить на главный экран».</p></div>`;
+  s += `<div class="card soft"><h3>ℹ️ О приложении</h3><p class="small" style="margin:0">«Семья» — без рекламы и подписок. Медицинские советы общие и не заменяют врача. Религиозные положения даны по ханафитскому мазхабу в общем виде — уточняйте у имама.</p></div>`;
+  s += `<button class="btn danger" data-act="wipe">Удалить все данные на этом устройстве</button>`;
+  return s;
+};
+
+function syncView() {
+  const partner = isH() ? 'жены' : 'мужа';
+  let s = hdr('Связать телефоны', 'settings');
+  s += `<p class="sub">Свяжите свой телефон с телефоном ${partner} — и вы оба будете видеть общие данные: дневник, опросы, списки, заметки, напоминания. Без почты и паролей — только код семьи.</p>`;
+  if (!Sync.configured()) {
+    s += `<div class="card soft"><h3>⚙️ Облако ещё не подключено</h3><p class="small" style="margin:0">Его один раз подключает тот, кто устанавливал приложение. После этого здесь появится кнопка «Создать семью».</p>
+      <details class="mt"><summary class="sub small">Для настройки</summary>
+      <label class="f" for="sbUrl">Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co" value="${esc(L.sbUrl)}">
+      <label class="f" for="sbKey">Publishable key</label><input id="sbKey" placeholder="sb_publishable_…" value="${esc(L.sbKey)}">
+      <div class="btns"><button class="btn" data-act="saveCfg">Сохранить</button></div></details></div>`;
+    return s;
+  }
+  if (!L.family) {
+    s += `<div class="card"><h3>1️⃣ Кто подключается первым</h3><p class="sub small">Нажмите кнопку — появится код семьи. Покажите или отправьте его ${isH() ? 'жене' : 'мужу'}.</p><button class="btn" data-act="createFamily">Создать семью</button></div>
+      <div class="card"><h3>2️⃣ Второй телефон</h3><p class="sub small">Введите код, который появился на телефоне ${partner}.</p>
+      <div class="inline"><input id="joinCode" placeholder="Код семьи" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn sm" data-act="joinFamily">Связать</button></div></div>
+      <p class="sub small center">Этот же код поможет вернуть все данные, если телефон потеряется или приложение удалится.</p>`;
+    return s;
+  }
+  s += `<div class="card sage"><h3>✅ Телефоны связаны</h3><p class="small">Код вашей семьи:</p><div class="code">${esc(L.family.code)}</div>
+    <p class="small">Введите его на телефоне ${partner} в разделе Настройки → «Связать телефоны». <b>Не показывайте код чужим</b> — по нему открываются ваши данные.</p>
+    <div id="members" class="small sub">Загружаю…</div>
+    <p class="sub small">${L.lastSync ? 'Обновлено: ' + new Date(L.lastSync).toLocaleString('ru-RU') : ''}</p>
+    <div class="btns"><button class="btn" data-act="syncNow">Обновить сейчас</button><button class="btn ghost" data-act="shareCode">Отправить код</button></div></div>`;
+  setTimeout(loadMembers, 0);
+  s += `<button class="btn danger" data-act="signOut">Отвязать этот телефон</button>`;
+  return s;
+}
+async function loadMembers() {
+  const box = $('#members'); if (!box) return;
+  try {
+    const m = await Sync.members();
+    box.innerHTML = 'Участники: ' + m.map(x => `${ROLE[x.role] ? ROLE[x.role].ic : ''} ${esc(x.name || (ROLE[x.role] || {}).n || '')}`).join(', ') + (m.length < 2 ? ` · ждём ${isH() ? 'жену' : 'мужа'}` : '');
+  } catch (e) { box.textContent = ''; }
+}
+
+/* ---------- Первый запуск ---------- */
+function onboarding() {
+  return `<div style="text-align:center;padding-top:20px"><div style="font-size:64px">🏡</div><h1>Семья</h1><p class="sub">Беременность по неделям, ислам и семья, забота друг о друге.</p></div>
+  <div class="card"><label class="f" for="obName">Как вас зовут?</label><input id="obName" placeholder="Имя">
+  <label class="f">Кто вы?</label><div class="seg" id="obRole"><button data-act="obRole" data-r="husband">🧔🏻 Муж</button><button data-act="obRole" data-r="wife">🧕🏻 Жена</button></div>
+  <label class="f">Срок беременности сейчас (можно указать позже)</label>
+  <div class="inline"><input id="obW" type="number" inputmode="numeric" placeholder="недель" min="0" max="42"><input id="obD" type="number" inputmode="numeric" placeholder="дней" min="0" max="6"></div>
+  ${Sync.configured() ? `<label class="f" for="obCode">Код семьи от мужа или жены (если уже есть)</label><input id="obCode" placeholder="Необязательно" autocapitalize="characters" autocomplete="off" spellcheck="false">` : ''}
+  <div class="btns"><button class="btn" data-act="obDone">Начать</button></div></div>
+  `;
+}
+
+/* ============ Действия ============ */
+const A = {};
+A.chip = el => { const box = el.parentElement; if (box.dataset.single !== undefined) { $$('.chip', box).forEach(c => c !== el && c.classList.remove('on')); el.classList.toggle('on'); } else el.classList.toggle('on'); };
+A.viewPhoto = el => viewPhoto(el.getAttribute('src'));
+A.rmPhoto = el => { sheetPhotos.splice(Number(el.dataset.i), 1); $('#photosBox').innerHTML = photosHtml(); };
+A.addPhotos = async el => {
+  const files = [...el.files]; if (!files.length) return;
+  toast('Обрабатываю фото…');
+  for (const f of files) { try { sheetPhotos.push(await resizeImage(f)); } catch (e) { toast(e.message); } }
+  const box = $('#photosBox'); if (box) box.innerHTML = photosHtml();
+};
+A.saveEntity = () => {
+  const o = ctx; if (!o) return;
+  const prev = o.id && getItem(o.id);
+  const d = { ...(o.base || {}), ...(prev ? prev.data : {}), ...readFields(o.fields) };
+  const err = o.validate && o.validate(d); if (err) return toast(err);
+  put(o.col, d, o.id || o.fixedId);
+  closeSheet(); render(); toast('Сохранено ✓');
+};
+A.deleteEntity = () => { if (!ctx || !confirm('Удалить эту запись?')) return; del(ctx.id); closeSheet(); render(); toast('Удалено'); };
+A.toggleDone = el => { const it = getItem(el.dataset.id); if (!it) return; put(it.col, { ...it.data, done: !it.data.done }, it.id); render(); };
+
+A.addDiary = el => {
+  const type = el.dataset.type;
+  if (!DT[type]) {
+    openSheet(`<h2>Новая запись</h2><div class="grid">${Object.entries(DT).map(([k, v]) => `<button class="tile" data-act="addDiary" data-type="${k}"><span class="ic">${v.ic}</span><b>${v.n}</b></button>`).join('')}</div>`);
+    return;
+  }
+  editor({ col: 'diary', title: `${DT[type].ic} ${DT[type].n}`, fields: DT[type].fields, defaults: { date: todayStr() }, base: { type }, validate: d => !d.date ? 'Укажите дату' : type === 'hcg' && !(d.value > 0) ? 'Введите значение ХГЧ' : '' });
+};
+A.editDiary = (el, e) => {
+  if (e.target.closest('[data-act="viewPhoto"]')) return;
+  const it = getItem(el.dataset.id); if (!it) return;
+  const T = DT[it.data.type];
+  editor({ col: 'diary', id: it.id, title: `${T.ic} ${T.n}`, fields: T.fields, validate: d => !d.date ? 'Укажите дату' : '' });
+};
+A.hcgCalc = () => {
+  const v = Number(($('#hcgCalc').value || '').replace(',', '.'));
+  const res = $('#hcgRes');
+  if (!(v > 0)) { res.innerHTML = ''; return toast('Введите значение'); }
+  res.innerHTML = `<div class="card soft" style="margin:0"><b>${fmtNum(v)} мМЕ/мл</b> по таблице соответствует сроку: <b>${hcgWeeks(v)}</b><p class="sub small" style="margin:6px 0 0">Это приблизительно: диапазоны широкие и пересекаются. Важнее динамика — сдавайте повторно через 48–72 ч по назначению врача.</p></div>`;
+};
+
+A.pregSetup = () => {
+  const s = getItem('preg'); const p = preg();
+  ctx = { kind: 'preg' };
+  openSheet(`<h2>🤰 Срок беременности</h2>
+    <div class="seg" id="pm"><button class="on" data-act="pmode" data-m="now">Срок сейчас</button><button data-act="pmode" data-m="lmp">Месячные</button><button data-act="pmode" data-m="due">Дата родов</button></div>
+    <div data-pm="now"><label class="f">Сколько недель и дней сейчас</label><div class="inline"><input id="pW" type="number" inputmode="numeric" placeholder="недель" value="${p ? p.w : ''}"><input id="pD" type="number" inputmode="numeric" placeholder="дней" value="${p ? p.d : ''}"></div>
+      <p class="sub small">Например, по УЗИ или по словам врача.</p></div>
+    <div data-pm="lmp" hidden><label class="f" for="pLmp">Первый день последних месячных</label><input id="pLmp" type="date" value="${s && s.data.lmp ? s.data.lmp : ''}"></div>
+    <div data-pm="due" hidden><label class="f" for="pDue">Предполагаемая дата родов (ПДР)</label><input id="pDue" type="date" value="${p ? p.due : ''}"></div>
+    <div class="btns"><button class="btn" data-act="pregSave">Сохранить</button>${s ? `<button class="btn danger" data-act="pregClear">Сбросить срок</button>` : ''}</div>`);
+  ctx.mode = 'now';
+};
+A.pmode = el => { ctx.mode = el.dataset.m; $$('#pm button').forEach(b => b.classList.toggle('on', b === el)); $$('[data-pm]').forEach(d => d.hidden = d.dataset.pm !== ctx.mode); };
+A.pregSave = () => {
+  let lmp;
+  const t = parseISO(todayStr());
+  if (ctx.mode === 'now') {
+    const w = Number($('#pW').value), d = Number($('#pD').value || 0);
+    if (!(w >= 0 && w <= 42) || !(d >= 0 && d <= 6) || $('#pW').value === '') return toast('Укажите недели (0–42) и дни (0–6)');
+    lmp = toISO(new Date(t.getTime() - (w * 7 + d) * DAY));
+  } else if (ctx.mode === 'lmp') { lmp = $('#pLmp').value; if (!lmp) return toast('Укажите дату'); }
+  else { const due = $('#pDue').value; if (!due) return toast('Укажите дату'); lmp = toISO(new Date(parseISO(due).getTime() - 280 * DAY)); }
+  put('settings', { lmp }, 'preg');
+  closeSheet(); render(); toast('Срок сохранён ✓');
+};
+A.pregClear = () => { if (confirm('Сбросить срок беременности?')) { del('preg'); closeSheet(); render(); } };
+
+A.checkin = () => {
+  const d = todayStr(), id = ciId(d, L.role);
+  editor({ col: 'checkin', id: getItem(id) ? id : null, fixedId: id, title: '📝 Как ты сегодня?', fields: ciFields(), base: { date: d, role: L.role }, noDelete: true, validate: x => !x.mood ? 'Выберите настроение' : '' });
+};
+
+A.addRem = el => editor({ col: 'reminder', title: '⏰ Напоминание', fields: REM_FIELDS, defaults: { title: el.dataset.t || '', date: todayStr(), time: '', who: 'Для обоих' }, validate: d => !d.title ? 'Напишите, что напомнить' : '' });
+A.editRem = el => editor({ col: 'reminder', id: el.dataset.id, title: '⏰ Напоминание', fields: REM_FIELDS, validate: d => !d.title ? 'Напишите, что напомнить' : '',
+  extra: `<button class="btn ghost mt" data-act="ics" data-id="${el.dataset.id}">📅 Добавить в Календарь</button>` });
+A.ics = el => {
+  const it = getItem(el.dataset.id); if (!it) return;
+  const r = it.data, escI = s => String(s || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const start = (r.date || todayStr()).replace(/-/g, '') + 'T' + (r.time || '09:00').replace(':', '') + '00';
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Semya//RU', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:${it.id}@semya`, `DTSTAMP:${stamp}`, `DTSTART:${start}`, 'DURATION:PT30M',
+    `SUMMARY:${escI(r.title)}`, `DESCRIPTION:${escI(r.note)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escI(r.title)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  download('napominanie.ics', txt, 'text/calendar;charset=utf-8');
+};
+
+A.addNote = () => editor({ col: 'note', title: '🗒️ Заметка', fields: NOTE_FIELDS, validate: d => !d.title && !d.text ? 'Заметка пустая' : '' });
+A.editNote = el => editor({ col: 'note', id: el.dataset.id, title: '🗒️ Заметка', fields: NOTE_FIELDS });
+A.addLove = el => editor({ col: el.dataset.col, title: el.dataset.col === 'love_wife' ? '🌸 Что любит жена' : '🌿 Что любит муж', fields: LOVE_FIELDS, defaults: { cat: 'Другое' }, validate: d => !d.text ? 'Напишите что-нибудь' : '' });
+A.editLove = el => editor({ col: el.dataset.col, id: el.dataset.id, title: 'Изменить', fields: LOVE_FIELDS });
+A.quickLove = el => { const inp = $('#quickLove'); const v = inp.value.trim(); if (!v) return; put(el.dataset.col, { text: v, cat: 'Другое' }); render(); setTimeout(() => $('#quickLove') && $('#quickLove').focus(), 0); };
+A.addGoal = () => editor({ col: 'goal', title: '🤲 Дуа или цель', fields: GOAL_FIELDS, defaults: { kind: 'Цель' }, validate: d => !d.text ? 'Напишите текст' : '' });
+A.editGoal = el => editor({ col: 'goal', id: el.dataset.id, title: '🤲 Дуа или цель', fields: GOAL_FIELDS });
+A.addCare = () => editor({ col: 'care', title: '💝 Забота', fields: CARE_FIELDS, defaults: { for: isH() ? 'Для жены' : 'Для мужа' }, validate: d => !d.text ? 'Напишите текст' : '' });
+A.editCare = el => editor({ col: 'care', id: el.dataset.id, title: '💝 Забота', fields: CARE_FIELDS });
+A.ideaToList = el => { put('care', { text: el.dataset.t, for: isH() ? 'Для жены' : 'Для мужа', done: false }); toast('Добавлено в чек-лист заботы ✓'); render(); };
+A.rndIdea = () => { const ideas = isH() ? CARE_IDEAS.toWife : CARE_IDEAS.toHusband; $('#rndIdea').textContent = ideas[Math.floor(Math.random() * ideas.length)]; };
+A.rndToList = () => { put('care', { text: $('#rndIdea').textContent, for: isH() ? 'Для жены' : 'Для мужа', done: false }); toast('Добавлено ✓'); render(); };
+A.addBag = () => editor({ col: 'bag', title: '👜 Вещь в сумку', fields: BAG_FIELDS, defaults: { group: 'Для мамы' }, validate: d => !d.text ? 'Напишите вещь' : '' });
+A.editBag = el => editor({ col: 'bag', id: el.dataset.id, title: '👜 Вещь в сумку', fields: BAG_FIELDS });
+A.fillBag = () => { let k = 0; for (const [grp, arr] of Object.entries(BAG_DEFAULT)) for (const t of arr) put('bag', { text: t, group: grp, done: false, _created: Date.now() + k++ }); render(); };
+
+A.saveName = () => { L.name = $('#setName').value.trim(); saveL(); put('profile', { name: L.name, role: L.role }, 'profile_' + L.role); toast('Сохранено ✓'); render(); };
+A.setRole = el => {
+  const r = el.dataset.r; if (r === L.role) return;
+  if (!confirm(`Переключить на «${ROLE[r].n}»? Советы и опросы будут показываться для этой роли.`)) return;
+  L.role = r; saveL(); if (L.name) put('profile', { name: L.name, role: r }, 'profile_' + r); render();
+};
+A.obRole = el => { $$('#obRole button').forEach(b => b.classList.toggle('on', b === el)); ctx = { role: el.dataset.r }; };
+A.obDone = () => {
+  const name = $('#obName').value.trim();
+  if (!ctx || !ctx.role) return toast('Выберите: муж или жена');
+  L.role = ctx.role; L.name = name; saveL();
+  if (name) put('profile', { name, role: L.role }, 'profile_' + L.role);
+  const w = $('#obW').value, d = $('#obD').value;
+  if (w !== '' && Number(w) >= 0 && Number(w) <= 42 && !getItem('preg')) put('settings', { lmp: toISO(new Date(parseISO(todayStr()).getTime() - (Number(w) * 7 + Math.min(6, Number(d || 0))) * DAY)) }, 'preg');
+  const code = $('#obCode') ? $('#obCode').value.trim() : '';
+  ctx = null; location.hash = '#/home'; render();
+  if (code) Sync.joinFamily(code).then(() => { toast('Телефоны связаны ✓'); return Sync.run(true); }).then(render).catch(e => toast(Sync.humanError(e), 4000));
+};
+
+A.exportData = () => {
+  const data = { app: 'semya', v: 1, exported: new Date().toISOString(), items: [...items.values()].map(({ dirty, ...i }) => i) };
+  download(`semya-${todayStr()}.json`, JSON.stringify(data), 'application/json');
+};
+A.importData = el => {
+  const f = el.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const j = JSON.parse(r.result); if (j.app !== 'semya' || !Array.isArray(j.items)) throw new Error();
+      let n = 0;
+      for (const it of j.items) { const cur = items.get(it.id); if (!cur || it.updated_at > cur.updated_at) { const x = { ...it, dirty: 1 }; items.set(x.id, x); idb.put(x); n++; } }
+      Sync.schedule(); render(); toast(`Загружено записей: ${n}`);
+    } catch (e) { toast('Это не файл резервной копии «Семьи»'); }
+  };
+  r.readAsText(f);
+};
+A.wipe = async () => {
+  if (!confirm('Удалить все данные на этом устройстве? Если облако подключено, данные останутся в облаке.')) return;
+  if (!confirm('Точно удалить? Это нельзя отменить.')) return;
+  await idb.clear(); items = new Map(); L = { role: null, name: '', session: null, family: null, cursor: '', lastSync: 0, sbUrl: L.sbUrl, sbKey: L.sbKey, notified: {} }; await saveL();
+  location.hash = '#/home'; render();
+};
+
+/* Облако */
+A.saveCfg = () => { L.sbUrl = $('#sbUrl').value.trim(); L.sbKey = $('#sbKey').value.trim(); saveL(); render(); };
+async function busyBtn(el, fn) { el.disabled = true; const t = el.textContent; el.textContent = 'Подождите…'; try { await fn(); } catch (e) { toast(Sync.humanError(e), 4000); } finally { el.disabled = false; el.textContent = t; } }
+A.createFamily = el => busyBtn(el, async () => { await Sync.createFamily(); render(); toast('Код создан ✓ Отправьте его ' + (isH() ? 'жене' : 'мужу')); await Sync.run(true); });
+A.joinFamily = el => busyBtn(el, async () => { const c = $('#joinCode').value.trim(); if (!c) throw new Error('Введите код'); await Sync.joinFamily(c); render(); await Sync.run(true); toast('Вы присоединились к семье ✓'); });
+A.syncNow = el => busyBtn(el, async () => { await Sync.run(true); if (Sync.state === 'err') throw new Error(Sync.lastError); toast('Готово ✓'); render(); });
+A.shareCode = async () => {
+  const text = `Код нашей семьи в приложении «Семья»: ${L.family.code}\nНастройки → «Связать телефоны» → ввести код.`;
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text); toast('Код скопирован'); } catch (e) { toast(L.family.code, 4000); }
+};
+A.signOut = () => { if (!confirm('Отвязать этот телефон от семьи? Данные на телефоне останутся, а вернуть связь можно тем же кодом.')) return; L.session = null; L.family = null; L.cursor = ''; saveL(); render(); };
+
+/* ============ Синхронизация (Supabase REST) ============ */
+const Sync = {
+  state: 'idle', timer: null, busy: false, lastError: '',
+  cfg() { return { url: (SUPABASE_URL || L.sbUrl || '').replace(/\/+$/, ''), key: SUPABASE_KEY || L.sbKey || '' }; },
+  configured() { const c = this.cfg(); return !!(c.url && c.key); },
+  linked() { return this.configured() && !!L.session && !!L.family; },
+  ready() { return this.linked(); },
+  humanError(e) {
+    const m = String(e && e.message || e);
+    if (/Invalid login/i.test(m)) return 'Неверная почта или пароль';
+    if (/already registered|already been registered/i.test(m)) return 'Такой аккаунт уже есть — нажмите «Войти»';
+    if (/Email not confirmed/i.test(m)) return 'Почта не подтверждена — откройте письмо и подтвердите';
+    if (/Password should be/i.test(m)) return 'Пароль слишком короткий (минимум 6 символов)';
+    if (/family not found/i.test(m)) return 'Семья с таким кодом не найдена';
+    if (/family full/i.test(m)) return 'В этой семье уже двое участников';
+    if (/anonymous/i.test(m)) return 'В облаке не включён вход без регистрации (Anonymous sign-ins)';
+    if (/refresh_token|Invalid Refresh Token/i.test(m)) return 'Связь устарела — отвяжите телефон и введите код семьи заново';
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Нет связи с интернетом';
+    return m;
+  },
+  async req(path, { method = 'GET', body, auth = true, headers = {} } = {}) {
+    const c = this.cfg();
+    const h = { apikey: c.key, 'Content-Type': 'application/json', ...headers };
+    if (auth) { await this.ensureToken(); h.Authorization = 'Bearer ' + L.session.access_token; }
+    const r = await fetch(c.url + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+    const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!r.ok) {
+      const e = new Error((j && (j.msg || j.message || j.error_description || j.error)) || 'Ошибка сервера ' + r.status); e.status = r.status;
+      if (r.status === 401 && auth && L.session) { L.session.expires_at = 0; }
+      throw e;
+    }
+    return j;
+  },
+  setSession(j) {
+    L.session = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: { id: j.user.id } };
+    saveL();
+  },
+  async ensureToken() {
+    const s = L.session; if (!s) throw new Error('Телефон не связан с семьёй');
+    if (Date.now() / 1000 < s.expires_at - 60) return;
+    const j = await this.req('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh_token }, auth: false });
+    this.setSession(j);
+  },
+  async ensureSession() {
+    if (L.session) return;
+    const j = await this.req('/auth/v1/signup', { method: 'POST', body: { data: {} }, auth: false });
+    if (!j || !j.access_token) throw new Error('Не удалось подключиться к облаку');
+    this.setSession(j);
+  },
+  async loadFamily() {
+    const rows = await this.req(`/rest/v1/members?user_id=eq.${L.session.user.id}&select=family_id,families(code)`);
+    L.family = rows && rows.length ? { id: rows[0].family_id, code: rows[0].families.code } : null;
+    if (L.family) this.markAllDirty();
+    saveL();
+  },
+  async createFamily() {
+    await this.ensureSession();
+    const j = await this.req('/rest/v1/rpc/create_family', { method: 'POST', body: { p_role: L.role, p_name: L.name || '' } });
+    L.family = { id: j.id, code: j.code }; L.cursor = ''; this.markAllDirty(); saveL();
+  },
+  async joinFamily(code) {
+    await this.ensureSession();
+    const j = await this.req('/rest/v1/rpc/join_family', { method: 'POST', body: { p_code: code, p_role: L.role, p_name: L.name || '' } });
+    L.family = { id: j.id, code: j.code }; L.cursor = ''; this.markAllDirty(); saveL();
+  },
+  members() { return this.req(`/rest/v1/members?family_id=eq.${L.family.id}&select=role,name`); },
+  markAllDirty() { for (const it of items.values()) { it.dirty = 1; idb.put(it); } },
+  schedule(ms = 1200) { if (!this.ready()) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.run(), ms); },
+  setState(s) { this.state = s; const b = $('.syncdot'); if (b) b.outerHTML = syncBadge(); },
+  async run(force) {
+    if (!this.ready() || (this.busy && !force)) return;
+    if (this.busy) { await new Promise(r => setTimeout(r, 400)); return this.run(force); }
+    this.busy = true; this.setState('busy');
+    try {
+      await this.push();
+      const changed = await this.pull();
+      L.lastSync = Date.now(); saveL();
+      this.setState('ok');
+      if (changed) render();
+    } catch (e) { this.lastError = this.humanError(e); this.setState('err'); console.warn('sync', e); }
+    finally { this.busy = false; }
+  },
+  async push() {
+    const fam = L.family.id;
+    const dirty = [...items.values()].filter(i => i.dirty);
+    let batch = [], size = 0;
+    const flush = async () => {
+      if (!batch.length) return;
+      const rows = batch.map(i => ({ id: fam + ':' + i.id, family_id: fam, col: i.col, data: i.deleted ? null : i.data, deleted: !!i.deleted, updated_at: i.updated_at }));
+      await this.req('/rest/v1/items?on_conflict=id', { method: 'POST', body: rows, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+      for (const i of batch) { const cur = items.get(i.id); if (cur && cur.updated_at === i.updated_at) { cur.dirty = 0; idb.put(cur); } }
+      batch = []; size = 0;
+    };
+    for (const i of dirty) {
+      const s = JSON.stringify(i.data || '').length;
+      if (size + s > 1500000) await flush();
+      batch.push(i); size += s;
+    }
+    await flush();
+  },
+  async pull() {
+    const fam = L.family.id; let changed = false;
+    for (let guard = 0; guard < 50; guard++) {
+      const since = L.cursor ? new Date(new Date(L.cursor).getTime() - 5000).toISOString() : '1970-01-01T00:00:00Z';
+      const rows = await this.req(`/rest/v1/items?family_id=eq.${fam}&synced_at=gt.${encodeURIComponent(since)}&order=synced_at.asc&limit=100`);
+      if (!rows || !rows.length) break;
+      for (const r of rows) {
+        const id = r.id.slice(fam.length + 1), cur = items.get(id);
+        if (!cur || r.updated_at > cur.updated_at || (r.updated_at === cur.updated_at && !cur.dirty)) {
+          if (!cur || r.updated_at !== cur.updated_at) changed = true;
+          const it = { id, col: r.col, data: r.data, deleted: r.deleted, updated_at: r.updated_at, dirty: 0 };
+          items.set(id, it); idb.put(it);
+        }
+      }
+      const last = rows[rows.length - 1].synced_at;
+      const advanced = !L.cursor || new Date(last) > new Date(L.cursor);
+      L.cursor = last;
+      if (rows.length < 100 || !advanced) break;
+    }
+    return changed;
+  },
+};
+
+/* ============ Напоминания во время работы приложения ============ */
+function remindersTick() {
+  const now = new Date();
+  for (const r of remindersForMe()) {
+    if (r.data.done || !r.data.time || !r.data.date) continue;
+    const at = remAt(r.data);
+    if (at <= now && now - at < 6 * 36e5 && !L.notified[r.id + at.getTime()]) {
+      L.notified[r.id + at.getTime()] = 1; saveL();
+      toast('⏰ ' + r.data.title, 5000);
+      try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Семья', { body: r.data.title }); } catch (e) {}
+    }
+  }
+}
+
+/* ============ Роутер ============ */
+const TABS = [['home', '🏡', 'Главная'], ['preg', '🤰', 'Беременность'], ['islam', '🌙', 'Ислам'], ['us', '💞', 'Мы'], ['settings', '⚙️', 'Настройки']];
+let lastKey = '', pendingRender = false;
+const route = () => (location.hash.replace(/^#\/?/, '') || 'home').split('/').map(decodeURIComponent);
+function go(path) { if (location.hash === '#/' + path) render(); else location.hash = '#/' + path; }
+function render() {
+  const view = $('#view'), bar = $('#tabbar');
+  const ae = document.activeElement;
+  const sameScreen = L.role && route().join('/') === lastKey;
+  if (sameScreen && ae && view.contains(ae) && /INPUT|TEXTAREA/.test(ae.tagName) && ae.value) { pendingRender = true; return; }
+  pendingRender = false;
+  if (!L.role) { view.innerHTML = onboarding(); bar.hidden = true; lastKey = 'onboarding'; return; }
+  const r = route(); const fn = V[r[0]] || V.home;
+  view.innerHTML = fn(...r.slice(1));
+  bar.hidden = false;
+  bar.innerHTML = `<div class="in">${TABS.map(([k, ic, n]) => `<button class="${(V[r[0]] ? r[0] : 'home') === k ? 'on' : ''}" data-go="${k}"><span class="ic">${ic}</span>${n}</button>`).join('')}</div>`;
+  const key = r.join('/');
+  if (key !== lastKey) { window.scrollTo(0, 0); lastKey = key; }
+}
+
+document.addEventListener('click', e => {
+  const gEl = e.target.closest('[data-go]');
+  const aEl = e.target.closest('[data-act]');
+  if (aEl && (!gEl || gEl.contains(aEl))) { e.preventDefault(); const fn = A[aEl.dataset.act]; if (fn) fn(aEl, e); return; }
+  if (gEl) { e.preventDefault(); go(gEl.dataset.go); }
+});
+document.addEventListener('change', e => { const el = e.target.closest('[data-change]'); if (el && A[el.dataset.change]) A[el.dataset.change](el, e); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const el = e.target.closest('[data-enter]'); if (el && A[el.dataset.enter]) { e.preventDefault(); A[el.dataset.enter](el, e); }
+  if (e.target.id === 'hcgCalc') A.hcgCalc();
+});
+document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !$('.sheet-bg')) render(); }, 50));
+window.addEventListener('hashchange', () => { closeSheet(); render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { Sync.run(); render(); } });
+
+(async function init() {
+  try {
+    await idb.open();
+    (await idb.all() || []).forEach(i => items.set(i.id, i));
+    L = { ...L, ...(await idb.get('local') || {}) };
+    if (!L.notified) L.notified = {};
+  } catch (e) { console.error(e); setTimeout(() => toast('Хранилище недоступно — данные не сохранятся', 4000), 500); }
+  render();
+  Sync.run();
+  setInterval(() => { if (!document.hidden) Sync.run(); }, 20000);
+  setInterval(remindersTick, 30000); remindersTick();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+
+</script>
+</body>
+</html>
