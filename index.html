@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Семья">
-<meta name="theme-color" content="#FAF5EF">
+<meta name="theme-color" content="#F7F1EA">
 <meta name="format-detection" content="telephone=no">
 <title>Семья</title>
 <link rel="manifest" href="manifest.json">
@@ -416,6 +416,184 @@ svg.dots .bx.wife{fill:var(--peach-l)}
 
 .ck-ro{flex:none;font-size:20px;line-height:1.2;width:30px;text-align:center}
 
+/* =====================================================================
+   ДИЗАЙН 2.0 — минимализм, мягкий объём, плавные анимации
+   (переопределяет прежние стили; функции не затронуты)
+   ===================================================================== */
+:root{
+  --bg:#F7F1EA; --bg2:#EFE4D7; --card:#FFFFFF; --card2:#FBF7F2; --ink:#3E2D24; --muted:#9A8577; --line:rgba(94,67,52,.09);
+  --peach:#C98B73; --peach-d:#B06E57; --peach-l:#F6E6DD;
+  --sage:#8FA287; --sage-d:#6C8264; --sage-l:#E7EDE2;
+  --rose:#E2AFA6; --rose-l:#F9EAE6; --sand:#F1E7DB; --gold:#B8924F; --gold-l:#F7EDD8;
+  --sky-l:#E8EEF2;
+  --field:#FFFFFF; --bar:rgba(255,255,255,.72);
+  --sh:0 1px 1px rgba(94,67,52,.04),0 8px 24px -6px rgba(94,67,52,.13),0 24px 48px -26px rgba(94,67,52,.18);
+  --hi:inset 0 1px 0 rgba(255,255,255,.9);
+  --ui:"Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --spring:cubic-bezier(.3,1.4,.45,1);
+}
+:root[data-theme=dark]{
+  --bg:#17120F; --bg2:#211915; --card:#231B17; --card2:#2A211C; --ink:#F3E6D6; --muted:#A8917F; --line:rgba(243,230,214,.08);
+  --peach:#D99A80; --peach-d:#EDB099; --peach-l:#3A2820;
+  --sage:#A3B69A; --sage-d:#BDD0B3; --sage-l:#252D22;
+  --rose-l:#33231F; --sand:#2A211C; --gold:#D9B77E; --gold-l:#30281B;
+  --field:#1D1713; --bar:rgba(35,27,23,.72);
+  --sh:0 1px 1px rgba(0,0,0,.3),0 10px 30px -8px rgba(0,0,0,.55);
+  --hi:inset 0 1px 0 rgba(255,255,255,.05);
+}
+body{font-family:var(--ui);letter-spacing:.005em}
+h1,h2,.top h1{font-family:var(--ui);font-weight:600;letter-spacing:-.015em}
+h1{font-size:28px}
+h2{font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:26px 6px 10px}
+h2 .sub{text-transform:none;letter-spacing:0}
+h3{font-weight:600}
+.quote{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+
+/* фон: тёплые «облака», медленно плывут */
+.aurora{position:fixed;inset:-25%;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.5}
+.aurora i{position:absolute;width:55%;height:42%;border-radius:50%;animation:auro 26s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#F0C9B6;left:-6%;top:-4%}
+.aurora i:nth-child(2){background:#D5E0CD;right:-12%;top:32%;animation-duration:32s;animation-delay:-8s}
+.aurora i:nth-child(3){background:#F3E2BC;left:18%;bottom:-8%;animation-duration:38s;animation-delay:-14s}
+:root[data-theme=dark] .aurora{opacity:.18}
+@keyframes auro{to{transform:translate(12%,9%) scale(1.15)}}
+html,body{background:var(--bg)}
+#view{padding-bottom:calc(env(safe-area-inset-bottom) + 120px)}
+
+/* шапка */
+.hello{display:flex;align-items:flex-start;gap:12px;margin:6px 2px 18px}
+.hello h1{font-size:27px;line-height:1.15;margin:2px 0 4px}
+.logo-btn{flex:none;width:48px;height:48px;border-radius:17px;border:0;background:var(--card);box-shadow:var(--sh),var(--hi);display:grid;place-items:center;color:var(--ink);cursor:pointer;transition:transform .3s var(--spring)}
+.logo-btn svg{width:32px;height:32px}
+.logo-btn:active{transform:scale(.9)}
+.back,.iconbtn{background:var(--card);box-shadow:var(--sh),var(--hi);color:var(--ink);transition:transform .3s var(--spring)}
+.back{border-radius:16px}
+.iconbtn{border-radius:16px}
+.back:active,.iconbtn:active{transform:scale(.9)}
+
+/* карточки */
+.card{border-radius:28px;box-shadow:var(--sh),var(--hi);transition:transform .35s cubic-bezier(.2,.9,.25,1),box-shadow .35s;will-change:transform}
+.card.tap:active{transform:scale(.985)}
+.card.soft{background:var(--sand);box-shadow:none}
+.card.sage{background:linear-gradient(150deg,var(--sage-l),var(--card));box-shadow:var(--sh),var(--hi)}
+.card.rose{background:linear-gradient(150deg,var(--rose-l),var(--card));box-shadow:var(--sh),var(--hi)}
+.card.gold{background:linear-gradient(150deg,var(--gold-l),var(--card));box-shadow:var(--sh),var(--hi)}
+.card.dont{background:linear-gradient(150deg,var(--danger-l),var(--card));box-shadow:var(--sh),var(--hi)}
+.card.sage h3{color:var(--sage-d)}
+.card.gold h3{color:var(--gold)}
+
+/* карточка недели */
+.card.hero{display:flex;align-items:center;gap:14px;padding:20px;color:var(--ink);background:linear-gradient(140deg,var(--card) 35%,var(--card2));box-shadow:var(--sh),var(--hi);overflow:hidden}
+:root[data-theme=dark] .card.hero{background:linear-gradient(140deg,var(--card) 35%,var(--card2));box-shadow:var(--sh),var(--hi)}
+.ring{position:relative;width:116px;height:116px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rbg{fill:none;stroke:var(--line);stroke-width:9}
+.ring .rfg{fill:none;stroke:url(#ringGr);stroke:var(--peach);stroke-width:9;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ringFill 1.6s .25s cubic-bezier(.3,.8,.2,1) forwards}
+@keyframes ringFill{to{stroke-dashoffset:var(--p)}}
+.ring .rn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .rn b{font-size:38px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.ring .rn span{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.hinfo{flex:1;min-width:0}
+.hinfo b{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.fruit3d{position:relative;width:62px;height:72px;margin:-4px auto 2px}
+.fruit3d .fe{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(94,67,52,.25))}
+.fruit3d .fs{position:absolute;left:50%;bottom:0;width:36px;height:8px;margin-left:-18px;border-radius:50%;background:rgba(94,67,52,.18);filter:blur(3px);animation:bobS 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes bobS{50%{transform:scale(.7);opacity:.6}}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hp{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--bg2)}
+.hp.acc{background:color-mix(in srgb,var(--peach) 16%,transparent);color:var(--peach-d)}
+
+/* плитки с объёмными «кнопками» */
+.tile{border-radius:26px;box-shadow:var(--sh),var(--hi);transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.tile .ic{--c1:#F6D3C3;--c2:#E2A188;--c3:rgba(201,139,115,.6);position:relative;width:54px;height:54px;border-radius:19px;font-size:26px;
+  background:linear-gradient(155deg,var(--c1),var(--c2));box-shadow:0 10px 18px -8px var(--c3),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.07);
+  transform:perspective(300px) rotateX(8deg);text-shadow:none;transition:transform .3s var(--spring)}
+.tile .ic::after{content:"";position:absolute;left:12%;top:7%;width:55%;height:32%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0))}
+.tile:nth-child(4n+2) .ic{--c1:#DCE6D4;--c2:#A5B99A;--c3:rgba(143,162,135,.6)}
+.tile:nth-child(4n+3) .ic{--c1:#F7E8C6;--c2:#DBB775;--c3:rgba(212,174,110,.6)}
+.tile:nth-child(4n) .ic{--c1:#EADBF0;--c2:#C1A3CD;--c3:rgba(160,120,175,.5)}
+:root[data-theme=dark] .tile .ic{background:linear-gradient(155deg,var(--c1),var(--c2));filter:saturate(.8) brightness(.82);box-shadow:0 10px 18px -8px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.35)}
+.tile:active .ic{transform:perspective(300px) rotateX(18deg) scale(.9)}
+
+/* кнопки */
+.btn{background:var(--ink);color:var(--bg);border-radius:18px;transition:transform .25s var(--spring),filter .2s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--bg2);color:var(--ink)}
+.btn.sage{background:var(--sage);color:#fff}
+.btn.light{background:var(--card);color:var(--ink)}
+.btn.sm{border-radius:15px}
+.link{color:var(--peach-d)}
+.plus{background:var(--bg2);color:var(--ink);transition:transform .3s var(--spring)}
+.plus:active{transform:scale(.85) rotate(90deg)}
+
+/* чипсы и переключатели */
+.chip{background:var(--bg2);transition:transform .3s var(--spring),background .25s,color .25s}
+.chip.on{background:var(--ink);color:var(--bg);transform:translateY(-1px)}
+.chip:active{transform:scale(.94)}
+.seg{background:var(--bg2);border-radius:17px}
+.seg button{border-radius:13px;transition:color .3s,background .3s,box-shadow .3s}
+.seg button.on{background:var(--card);box-shadow:0 4px 12px -4px rgba(94,67,52,.25);animation:segOn .4s var(--spring)}
+@keyframes segOn{from{transform:scale(.92)}}
+
+/* поля */
+input,textarea,select{border:1px solid var(--line);border-radius:16px;background:var(--field);box-shadow:inset 0 1px 2px rgba(94,67,52,.04)}
+input:focus,textarea:focus,select:focus{border-color:var(--peach);box-shadow:0 0 0 4px color-mix(in srgb,var(--peach) 15%,transparent)}
+
+/* чекбокс с рисующейся галочкой */
+.check{border:2px solid color-mix(in srgb,var(--muted) 45%,transparent);background:none;transition:background .35s var(--spring),border-color .35s,transform .35s var(--spring)}
+.check svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .08s ease}
+.check.on{background:var(--sage);border-color:var(--sage);animation:ckPop .45s var(--spring)}
+.check.on svg{stroke-dashoffset:0}
+@keyframes ckPop{40%{transform:scale(1.18)}}
+.li .done,.done{text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
+
+/* недели */
+.weeks button{border-radius:18px;box-shadow:var(--sh);transition:transform .3s var(--spring)}
+.weeks button:active{transform:scale(.92)}
+.weeks button.past{background:var(--bg2);color:var(--ink)}
+.weeks button.cur{background:linear-gradient(155deg,#E7B39C,var(--peach));color:#fff;transform:translateY(-2px);box-shadow:0 10px 18px -8px var(--peach)}
+.stat div{background:var(--bg2);border-radius:18px}
+
+/* значки */
+.badge{background:var(--peach)}
+.badge.sage{background:var(--sage)}
+.pill{background:var(--peach);animation:pillPulse 2.4s ease-in-out infinite}
+@keyframes pillPulse{50%{transform:scale(1.1)}}
+
+/* парящая стеклянная нижняя панель */
+.tabbar{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);border:0;border-radius:26px;padding:6px;background:var(--bar);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 14px 30px -10px rgba(60,40,30,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+:root[data-theme=dark] .tabbar{box-shadow:0 14px 30px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+@media(min-width:760px){.tabbar{max-width:560px;margin:0 auto}}
+.tabbar .in{position:relative;display:flex;max-width:none}
+.tabbar .ind{position:absolute;top:0;bottom:0;left:0;width:20%;border-radius:20px;background:var(--card);box-shadow:0 6px 14px -6px rgba(94,67,52,.35);transition:transform .5s cubic-bezier(.3,1.35,.4,1)}
+.tabbar button{position:relative;z-index:1;height:54px;padding:0;gap:3px;justify-content:center;font-size:10.5px;color:var(--muted);transition:color .3s}
+.tabbar button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.8,.4,1)}
+.tabbar button.on{color:var(--ink)}
+.tabbar button.on svg{transform:translateY(-1px) scale(1.12)}
+.tabbar button:active svg{transform:scale(.85)}
+.toast{bottom:calc(env(safe-area-inset-bottom) + 100px);border-radius:18px}
+
+/* шторка */
+.sheet{border-radius:30px 30px 0 0;background:var(--bg)}
+.sheet-bg{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+@keyframes up{from{transform:translateY(60px);opacity:.3}}
+.sheet{animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+
+/* появление карточек по очереди при смене экрана */
+#view.v-fade,#view.v-fwd,#view.v-back{animation:none}
+#view.v-fade>*,#view.v-fwd>*,#view.v-back>*{animation:rise .6s cubic-bezier(.2,.9,.25,1) both}
+#view>*:nth-child(1){animation-delay:0ms}#view>*:nth-child(2){animation-delay:45ms}#view>*:nth-child(3){animation-delay:90ms}#view>*:nth-child(4){animation-delay:135ms}#view>*:nth-child(5){animation-delay:180ms}#view>*:nth-child(6){animation-delay:225ms}#view>*:nth-child(7){animation-delay:270ms}#view>*:nth-child(n+8){animation-delay:310ms}
+#view.v-fwd>*{animation-name:riseR}
+#view.v-back>*{animation-name:riseL}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes riseR{from{opacity:0;transform:translateX(26px)}}
+@keyframes riseL{from{opacity:0;transform:translateX(-26px)}}
+.grid>.tile{animation:rise .55s cubic-bezier(.2,.9,.25,1) both}
+.grid>.tile:nth-child(2){animation-delay:40ms}.grid>.tile:nth-child(3){animation-delay:80ms}.grid>.tile:nth-child(4){animation-delay:120ms}.grid>.tile:nth-child(5){animation-delay:160ms}.grid>.tile:nth-child(6){animation-delay:200ms}.grid>.tile:nth-child(n+7){animation-delay:240ms}
+@media (prefers-reduced-motion: reduce){.aurora i,#view>*,.grid>.tile,.fruit3d *,.ring .rfg,.pill{animation:none!important}.ring .rfg{stroke-dashoffset:var(--p)}}
+.sheet h2{font-size:21px;text-transform:none;letter-spacing:-.01em;color:var(--ink);margin:8px 2px 12px}
+
 </style>
 </head>
 <body>
@@ -426,6 +604,7 @@ svg.dots .bx.wife{fill:var(--peach-l)}
   <div class="skip">Коснитесь, чтобы продолжить</div>
   <div class="bar"><i></i></div>
 </div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <main id="view"></main>
 <nav class="tabbar" id="tabbar" hidden></nav>
 <script>
@@ -1512,17 +1691,21 @@ const hdr = (title, back, right = '') => `<div class="top">${back ? `<button cla
 const tile = (go, ic, t, s = '') => `<button class="tile" data-go="${go}"><span class="ic">${ic}</span><span><b>${t}</b>${s ? `<br><span class="sub">${s}</span>` : ''}</span></button>`;
 const tips = arr => `<ul class="tips">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
 const empty = (ic, t) => `<div class="empty"><div class="ic">${ic}</div>${t}</div>`;
-const checkBtn = (it) => `<button class="check ${it.data.done ? 'on' : ''}" data-act="toggleDone" data-id="${it.id}" aria-label="Отметить">${it.data.done ? '✓' : ''}</button>`;
+const checkBtn = (it) => `<button class="check ${it.data.done ? 'on' : ''}" data-act="toggleDone" data-id="${it.id}" aria-label="Отметить"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></button>`;
 const byAuthor = d => d && d._by ? `${ROLE[d._by] ? ROLE[d._by].ic : ''} ${esc(nameOf(d._by))}` : '';
 
+const heartIcon = () => [[104, 30, .22], [112, 55, .13], [120, 80, .09]].map(([y, sc, w]) => `<path d="${HEART_D}" transform="translate(100 ${y}) scale(${sc})" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round"/>`).join('');
 function heroCard(p, go = true) {
   const W = WEEKS[p.cur - 1];
+  const pct = Math.max(0, Math.min(100, p.pct));
   return `<div class="card hero ${go ? 'tap' : ''}" ${go ? `data-go="preg/week/${p.cur}"` : ''}>
-    <div class="row between"><div><div class="label">Срок беременности</div><div class="big">${termText(p)}</div>
-    <div>идёт ${p.cur}-я неделя · ${p.tri}-й триместр</div></div><div class="fruit">${W.emoji}</div></div>
-    <div class="progress"><i style="width:${p.pct.toFixed(1)}%"></i></div>
-    <div class="row between small"><span>${W.fruit !== '—' ? `Малыш размером с ${W.fruit}` : 'Подготовка к зачатию'}</span>
-    <span>${p.left > 0 ? `до родов ~${p.left} ${plural(p.left, 'день', 'дня', 'дней')}` : 'ПДР наступила'}</span></div></div>`;
+    <div class="ring"><svg viewBox="0 0 120 120"><circle class="rbg" cx="60" cy="60" r="52"/><circle class="rfg" cx="60" cy="60" r="52" pathLength="100" style="--p:${(100 - pct).toFixed(1)}"/></svg><div class="rn"><b>${p.cur}</b><span>неделя</span></div></div>
+    <div class="hinfo">
+      <div class="fruit3d"><i class="fs"></i><span class="fe">${W.emoji}</span></div>
+      <b>${W.fruit !== '—' ? `Малыш размером с ${esc(W.fruit)}` : 'Подготовка к зачатию'}</b>
+      <div class="sub small">${termText(p)}</div>
+      <div class="pills"><span class="hp acc">${p.tri}-й триместр</span><span class="hp">${p.left > 0 ? `ещё ${p.left} ${plural(p.left, 'день', 'дня', 'дней')}` : 'ПДР наступила'}</span></div>
+    </div></div>`;
 }
 function setupPregCard() {
   return `<div class="card soft"><h3>🤰 Укажите срок беременности</h3><p class="sub">Приложение будет само показывать текущую неделю, советы и план обследований.</p>
@@ -1542,7 +1725,7 @@ V.home = () => {
   const p = preg();
   const h = new Date().getHours();
   const greet = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 17 ? 'Добрый день' : h < 23 ? 'Добрый вечер' : 'Доброй ночи';
-  let s = `<div class="hello"><div class="sub">${greet} · ${fmtDate(todayStr(), true)}</div><h1>Ассаляму алейкум, ${esc(myName())}!</h1>${syncBadge()}</div>`;
+  let s = `<div class="hello"><div class="grow"><div class="sub">${greet} · ${fmtDate(todayStr(), true)}</div><h1>Ассаляму алейкум, ${esc(myName())}!</h1>${syncBadge()}</div><button class="logo-btn" data-go="settings" aria-label="Настройки"><svg viewBox="0 0 200 200">${heartIcon()}</svg></button></div>`;
   if (Sync.configured() && !Sync.linked()) s += `<div class="card rose tap" data-go="settings/sync"><div class="row"><div style="font-size:38px">💞</div><div class="grow"><h3 style="margin:0 0 4px">Подключите ${isH() ? 'жену' : 'мужа'}</h3><p class="sub small" style="margin:0">Создайте код семьи и отправьте ${isH() ? 'ей' : 'ему'} — и вы будете видеть ответы и записи друг друга.</p></div><span style="font-size:22px;color:var(--muted)">›</span></div></div>`;
   if (Sync.linked() && Push.supported() && Notification.permission === 'default') s += `<div class="card gold"><div class="row"><div style="font-size:34px">🔔</div><div class="grow"><h3 style="margin:0 0 2px">Включите уведомления</h3><p class="sub small" style="margin:0">Чтобы сразу узнавать о покупках, просьбах и аятах от ${isH() ? 'жены' : 'мужа'}.</p></div></div><button class="btn sm mt" data-act="askNotify">Включить</button></div>`;
   s += homeInbox();
@@ -3021,6 +3204,19 @@ function remindersTick() {
 
 /* ============ Роутер ============ */
 const TABS = [['home', '🏡', 'Главная'], ['preg', '🤰', 'Беременность'], ['islam', '🌙', 'Ислам'], ['us', '💞', 'Мы'], ['settings', '⚙️', 'Настройки']];
+const TAB_SVG = {
+  home: '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+  preg: '<circle cx="12" cy="4.8" r="2.2"/><path d="M9.5 21v-6.5c-1.2-.6-1.8-1.8-1.5-3.4l.6-2.6c.3-1.2 1.3-1.8 2.4-1.5 2.6.7 4.6 2.6 4.6 5.3 0 1.8-1 3-2.6 3.4V21"/>',
+  islam: '<path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15a7 7 0 0 1-5-11.5z"/><path d="m18 5 .6 1.4L20 7l-1.4.6L18 9l-.6-1.4L16 7l1.4-.6z"/>',
+  us: '<path d="M12 20s-7-4.4-7-9.6C5 7.5 7 6 9 6c1.4 0 2.4.7 3 1.7C12.6 6.7 13.6 6 15 6c2 0 4 1.5 4 4.4C19 15.6 12 20 12 20z"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+};
+function paintTabbar(bar, cur) {
+  if (!bar.querySelector('.ind')) bar.innerHTML = `<div class="in"><span class="ind"></span>${TABS.map(([k, ic, n]) => `<button data-go="${k}"><svg viewBox="0 0 24 24">${TAB_SVG[k]}</svg><span>${n === 'Беременность' ? 'Беремен.' : n}</span></button>`).join('')}</div>`;
+  const i = Math.max(0, TABS.findIndex(t => t[0] === cur));
+  bar.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+  bar.querySelector('.ind').style.transform = `translateX(${i * 100}%)`;
+}
 let lastKey = '', pendingRender = false;
 const route = () => (location.hash.replace(/^#\/?/, '') || 'home').split('/').map(decodeURIComponent);
 function go(path) { if (location.hash === '#/' + path) render(); else location.hash = '#/' + path; }
@@ -3034,7 +3230,7 @@ function render() {
   const r = route(); const fn = V[r[0]] || V.home;
   view.innerHTML = fn(...r.slice(1));
   bar.hidden = false;
-  bar.innerHTML = `<div class="in">${TABS.map(([k, ic, n]) => `<button class="${(V[r[0]] ? r[0] : 'home') === k ? 'on' : ''}" data-go="${k}"><span class="ic">${ic}</span>${n}</button>`).join('')}</div>`;
+  paintTabbar(bar, V[r[0]] ? r[0] : 'home');
   const key = r.join('/');
   if (key !== lastKey) {
     window.scrollTo(0, 0);
@@ -3050,6 +3246,13 @@ document.addEventListener('click', e => {
   if (aEl && (!gEl || gEl.contains(aEl))) { e.preventDefault(); const fn = A[aEl.dataset.act]; if (fn) fn(aEl, e); return; }
   if (gEl) { e.preventDefault(); go(gEl.dataset.go); }
 });
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.card.tap, .tile, .care-pick'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  el.style.transform = `perspective(700px) rotateX(${(-y * 7).toFixed(1)}deg) rotateY(${(x * 9).toFixed(1)}deg) scale(.98)`;
+  const reset = () => { el.style.transform = ''; ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.removeEventListener(t, reset)); };
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, reset));
+}, { passive: true });
 document.addEventListener('change', e => { const el = e.target.closest('[data-change]'); if (el && A[el.dataset.change]) A[el.dataset.change](el, e); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
